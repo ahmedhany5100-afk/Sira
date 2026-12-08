@@ -1,23 +1,22 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#06120e" />
+  <meta name="theme-color" content="#102a22" />
   <title>آفاق السيرة | تجربة وثائقية تفاعلية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #06120e;
-      --bg-card: #0c1f19;
-      --gold: #d4af37;
-      --gold-soft: #f3e5ab;
-      --gold-border: rgba(212, 175, 55, 0.22);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --bg-dark: #102a22;
+      --bg-card: #17382e;
+      --gold: #e0bc48;
+      --gold-soft: #f8ecc2;
+      --gold-border: rgba(224, 188, 72, 0.28);
+      --text-main: #ffffff;
+      --text-muted: #cbd5e1;
       --nav-height: 64px;
     }
 
@@ -37,7 +36,6 @@
       padding-bottom: calc(var(--nav-height) + 16px);
     }
 
-    /* الهيدر الرئيسي */
     .app-header {
       padding: 20px 18px 12px;
       display: flex;
@@ -46,7 +44,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: linear-gradient(to bottom, rgba(6, 18, 14, 0.96) 75%, rgba(6, 18, 14, 0));
+      background: linear-gradient(to bottom, rgba(16, 42, 34, 0.96) 75%, rgba(16, 42, 34, 0));
       backdrop-filter: blur(8px);
     }
 
@@ -55,7 +53,6 @@
       font-size: 0.72rem;
       color: var(--gold);
       font-weight: 700;
-      letter-spacing: 0.5px;
     }
 
     .logo-area h1 {
@@ -66,7 +63,7 @@
     }
 
     .badge-live {
-      background: rgba(212, 175, 55, 0.12);
+      background: rgba(224, 188, 72, 0.14);
       border: 1px solid var(--gold-border);
       color: var(--gold-soft);
       font-size: 0.72rem;
@@ -75,7 +72,6 @@
       font-weight: 600;
     }
 
-    /* الصفحات / التبويبات */
     .tab-view {
       display: none;
       padding: 6px 16px 20px;
@@ -96,42 +92,28 @@
       font-weight: 700;
       color: var(--gold-soft);
       margin: 14px 0 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
-    /* كارت القصة السينمائي الرئيسي */
     .hero-story-card {
       position: relative;
-      height: 410px;
+      height: 450px;
       border-radius: 22px;
       overflow: hidden;
       border: 1px solid var(--gold-border);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
       cursor: pointer;
-      transition: transform 0.25s ease;
-    }
-
-    .hero-story-card:active {
-      transform: scale(0.985);
     }
 
     .hero-story-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 6s ease;
-    }
-
-    .hero-story-card:hover img {
-      transform: scale(1.06);
     }
 
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(4, 12, 9, 0.96) 15%, rgba(4, 12, 9, 0.35) 55%, rgba(4, 12, 9, 0.2) 100%);
+      background: linear-gradient(to top, rgba(10, 28, 22, 0.96) 15%, rgba(10, 28, 22, 0.35) 55%, rgba(10, 28, 22, 0.15) 100%);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -141,7 +123,7 @@
     .story-pill {
       align-self: flex-start;
       background: var(--gold);
-      color: #06120e;
+      color: #102a22;
       font-size: 0.72rem;
       font-weight: 800;
       padding: 4px 12px;
@@ -158,21 +140,21 @@
 
     .hero-overlay p {
       font-size: 0.85rem;
-      color: #cbd5e1;
+      color: #e2e8f0;
       line-height: 1.55;
       margin-bottom: 16px;
     }
 
     .watch-btn {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.3);
       color: #fff;
-      padding: 11px 18px;
+      padding: 12px 18px;
       border-radius: 14px;
       font-family: 'Cairo', sans-serif;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -180,7 +162,6 @@
       width: 100%;
     }
 
-    /* كروت القصص القادمة */
     .upcoming-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -190,18 +171,16 @@
 
     .upcoming-card {
       background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
       padding: 16px 14px;
-      position: relative;
-      overflow: hidden;
     }
 
     .upcoming-card span.soon {
       display: inline-block;
       font-size: 0.68rem;
       color: var(--gold);
-      background: rgba(212, 175, 55, 0.1);
+      background: rgba(224, 188, 72, 0.12);
       padding: 2px 8px;
       border-radius: 10px;
       margin-bottom: 8px;
@@ -210,7 +189,7 @@
     .upcoming-card h3 {
       font-family: 'Amiri', serif;
       font-size: 1.15rem;
-      color: #e2e8f0;
+      color: #fff;
       margin-bottom: 4px;
     }
 
@@ -219,9 +198,8 @@
       color: var(--text-muted);
     }
 
-    /* قسم الأذكار والمسبحة */
     .tasbih-box {
-      background: linear-gradient(145deg, #0e261f, #081712);
+      background: linear-gradient(145deg, #1b4337, #122e25);
       border: 1px solid var(--gold-border);
       border-radius: 20px;
       padding: 20px;
@@ -230,7 +208,7 @@
     }
 
     .tasbih-count {
-      font-size: 2.6rem;
+      font-size: 2.7rem;
       font-weight: 800;
       color: var(--gold);
       margin: 6px 0;
@@ -238,8 +216,8 @@
     }
 
     .tasbih-btn {
-      background: linear-gradient(135deg, #d4af37, #b0871c);
-      color: #06120e;
+      background: linear-gradient(135deg, #e0bc48, #c29b27);
+      color: #102a22;
       border: none;
       padding: 12px 32px;
       border-radius: 30px;
@@ -247,7 +225,6 @@
       font-weight: 800;
       font-size: 0.95rem;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
     }
 
     .tasbih-btn:active {
@@ -263,7 +240,7 @@
 
     .filter-chip {
       background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--text-muted);
       padding: 6px 14px;
       border-radius: 20px;
@@ -274,7 +251,7 @@
     }
 
     .filter-chip.active {
-      background: rgba(212, 175, 55, 0.18);
+      background: rgba(224, 188, 72, 0.22);
       border-color: var(--gold);
       color: var(--gold-soft);
       font-weight: 700;
@@ -282,7 +259,7 @@
 
     .zekr-card {
       background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 12px;
@@ -291,7 +268,7 @@
     .zekr-text {
       font-family: 'Amiri', serif;
       font-size: 1.2rem;
-      line-height: 1.8;
+      line-height: 1.85;
       color: #fff;
       margin-bottom: 10px;
     }
@@ -300,13 +277,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: var(--gold);
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       padding-top: 8px;
     }
 
-    /* صفحة عن التطبيق والمطور (Credits) */
     .about-card {
       background: var(--bg-card);
       border: 1px solid var(--gold-border);
@@ -325,7 +301,7 @@
 
     .about-card p {
       font-size: 0.88rem;
-      color: #cbd5e1;
+      color: #e2e8f0;
       line-height: 1.75;
       margin-bottom: 18px;
     }
@@ -333,7 +309,7 @@
     .credits-box {
       margin-top: 28px;
       padding-top: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -344,7 +320,6 @@
     .credits-text {
       font-size: 0.78rem;
       color: var(--text-muted);
-      letter-spacing: 0.4px;
     }
 
     .credits-text strong {
@@ -361,12 +336,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .wa-icon-only:active {
-      transform: scale(0.9);
-      background: rgba(37, 211, 102, 0.3);
     }
 
     .wa-icon-only svg {
@@ -375,16 +344,15 @@
       fill: #25D366;
     }
 
-    /* شريط التنقل السفلي */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       height: var(--nav-height);
-      background: rgba(6, 18, 14, 0.94);
+      background: rgba(16, 42, 34, 0.96);
       backdrop-filter: blur(14px);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       justify-content: space-around;
       align-items: center;
@@ -416,9 +384,6 @@
       fill: currentColor;
     }
 
-    /* =========================================
-       مشغل السينما Full-Screen Cinema Player
-       ========================================= */
     .cinema-player {
       position: fixed;
       inset: 0;
@@ -442,20 +407,12 @@
       z-index: 1;
     }
 
-    /* تدرج علوي وسفلي لقراءة مريحة دون حجب المشهد */
     .cinema-gradient {
       position: absolute;
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      background: linear-gradient(
-        to bottom,
-        rgba(0, 0, 0, 0.65) 0%,
-        transparent 22%,
-        transparent 52%,
-        rgba(0, 0, 0, 0.88) 85%,
-        rgba(0, 0, 0, 0.96) 100%
-      );
+      background: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, transparent 20%, transparent 55%, rgba(0,0,0,0.88) 86%, rgba(0,0,0,0.96) 100%);
     }
 
     .cinema-top {
@@ -500,7 +457,6 @@
       font-size: 0.78rem;
       color: var(--gold-soft);
       font-weight: 700;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
     }
 
     .cinema-actions {
@@ -511,7 +467,7 @@
     .icon-circle-btn {
       background: rgba(0, 0, 0, 0.45);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #fff;
       padding: 6px 12px;
       border-radius: 20px;
@@ -520,22 +476,19 @@
       cursor: pointer;
     }
 
-    /* الترجمة السينمائية السفلية */
     .cinema-bottom {
       position: relative;
       z-index: 5;
       padding: 20px 18px 26px;
-      transition: opacity 0.3s ease, transform 0.3s ease;
+      transition: opacity 0.3s ease;
     }
 
     .cinema-bottom.hidden-text .subtitle-content {
       opacity: 0;
       pointer-events: none;
-      transform: translateY(10px);
     }
 
     .subtitle-content {
-      transition: opacity 0.3s ease, transform 0.3s ease;
       margin-bottom: 16px;
     }
 
@@ -544,14 +497,12 @@
       font-size: 1.55rem;
       color: var(--gold-soft);
       margin-bottom: 6px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
     .scene-desc {
       font-size: 0.92rem;
       line-height: 1.7;
-      color: #f1f5f9;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+      color: #f8fafc;
     }
 
     .scene-ayah {
@@ -561,7 +512,6 @@
       font-family: 'Amiri', serif;
       font-size: 1.08rem;
       color: var(--gold-soft);
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
     }
 
     .cinema-nav-btns {
@@ -581,21 +531,19 @@
     }
 
     .c-btn-prev {
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.16);
       color: #fff;
       flex: 0.45;
     }
 
     .c-btn-next {
-      background: linear-gradient(135deg, #d4af37, #b5891d);
-      color: #06120e;
+      background: linear-gradient(135deg, #e0bc48, #c29b27);
+      color: #102a22;
     }
   </style>
 </head>
 <body>
 
-  <!-- الهيدر العلوي -->
   <header class="app-header">
     <div class="logo-area">
       <span>منصة السيرة التفاعلية</span>
@@ -604,7 +552,6 @@
     <div class="badge-live">إخراج سينمائي</div>
   </header>
 
-  <!-- 1. تبويب القصص -->
   <main id="tab-stories" class="tab-view active">
     <div class="section-title">الفيلم الوثائقي المتاح</div>
 
@@ -636,14 +583,19 @@
     </div>
   </main>
 
-  <!-- 2. تبويب الأذكار والمسبحة -->
   <section id="tab-azkar" class="tab-view">
     <div class="tasbih-box">
-      <div style="font-size: 0.82rem; color: var(--gold-soft);">المسبحة الإلكترونية</div>
-      <div class="tasbih-count" id="tasbih-counter">0</div>
-      <div style="display: flex; justify-content: center; gap: 10px; margin-top: 8px;">
-        <button class="tasbih-btn" onclick="incrementTasbih()">سبّح الله</button>
-        <button class="filter-chip" onclick="resetTasbih()" style="border-radius: 30px;">تصفير</button>
+      <div style="display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px;" id="tasbih-tabs">
+        <button class="filter-chip active" onclick="selectZekr(0, this)">سبحان الله</button>
+        <button class="filter-chip" onclick="selectZekr(1, this)">الحمد لله</button>
+        <button class="filter-chip" onclick="selectZekr(2, this)">لا إله إلا الله</button>
+        <button class="filter-chip" onclick="selectZekr(3, this)">الله أكبر</button>
+      </div>
+      <div style="font-size: 1.35rem; font-family: 'Amiri', serif; color: var(--gold-soft); margin-bottom: 4px;" id="active-zekr-title">سبحان الله</div>
+      <div class="tasbih-count" id="tasbih-counter">0 <span style="font-size: 1rem; color: var(--text-muted);">/ 100</span></div>
+      <div style="display: flex; justify-content: center; gap: 10px; margin-top: 10px;">
+        <button class="tasbih-btn" onclick="incrementTasbih()">اضغط للتسبيح</button>
+        <button class="filter-chip" onclick="resetTasbih()" style="border-radius: 30px;">تصفير الكل</button>
       </div>
     </div>
 
@@ -656,18 +608,16 @@
     <div id="azkar-list"></div>
   </section>
 
-  <!-- 3. تبويب عن التطبيق والمطور (Credits) -->
   <section id="tab-about" class="tab-view">
     <div class="about-card">
       <h2>رسالة آفاق السيرة</h2>
       <p>
         تجربة بصرية وروحانية تهدف إلى تقريب قصص الأنبياء والأذكار اليومية بأسلوب وثائقي معاصر يجمع بين جمال الصورة وصدق الكلمة، لتكون صدقة جارية نافعة لكل من يقرأها أو يشاركها.
       </p>
-      <button class="watch-btn" style="background: rgba(212,175,55,0.15); border-color: var(--gold-border); color: var(--gold-soft);" onclick="sharePlatform()">
+      <button class="watch-btn" style="background: rgba(224,188,72,0.15); border-color: var(--gold-border); color: var(--gold-soft);" onclick="sharePlatform()">
         <span>مشاركة المنصة مع من تحب 📲</span>
       </button>
 
-      <!-- توقيع المطور وأيقونة واتساب المخفي بداخلها الرقم -->
       <div class="credits-box">
         <span class="credits-text">Crafted by <strong>ahmed abohany</strong></span>
         <a class="wa-icon-only" href="https://wa.me/201017197034" target="_blank" rel="noopener" aria-label="تواصل واتساب">
@@ -677,7 +627,6 @@
     </div>
   </section>
 
-  <!-- شريط التنقل السفلي -->
   <nav class="bottom-nav">
     <button class="nav-item active" onclick="switchTab('stories', this)">
       <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 12.5v-9l6 4.5-6 4.5z"/></svg>
@@ -693,7 +642,6 @@
     </button>
   </nav>
 
-  <!-- مشغل السينما Full-Screen -->
   <div class="cinema-player" id="cinema-player">
     <video id="cinema-video" class="cinema-video" autoplay muted loop playsinline preload="auto"></video>
     <div class="cinema-gradient"></div>
@@ -727,51 +675,30 @@
       </div>
     </div>
   </div>
-
   <script>
-    // بيانات مشاهد القصة (مربوطة بملفاتك المرفوعة)
     const scenes = [
       {
         video: "v1.mp4",
         poster: "p2.jpg",
         title: "تفجّر بئر زمزم في الوادي",
-        desc: "في قلب وادٍ قاحل لا زرع فيه ولا ماء، فجّر الله بعنايته عين زمزم المباركة رحمةً بهاجر ورضيعها إسماعيل عليه السلام، لتكون بداية الحياة والاستقرار في مكة.",
-        ayah: "«رَّبَّنَا إِنِّي أَسْكَنتُ مِن ذُرِّيَّتِي بِوَادٍ غَيْرِ ذِي زَرْعٍ عِندَ بَيْتِكَ الْمُحَرَّمِ»"
+        desc: "في قلب وادٍ قاحل لا زرع فيه ولا ماء، فجّر الله بعنايته عين زمزم المباركة رحمةً لهاجر وابنها إسماعيل عليه السلام.",
+        ayah: "﴿رَّبَّنَا إِنِّي أَسْكَنتُ مِن ذُرِّيَّتِي بِوَادٍ غَيْرِ ذِي زَرْعٍ عِندَ بَيْتِكَ الْمُحَرَّمِ﴾"
       },
       {
         video: "v2.mp4",
-        poster: "p2.jpg",
-        title: "رفع قواعد البيت الحرام",
-        desc: "حين اشتد عود إسماعيل، أذن الله برفع قواعد البيت. تعاونا في حمل الحجارة وبناء الجدران المباركة بأيدٍ طاهرة وقلوب خاشعة تبتغي القبول من الله.",
-        ayah: "«وَإِذْ يَرْفَعُ إِبْرَاهِيمُ الْقَوَاعِدَ مِنَ الْبَيْتِ وَإِسْمَاعِيلُ رَبَّنَا تَقَبَّلْ مِنَّا»"
+        poster: "p1.jpg",
+        title: "رفع القواعد من البيت",
+        desc: "تعاون نبي الله إبراهيم مع ابنه إسماعيل عليهما السلام في رفع قواعد الكعبة المشرفة حجراً فوق حجر في طاعة وخشوع.",
+        ayah: "﴿وَإِذْ يَرْفَعُ إِبْرَاهِيمُ الْقَوَاعِدَ مِنَ الْبَيْتِ وَإِسْمَاعِيلُ رَبَّنَا تَقَبَّلْ مِنَّا﴾"
       },
       {
         video: "v3.mp4",
         poster: "p3.jpg",
-        title: "النداء الخالد وتوافد القوافل",
-        desc: "أمر الله خليله أن يؤذن في الناس بالحج، فبلغ النداء الآفاق، وأقبلت القوافل والركائب من كل فج عميق ملبيةً نداء التوحيد حول البيت العتيق.",
-        ayah: "«وَأَذِّن فِي النَّاسِ بِالْحَجِّ يَأْتُوكَ رِجَالًا وَعَلَىٰ كُلِّ ضَامِرٍ يَأْتِينَ مِن كُلِّ فَجٍّ عَمِيقٍ»"
+        title: "الأذان في الناس بالحج",
+        desc: "أمر الله خليله إبراهيم أن يؤذن في الناس بالحج، فلبّت القلوب وتوافدت القوافل من كل فج عميق.",
+        ayah: "﴿وَأَذِّن فِي النَّاسِ بِالْحَجِّ يَأْتُوكَ رِجَالًا وَعَلَىٰ كُلِّ ضَامِرٍ﴾"
       }
     ];
-
-    // بيانات الأذكار
-    const azkarData = {
-      morning: [
-        { text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَـهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.", count: "مرة واحدة" },
-        { text: "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ.", count: "مرة واحدة" },
-        { text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.", count: "٣ مرات" }
-      ],
-      evening: [
-        { text: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَـهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.", count: "مرة واحدة" },
-        { text: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.", count: "٣ مرات" },
-        { text: "بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.", count: "٣ مرات" }
-      ],
-      prophets: [
-        { text: "«رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ * رَبَّنَا وَاجْعَلْنَا مُسْلِمَيْنِ لَكَ وَمِن ذُرِّيَّتِنَا أُمَّةً مُّسْلِمَةً لَّكَ»", count: "دعاء إبراهيم وإسماعيل" },
-        { text: "«لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ»", count: "دعاء يونس عليه السلام" },
-        { text: "«رَبِّ اشْرَحْ لِي صَدْرِي * وَيَسِّرْ لِي أَمْرِي»", count: "دعاء موسى عليه السلام" }
-      ]
-    };
 
     let currentScene = 0;
     const videoEl = document.getElementById('cinema-video');
@@ -789,7 +716,6 @@
     function loadScene(index) {
       currentScene = index;
       const s = scenes[index];
-
       videoEl.poster = s.poster;
       videoEl.src = s.video;
       videoEl.load();
@@ -800,7 +726,6 @@
       document.getElementById('scene-desc').textContent = s.desc;
       document.getElementById('scene-ayah').textContent = s.ayah;
 
-      // تحديث أشرطة التقدم العلوية
       for (let i = 0; i < scenes.length; i++) {
         const bar = document.getElementById(`pbar-${i}`);
         const fill = document.getElementById(`pfill-${i}`);
@@ -810,89 +735,16 @@
           bar.classList.add('done');
           fill.style.width = '100%';
         } else if (i === index) {
-          setTimeout(() => { fill.style.width = '100%'; }, 50);
+          setTimeout(() => { fill.style.width = '100%'; }, 60);
           fill.style.transition = 'width 8s linear';
         } else {
           fill.style.transition = 'none';
         }
       }
 
-      document.getElementById('c-prev-btn').style.display = index > 0 ? 'block' : 'none';
+      document.getElementById('c-prev-btn').style.visibility = index === 0 ? 'hidden' : 'visible';
       const nextBtn = document.getElementById('c-next-btn');
       if (index === scenes.length - 1) {
         nextBtn.textContent = 'إنهاء ومشاركة القصة 📲';
-        nextBtn.onclick = () => {
-          sharePlatform();
-          closeCinema();
-        };
-      } else {
-        nextBtn.textContent = 'المشهد التالي ←';
-        nextBtn.onclick = nextScene;
-      }
-    }
-
-    function nextScene() {
-      if (currentScene < scenes.length - 1) loadScene(currentScene + 1);
-    }
-
-    function prevScene() {
-      if (currentScene > 0) loadScene(currentScene - 1);
-    }
-
-    function toggleSubtitle() {
-      const bottom = document.getElementById('cinema-bottom');
-      const btn = document.getElementById('toggle-text-btn');
-      bottom.classList.toggle('hidden-text');
-      btn.textContent = bottom.classList.contains('hidden-text') ? 'إظهار النص' : 'إخفاء النص';
-    }
-
-    // التنقل بين التبويبات
-    function switchTab(tabName, btnEl) {
-      document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
-      document.getElementById(`tab-${tabName}`).classList.add('active');
-      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-      btnEl.classList.add('active');
-    }
-
-    // المسبحة الإلكترونية
-    let tasbihCount = 0;
-    function incrementTasbih() {
-      tasbihCount++;
-      document.getElementById('tasbih-counter').textContent = tasbihCount;
-      if (navigator.vibrate) navigator.vibrate(25);
-    }
-    function resetTasbih() {
-      tasbihCount = 0;
-      document.getElementById('tasbih-counter').textContent = 0;
-    }
-
-    // عرض الأذكار
-    function filterAzkar(type, btnEl) {
-      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      const list = document.getElementById('azkar-list');
-      list.innerHTML = azkarData[type].map(item => `
-        <div class="zekr-card">
-          <div class="zekr-text">${item.text}</div>
-          <div class="zekr-footer">
-            <span>${item.count}</span>
-            <span style="cursor:pointer;" onclick="navigator.clipboard?.writeText('${item.text}')">نسخ الذكر</span>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function sharePlatform() {
-      const text = `شاهد قصة بناء البيت الحرام في تجربة بصرية سينمائية رائعة ✨\n${window.location.href}`;
-      if (navigator.share) {
-        navigator.share({ title: 'آفاق السيرة', text, url: window.location.href });
-      } else {
-        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-      }
-    }
-
-    // تحميل أذكار الصباح افتراضياً
-    filterAzkar('morning', document.querySelector('.filter-chip'));
-  </script>
-</body>
-</html>
+        nextBtn.onclick = () => { sharePlatform(); closeCinema(); };
+      
