@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>آفاق السيرة | قصة بناء البيت الحرام</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,400&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --emerald-dark: #071915;
+      --glass-bg: rgba(7, 25, 21, 0.72);
+      --glass-border: rgba(212, 175, 55, 0.28);
+      --text-main: #f8f6f0;
+      --text-muted: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--emerald-dark);
+      font-family: 'Cairo', sans-serif;
+      color: var(--text-main);
+    }
+
+    /* مسرح الـ 3D */
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      touch-action: none;
+    }
+
+    /* طبقة تدرج سينمائية خفيفة على الأطراف */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 45%, rgba(4, 15, 12, 0.75) 100%);
+    }
+
+    /* الهيدر العلوي */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(4, 15, 12, 0.85), transparent);
+      pointer-events: none;
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title span.tag {
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .brand-title h1 {
+      font-family: 'Amiri', serif;
+      font-size: 1.35rem;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .hint-badge {
+      pointer-events: auto;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(8px);
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* كارت السرد التفاعلي */
+    .story-panel {
+      position: fixed;
+      bottom: 54px;
+      left: 14px;
+      right: 14px;
+      z-index: 10;
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 20px;
+      padding: 16px 18px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .chapter-dots {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 24px;
+      height: 4px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      width: 42px;
+      background: var(--gold);
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+    }
+
+    .chapter-label {
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .story-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .story-text {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .verse-box {
+      background: rgba(212, 175, 55, 0.1);
+      border-right: 3px solid var(--gold);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-family: 'Amiri', serif;
+      font-size: 1.02rem;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #d4af37, #b5891d);
+      color: #061410;
+      flex: 1;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* التوقيع الاحترافي السفلي */
+    footer.dev-signature {
+      position: fixed;
+      bottom: 8px;
+      left: 14px;
+      right: 14px;
+      z-index: 12;
+      max-width: 520px;
+      margin: 0 auto;
+      height: 36px;
+      background: rgba(4, 15, 12, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: #94a3b8;
+    }
+
+    .dev-name {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      direction: ltr;
+    }
+
+    .dev-name strong {
+      color: var(--gold-light);
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .wa-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(37, 211, 102, 0.14);
+      border: 1px solid rgba(37, 211, 102, 0.45);
+      color: #4ade80;
+      text-decoration: none;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      direction: ltr;
+      transition: all 0.2s ease;
+    }
+
+    .wa-badge:hover, .wa-badge:active {
+      background: rgba(37, 211, 102, 0.28);
+      transform: scale(1.03);
+    }
+
+    .wa-badge svg {
+      width: 13px;
+      height: 13px;
+      fill: #25D366;
+    }
+
+    /* شاشة تحميل سريعة */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--emerald-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      transition: opacity 0.5s ease;
+    }
+
+    .spinner {
+      width: 38px;
+      height: 38px;
+      border: 3px solid rgba(212, 175, 55, 0.2);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loader">
+    <div class="spinner"></div>
+    <span style="font-size: 0.85rem; color: var(--gold-light);">جاري تهيئة المشهد التفاعلي...</span>
+  </div>
+
+  <div id="canvas-container"></div>
+  <div class="vignette"></div>
+
+  <header>
+    <div class="brand-title">
+      <span class="tag">تجربة بصرية تفاعلية 3D</span>
+      <h1>قصة بناء البيت الحرام</h1>
+    </div>
+    <div class="hint-badge">
+      <span>👆</span>
+      <span>حرّك المشهد بإصبعك</span>
+    </div>
+  </header>
+
+  <section class="story-panel" id="story-panel">
+    <div class="chapter-dots">
+      <span class="chapter-label" id="chapter-label">المشهد ١ من ٣</span>
+      <div class="dots">
+        <div class="dot active" onclick="goToChapter(0)"></div>
+        <div class="dot" onclick="goToChapter(1)"></div>
+        <div class="dot" onclick="goToChapter(2)"></div>
+      </div>
+    </div>
+
+    <h2 class="story-title" id="story-title">وادي مكة غير ذي زرع</h2>
+    <p class="story-text" id="story-text">
+      في قلب صحراء قاحلة تحيط بها الجبال الصخرية، لم يكن هناك زرع ولا ماء ولا أنيس. ترك سيدنا إبراهيم عليه السلام زوجته هاجر وابنه الرضيع إسماعيل بأمر الله، لتتفجر زمزم وتبدأ الحياة تدب في الوادي وتنزل حولهم قبيلة جُرهم.
+    </p>
+    <div class="verse-box" id="verse-box"></div>
+
+    <div class="controls-row">
+      <button class="btn btn-secondary" id="prev-btn" onclick="prevChapter()" style="display:none;">السابق</button>
+      <button class="btn btn-primary" id="next-btn" onclick="nextChapter()">المشهد التالي ←</button>
+    </div>
+  </section>
+
+  <footer class="dev-signature">
+    <div class="dev-name">
+      <span>Crafted by</span>
+      <strong>ahmed abohany</strong>
+    </div>
+    <a class="wa-badge" href="https://wa.me/201017197034" target="_blank" rel="noopener" aria-label="تواصل واتساب">
+      <svg viewBox="0 0 32 32"><path d="M16 2C8.28 2 2 8.28 2 16c0 2.47.65 4.88 1.88 7L2 30l7.18-1.84A13.93 13.93 0 0 0 16 30c7.72 0 14-6.28 14-14S23.72 2 16 2zm7.92 19.64c-.33.93-1.93 1.78-2.68 1.89-.69.1-1.56.15-2.52-.16-.58-.19-1.33-.44-2.29-.85-4.03-1.74-6.66-5.8-6.86-6.07-.2-.27-1.64-2.18-1.64-4.16 0-1.98 1.04-2.95 1.41-3.35.37-.4.8-.5 1.07-.5.27 0 .53 0 .77.01.25.01.58-.09.91.69.33.8 1.14 2.78 1.24 2.98.1.2.17.44.03.7-.13.27-.2.44-.4.67-.2.23-.42.52-.6.7-.2.2-.41.41-.18.81.23.4 1.03 1.7 2.21 2.75 1.52 1.35 2.8 1.77 3.2 1.97.4.2.63.17.87-.1.23-.27 1-1.17 1.27-1.57.27-.4.53-.33.9-.2.37.13 2.33 1.1 2.73 1.3.4.2.67.3.77.47.1.17.1.97-.23 1.9z"/></svg>
+      <span>01017197034</span>
+    </a>
+  </footer>
+
+  <!-- مكتبات Three.js من CDN موثوق -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // بيانات الفصول التفاعلية
+    const chapters = [
+      {
+        label: "المشهد ١ من ٣ • البدايات",
+        title: "وادي مكة غير ذي زرع",
+        text: "في قلب صحراء قاحلة تحيط بها الجبال، لم يكن هناك زرع ولا ماء. ترك سيدنا إبراهيم عليه السلام زوجته هاجر وابنه إسماعيل بأمر الله، لتتفجر زمزم وتبدأ الحياة تدب في الوادي.",
+        verse: "",
+        camPos: { x: 14, y: 8, z: 16 },
+        targetPos: { x: 0, y: 1.5, z: 0 },
+        skyColor: 0x1a140d,
+        fogColor: 0x2b1e12,
+        sunIntensity: 1.6,
+        sunColor: 0xffd28a,
+        caravanSpeed: 0.4
+      },
+      {
+        label: "المشهد ٢ من ٣ • البناء العظيم",
+        title: "وَإِذْ يَرْفَعُ إِبْرَاهِيمُ الْقَوَاعِدَ",
+        text: "حين اشتد عود إسماعيل، أمر الله نبيه ببناء البيت. كان إبراهيم يبني وإسماعيل يناوله الحجارة، حتى ارتفع البناء واكتمل صرح التوحيد في قلب الجزيرة.",
+        verse: "«رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ»",
+        camPos: { x: 6.5, y: 4.2, z: 7.5 },
+        targetPos: { x: 0, y: 2.2, z: 0 },
+        skyColor: 0x1f170c,
+        fogColor: 0x3b2814,
+        sunIntensity: 2.2,
+        sunColor: 0xffb84d,
+        caravanSpeed: 0.8
+      },
+      {
+        label: "المشهد ٣ من ٣ • النداء الخالد",
+        title: "وَأَذِّن فِي النَّاسِ بِالْحَجِّ",
+        text: "أمر الله إبراهيم أن ينادي في الناس بالحج، فاستجابت القلوب وأقبلت القوافل من كل فج عميق على الإبل والركائب، ليظل البيت عامراً بالذكر والطواف إلى يوم الدين.",
+        verse: "«رَبَّنَا وَاجْعَلْنَا مُسْلِمَيْنِ لَكَ وَمِن ذُرِّيَّتِنَا أُمَّةً مُّسْلِمَةً لَّكَ»",
+        camPos: { x: -8, y: 5.5, z: 10 },
+        targetPos: { x: 0, y: 2.0, z: 0 },
+        skyColor: 0x0d1b1e,
+        fogColor: 0x1e2c2f,
+        sunIntensity: 1.9,
+        sunColor: 0xff9e5e,
+        caravanSpeed: 1.3
+      }
+    ];
+
+    let currentChapter = 0;
+
+    // تهيئة المشهد والكاميرا
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(chapters[0].skyColor);
+    scene.fog = new THREE.FogExp2(chapters[0].fogColor, 0.028);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 150);
+    camera.position.set(14, 8, 16);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.maxPolarAngle = Math.PI / 2 - 0.06;
+    controls.minDistance = 4.5;
+    controls.maxDistance = 26;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.45;
+
+    // إيقاف الدوران التلقائي مؤقتاً عند لمس المستخدم
+    controls.addEventListener('start', () => { controls.autoRotate = false; });
+
+    // الإضاءة السينمائية
+    const ambientLight = new THREE.HemisphereLight(0xffe8c2, 0x2b1d0e, 0.9);
+    scene.add(ambientLight);
+
+    const sunLight = new THREE.DirectionalLight(chapters[0].sunColor, chapters[0].sunIntensity);
+    sunLight.position.set(15, 22, 12);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.width = 1024;
+    sunLight.shadow.mapSize.height = 1024;
+    sunLight.shadow.camera.near = 2;
+    sunLight.shadow.camera.far = 60;
+    const d = 18;
+    sunLight.shadow.camera.left = -d;
+    sunLight.shadow.camera.right = d;
+    sunLight.shadow.camera.top = d;
+    sunLight.shadow.camera.bottom = -d;
+    scene.add(sunLight);
+
+    // 1. أرضية الصحراء والكثبان الرملية 3D
+    const groundGeo = new THREE.PlaneGeometry(120, 120, 90, 90);
+    groundGeo.rotateX(-Math.PI / 2);
+    const posAttr = groundGeo.attributes.position;
+    for (let i = 0; i < posAttr.count; i++) {
+      const x = posAttr.getX(i);
+      const z = posAttr.getZ(i);
+      const distFromCenter = Math.sqrt(x * x + z * z);
+      // تسطيح منطقة الحرم في المنتصف، ورفع الكثبان والجبال في المحيط
+      if (distFromCenter > 6.5) {
+        const wave = Math.sin(x * 0.18) * Math.cos(z * 0.18) * 1.4;
+        const mountain = Math.max(0, (distFromCenter - 14) * 0.22) * (0.6 + 0.4 * Math.sin(x * 0.3 + z * 0.2));
+        posAttr.setY(i, wave + mountain);
+      }
+    }
+    groundGeo.computeVertexNormals();
+
+    const groundMat = new THREE.MeshStandardMaterial({
+      color: 0xc29356,
+      roughness: 0.92,
+      metalness: 0.05
+    });
+    const ground = new THREE.Mesh(groundGeo, groundMat);
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    // صحن المطاف الدائري الرخامي الهادئ
+    const matafGeo = new THREE.CylinderGeometry(6.2, 6.4, 0.08, 48);
+    const matafMat = new THREE.MeshStandardMaterial({
+      color: 0xe6dcc8,
+      roughness: 0.4,
+      metalness: 0.1
+    });
+    const mataf = new THREE.Mesh(matafGeo, matafMat);
+    mataf.position.y = 0.02;
+    mataf.receiveShadow = true;
+    scene.add(mataf);
+
+    // 2. بناء مجسم الكعبة المشرفة بتفاصيل معمارية
+    const kaabaGroup = new THREE.Group();
+
+    // قاعدة الشاذروان
+    const baseGeo = new THREE.BoxGeometry(3.5, 0.22, 3.5);
+    const marbleMat = new THREE.MeshStandardMaterial({ color: 0xdfd3be, roughness: 0.3 });
+    const baseMesh = new THREE.Mesh(baseGeo, marbleMat);
+    baseMesh.position.y = 0.15;
+    baseMesh.castShadow = true;
+    baseMesh.receiveShadow = true;
+    kaabaGroup.add(baseMesh);
+
+    // جسم الكعبة (الكسوة السوداء الفاخرة)
+    const bodyGeo = new THREE.BoxGeometry(3.2, 3.8, 3.2);
+    const kiswahMat = new THREE.MeshStandardMaterial({
+      color: 0x111113,
+      roughness: 0.55,
+      metalness: 0.15
+    });
+    const bodyMesh = new THREE.Mesh(bodyGeo, kiswahMat);
+    bodyMesh.position.y = 2.15;
+    bodyMesh.castShadow = true;
+    bodyMesh.receiveShadow = true;
+    kaabaGroup.add(bodyMesh);
+
+    // الحزام الذهبي العلوي
+    const goldMat = new THREE.MeshStandardMaterial({
+      color: 0xd4af37,
+      roughness: 0.28,
+      metalness: 0.85,
+      emissive: 0x3a2a04,
+      emissiveIntensity: 0.35
+    });
+    const beltGeo = new THREE.BoxGeometry(3.24, 0.32, 3.24);
+    const beltMesh = new THREE.Mesh(beltGeo, goldMat);
+    beltMesh.position.y = 3.25;
+    kaabaGroup.add(beltMesh);
+
+    // باب الكعبة الذهبي
+    const doorGeo = new THREE.BoxGeometry(0.65, 1.25, 0.08);
+    const doorMesh = new THREE.Mesh(doorGeo, goldMat);
+    doorMesh.position.set(0.65, 1.65, 1.61);
+    kaabaGroup.add(doorMesh);
+
+    // حجر إسماعيل (الحطيم)
+    const hijrCurve = new THREE.TorusGeometry(1.55, 0.12, 12, 32, Math.PI);
+    const hijrMesh = new THREE.Mesh(hijrCurve, marbleMat);
+    hijrMesh.rotation.x = Math.PI / 2;
+    hijrMesh.rotation.z = Math.PI;
+    hijrMesh.position.set(0, 0.25, -1.8);
+    hijrMesh.castShadow = true;
+    kaabaGroup.add(hijrMesh);
+
+    scene.add(kaabaGroup);
+
+    // 3. قوافل تتحرك في الأفق حول الوادي (تضفي حياة وحركة)
+    const caravanGroup = new THREE.Group();
+    const caravanMat = new THREE.MeshStandardMaterial({ color: 0x4a3219, roughness: 0.8 });
+    const travelers = [];
+
+    for (let i = 0; i < 14; i++) {
+      const unit = new THREE.Group();
+      // جسم الجمل/الراحلة المبسط بظل سينمائي
+      const body = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.25, 0.55), caravanMat);
+      body.position.y = 0.35;
+      body.castShadow = true;
+      const neck = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.35, 0.12), caravanMat);
+      neck.position.set(0, 0.55, 0.28);
+      neck.rotation.x = -0.3;
+      const rider = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.32, 8), new THREE.MeshStandardMaterial({ color: 0xf1e6d2 }));
+      rider.position.set(0, 0.62, -0.02);
+
+      unit.add(body, neck, rider);
+      const angle = (i / 14) * Math.PI * 2;
+      const radius = 8.2 + (i % 3) * 1.1;
+      unit.userData = { angle, radius, speedOffset: 0.8 + (i % 4) * 0.15, phase: i };
+      caravanGroup.add(unit);
+      travelers.push(unit);
+    }
+    scene.add(caravanGroup);
+
+    // 4. ذرات رمال ونور ذهبية متطايرة في الجو
+    const particlesCount = 320;
+    const pGeo = new THREE.BufferGeometry();
+    const pPositions = new Float32Array(particlesCount * 3);
+    for (let i = 0; i < particlesCount * 3; i += 3) {
+      pPositions[i] = (Math.random() - 0.5) * 35;
+      pPositions[i + 1] = Math.random() * 10 + 0.3;
+      pPositions[i + 2] = (Math.random() - 0.5) * 35;
+    }
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+    const pMat = new THREE.PointsMaterial({
+      color: 0xf3d078,
+      size: 0.09,
+      transparent: true,
+      opacity: 0.65
+    });
+    const dustParticles = new THREE.Points(pGeo, pMat);
+    scene.add(dustParticles);
+
+    // انتقال ناعم للكاميرا عند تغيير المشهد
+    let targetCamPos = new THREE.Vector3(14, 8, 16);
+    let targetLookAt = new THREE.Vector3(0, 1.5, 0);
+    let isTransitioning = false;
+
+    window.goToChapter = function(index) {
+      currentChapter = index;
+      const ch = chapters[index];
+
+      // تحديث الواجهة
+      document.getElementById('chapter-label').textContent = ch.label;
+      document.getElementById('story-title').textContent = ch.title;
+      document.getElementById('story-text').textContent = ch.text;
+
+      const verseBox = document.getElementById('verse-box');
+      if (ch.verse) {
+        verseBox.textContent = ch.verse;
+        verseBox.style.display = 'block';
+      } else {
+        verseBox.style.display = 'none';
+      }
+
+      document.querySelectorAll('.dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+      });
+
+      document.getElementById('prev-btn').style.display = index > 0 ? 'inline-flex' : 'none';
+      const nextBtn = document.getElementById('next-btn');
+      if (index === chapters.length - 1) {
+        nextBtn.textContent = 'مشاركة التجربة 📲';
+        nextBtn.onclick = shareApp;
+      } else {
+        nextBtn.textContent = 'المشهد التالي ←';
+        nextBtn.onclick = window.nextChapter;
+      }
+
+      // تحديث الإضاءة والكاميرا
+      scene.background.setHex(ch.skyColor);
+      scene.fog.color.setHex(ch.fogColor);
+      sunLight.color.setHex(ch.sunColor);
+      sunLight.intensity = ch.sunIntensity;
+
+      targetCamPos.set(ch.camPos.x, ch.camPos.y, ch.camPos.z);
+      targetLookAt.set(ch.targetPos.x, ch.targetPos.y, ch.targetPos.z);
+      isTransitioning = true;
+      controls.autoRotate = true;
+    };
+
+    window.nextChapter = function() {
+      if (currentChapter < chapters.length - 1) {
+        window.goToChapter(currentChapter + 1);
+      }
+    };
+
+    window.prevChapter = function() {
+      if (currentChapter > 0) {
+        window.goToChapter(currentChapter - 1);
+      }
+    };
+
+    function shareApp() {
+      const shareText = `تأمل قصة بناء البيت الحرام في تجربة بصرية تفاعلية 3D ✨\n${window.location.href}`;
+      if (navigator.share) {
+        navigator.share({ title: 'آفاق السيرة 3D', text: shareText, url: window.location.href });
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank');
+      }
+    }
+
+    // حلقة التحريك (60 FPS)
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const elapsed = clock.getElapsedTime();
+      const speedMult = chapters[currentChapter].caravanSpeed;
+
+      // تحريك القوافل حول الوادي بحركة مشي طبيعية
+      travelers.forEach(unit => {
+        unit.userData.angle += 0.0025 * speedMult * unit.userData.speedOffset;
+        const a = unit.userData.angle;
+        const r = unit.userData.radius;
+        unit.position.x = Math.cos(a) * r;
+        unit.position.z = Math.sin(a) * r;
+        unit.position.y = Math.abs(Math.sin(elapsed * 4 + unit.userData.phase)) * 0.04;
+        unit.rotation.y = -a;
+      });
+
+      // تحريك ذرات الرمال الذهبية
+      dustParticles.rotation.y = elapsed * 0.03;
+      dustParticles.position.y = Math.sin(elapsed * 0.5) * 0.15;
+
+      // تحريك الكاميرا بنعومة عند الانتقال بين الفصول
+      if (isTransitioning) {
+        camera.position.lerp(targetCamPos, 0.045);
+        controls.target.lerp(targetLookAt, 0.05);
+        if (camera.position.distanceTo(targetCamPos) < 0.15) {
+          isTransitioning = false;
+        }
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    // إخفاء شاشة التحميل بعد تجهيز المشهد
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const loader = document.getElementById('loader');
+        loader.style.opacity = '0';
+        setTimeout(() => loader.remove(), 500);
+      }, 400);
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    animate();
+  </script>
+</body>
+</html>
