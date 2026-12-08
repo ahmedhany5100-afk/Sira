@@ -19,605 +19,185 @@
       --text-muted: #cbd5e1;
       --nav-height: 64px;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      font-family: 'Cairo', sans-serif;
-      min-height: 100dvh;
-      overflow-x: hidden;
-      padding-bottom: calc(var(--nav-height) + 16px);
+      background-color: var(--bg-dark); color: var(--text-main);
+      font-family: 'Cairo', sans-serif; min-height: 100dvh;
+      overflow-x: hidden; padding-bottom: calc(var(--nav-height) + 16px);
     }
-
     .app-header {
-      padding: 20px 18px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      padding: 20px 18px 12px; display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 20;
       background: linear-gradient(to bottom, rgba(16, 42, 34, 0.96) 75%, rgba(16, 42, 34, 0));
       backdrop-filter: blur(8px);
     }
-
-    .logo-area span {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--gold);
-      font-weight: 700;
-    }
-
-    .logo-area h1 {
-      font-family: 'Amiri', serif;
-      font-size: 1.55rem;
-      color: #fff;
-      line-height: 1.2;
-    }
-
+    .logo-area span { display: block; font-size: 0.72rem; color: var(--gold); font-weight: 700; }
+    .logo-area h1 { font-family: 'Amiri', serif; font-size: 1.55rem; color: #fff; line-height: 1.2; }
     .badge-live {
-      background: rgba(224, 188, 72, 0.14);
-      border: 1px solid var(--gold-border);
-      color: var(--gold-soft);
-      font-size: 0.72rem;
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-weight: 600;
+      background: rgba(224, 188, 72, 0.14); border: 1px solid var(--gold-border);
+      color: var(--gold-soft); font-size: 0.72rem; padding: 4px 10px; border-radius: 20px; font-weight: 600;
     }
-
-    .tab-view {
-      display: none;
-      padding: 6px 16px 20px;
-      animation: fadeIn 0.35s ease;
-    }
-
-    .tab-view.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .section-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--gold-soft);
-      margin: 14px 0 12px;
-    }
-
+    .tab-view { display: none; padding: 6px 16px 20px; animation: fadeIn 0.3s ease; }
+    .tab-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .section-title { font-size: 0.95rem; font-weight: 700; color: var(--gold-soft); margin: 14px 0 12px; }
     .hero-story-card {
-      position: relative;
-      height: 450px;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid var(--gold-border);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-      cursor: pointer;
+      position: relative; height: 450px; border-radius: 22px; overflow: hidden;
+      border: 1px solid var(--gold-border); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); cursor: pointer;
     }
-
-    .hero-story-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
+    .hero-story-card img { width: 100%; height: 100%; object-fit: cover; }
     .hero-overlay {
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background: linear-gradient(to top, rgba(10, 28, 22, 0.96) 15%, rgba(10, 28, 22, 0.35) 55%, rgba(10, 28, 22, 0.15) 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 22px 20px;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 22px 20px;
     }
-
     .story-pill {
-      align-self: flex-start;
-      background: var(--gold);
-      color: #102a22;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 20px;
-      margin-bottom: 10px;
+      align-self: flex-start; background: var(--gold); color: #102a22;
+      font-size: 0.72rem; font-weight: 800; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px;
     }
-
-    .hero-overlay h2 {
-      font-family: 'Amiri', serif;
-      font-size: 1.75rem;
-      color: #fff;
-      margin-bottom: 6px;
-    }
-
-    .hero-overlay p {
-      font-size: 0.85rem;
-      color: #e2e8f0;
-      line-height: 1.55;
-      margin-bottom: 16px;
-    }
-
+    .hero-overlay h2 { font-family: 'Amiri', serif; font-size: 1.75rem; color: #fff; margin-bottom: 6px; }
+    .hero-overlay p { font-size: 0.85rem; color: #e2e8f0; line-height: 1.55; margin-bottom: 16px; }
     .watch-btn {
-      background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      color: #fff;
-      padding: 12px 18px;
-      border-radius: 14px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      font-size: 0.9rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
+      background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3); color: #fff; padding: 12px 18px;
+      border-radius: 14px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; cursor: pointer;
     }
-
-    .upcoming-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 8px;
-    }
-
-    .upcoming-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 16px 14px;
-    }
-
+    .upcoming-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+    .upcoming-card { background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 16px 14px; }
     .upcoming-card span.soon {
-      display: inline-block;
-      font-size: 0.68rem;
-      color: var(--gold);
-      background: rgba(224, 188, 72, 0.12);
-      padding: 2px 8px;
-      border-radius: 10px;
-      margin-bottom: 8px;
+      display: inline-block; font-size: 0.68rem; color: var(--gold);
+      background: rgba(224, 188, 72, 0.12); padding: 2px 8px; border-radius: 10px; margin-bottom: 8px;
     }
-
-    .upcoming-card h3 {
-      font-family: 'Amiri', serif;
-      font-size: 1.15rem;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-
-    .upcoming-card p {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
+    .upcoming-card h3 { font-family: 'Amiri', serif; font-size: 1.15rem; color: #fff; margin-bottom: 4px; }
+    .upcoming-card p { font-size: 0.75rem; color: var(--text-muted); }
     .tasbih-box {
-      background: linear-gradient(145deg, #1b4337, #122e25);
-      border: 1px solid var(--gold-border);
-      border-radius: 20px;
-      padding: 20px;
-      text-align: center;
-      margin-bottom: 18px;
+      background: linear-gradient(145deg, #1b4337, #122e25); border: 1px solid var(--gold-border);
+      border-radius: 20px; padding: 20px; text-align: center; margin-bottom: 18px;
     }
-
-    .tasbih-count {
-      font-size: 2.7rem;
-      font-weight: 800;
-      color: var(--gold);
-      margin: 6px 0;
-      font-variant-numeric: tabular-nums;
-    }
-
+    .tasbih-count { font-size: 2.7rem; font-weight: 800; color: var(--gold); margin: 6px 0; font-variant-numeric: tabular-nums; }
     .tasbih-btn {
-      background: linear-gradient(135deg, #e0bc48, #c29b27);
-      color: #102a22;
-      border: none;
-      padding: 12px 32px;
-      border-radius: 30px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      font-size: 0.95rem;
-      cursor: pointer;
+      background: linear-gradient(135deg, #e0bc48, #c29b27); color: #102a22; border: none;
+      padding: 12px 32px; border-radius: 30px; font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 0.95rem; cursor: pointer;
     }
-
-    .tasbih-btn:active {
-      transform: scale(0.95);
-    }
-
-    .azkar-filter {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      overflow-x: auto;
-    }
-
+    .tasbih-btn:active { transform: scale(0.95); }
+    .azkar-filter { display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; }
     .filter-chip {
-      background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text-muted);
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-family: 'Cairo', sans-serif;
-      cursor: pointer;
-      white-space: nowrap;
+      background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.14); color: var(--text-muted);
+      padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-family: 'Cairo', sans-serif; cursor: pointer; white-space: nowrap;
     }
-
-    .filter-chip.active {
-      background: rgba(224, 188, 72, 0.22);
-      border-color: var(--gold);
-      color: var(--gold-soft);
-      font-weight: 700;
-    }
-
-    .zekr-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-
-    .zekr-text {
-      font-family: 'Amiri', serif;
-      font-size: 1.2rem;
-      line-height: 1.85;
-      color: #fff;
-      margin-bottom: 10px;
-    }
-
+    .filter-chip.active { background: rgba(224, 188, 72, 0.22); border-color: var(--gold); color: var(--gold-soft); font-weight: 700; }
+    .zekr-card { background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 16px; margin-bottom: 12px; cursor: pointer; }
+    .zekr-text { font-family: 'Amiri', serif; font-size: 1.2rem; line-height: 1.85; color: #fff; margin-bottom: 10px; }
     .zekr-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      color: var(--gold);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 8px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem;
+      color: var(--gold); border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 8px;
     }
-
-    .about-card {
-      background: var(--bg-card);
-      border: 1px solid var(--gold-border);
-      border-radius: 20px;
-      padding: 24px 20px;
-      text-align: center;
-      margin-top: 10px;
-    }
-
-    .about-card h2 {
-      font-family: 'Amiri', serif;
-      font-size: 1.5rem;
-      color: var(--gold-soft);
-      margin-bottom: 10px;
-    }
-
-    .about-card p {
-      font-size: 0.88rem;
-      color: #e2e8f0;
-      line-height: 1.75;
-      margin-bottom: 18px;
-    }
-
-    .credits-box {
-      margin-top: 28px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      direction: ltr;
-    }
-
-    .credits-text {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .credits-text strong {
-      color: var(--gold-soft);
-      font-weight: 700;
-    }
-
+    .about-card { background: var(--bg-card); border: 1px solid var(--gold-border); border-radius: 20px; padding: 24px 20px; text-align: center; margin-top: 10px; }
+    .about-card h2 { font-family: 'Amiri', serif; font-size: 1.5rem; color: var(--gold-soft); margin-bottom: 10px; }
+    .about-card p { font-size: 0.88rem; color: #e2e8f0; line-height: 1.75; margin-bottom: 18px; }
+    .credits-box { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: center; align-items: center; gap: 10px; direction: ltr; }
+    .credits-text { font-size: 0.78rem; color: var(--text-muted); }
+    .credits-text strong { color: var(--gold-soft); font-weight: 700; }
     .wa-icon-only {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: rgba(37, 211, 102, 0.14);
-      border: 1px solid rgba(37, 211, 102, 0.45);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      width: 30px; height: 30px; border-radius: 50%; background: rgba(37, 211, 102, 0.14);
+      border: 1px solid rgba(37, 211, 102, 0.45); display: inline-flex; align-items: center; justify-content: center;
     }
-
-    .wa-icon-only svg {
-      width: 15px;
-      height: 15px;
-      fill: #25D366;
-    }
-
+    .wa-icon-only svg { width: 15px; height: 15px; fill: #25D366; }
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: var(--nav-height);
-      background: rgba(16, 42, 34, 0.96);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      z-index: 30;
+      position: fixed; bottom: 0; left: 0; right: 0; height: var(--nav-height);
+      background: rgba(16, 42, 34, 0.96); backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: space-around; align-items: center; z-index: 30;
     }
-
     .nav-item {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.75rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-      padding: 6px 16px;
+      background: none; border: none; color: var(--text-muted); font-family: 'Cairo', sans-serif;
+      font-size: 0.75rem; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; padding: 6px 16px;
     }
-
-    .nav-item.active {
-      color: var(--gold);
-      font-weight: 700;
-    }
-
-    .nav-item svg {
-      width: 21px;
-      height: 21px;
-      fill: currentColor;
-    }
-
-    .cinema-player {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: #000;
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .cinema-player.open {
-      display: flex;
-    }
-
-    .cinema-video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 1;
-    }
-
+    .nav-item.active { color: var(--gold); font-weight: 700; }
+    .nav-item svg { width: 21px; height: 21px; fill: currentColor; }
+    .cinema-player { position: fixed; inset: 0; z-index: 100; background: #000; display: none; flex-direction: column; justify-content: space-between; }
+    .cinema-player.open { display: flex; }
+    .cinema-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
     .cinema-gradient {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
       background: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, transparent 20%, transparent 55%, rgba(0,0,0,0.88) 86%, rgba(0,0,0,0.96) 100%);
     }
-
-    .cinema-top {
-      position: relative;
-      z-index: 5;
-      padding: 14px 14px 0;
-    }
-
-    .progress-bars {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .p-bar {
-      flex: 1;
-      height: 3px;
-      background: rgba(255, 255, 255, 0.28);
-      border-radius: 3px;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .p-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--gold);
-      transition: width 0.25s linear;
-    }
-
-    .p-bar.done .p-bar-fill {
-      width: 100%;
-    }
-
-    .cinema-header-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .cinema-badge {
-      font-size: 0.78rem;
-      color: var(--gold-soft);
-      font-weight: 700;
-    }
-
-    .cinema-actions {
-      display: flex;
-      gap: 8px;
-    }
-
+    .cinema-top { position: relative; z-index: 5; padding: 14px 14px 0; }
+    .progress-bars { display: flex; gap: 6px; margin-bottom: 12px; }
+    .p-bar { flex: 1; height: 3px; background: rgba(255, 255, 255, 0.28); border-radius: 3px; overflow: hidden; cursor: pointer; }
+    .p-bar-fill { height: 100%; width: 0%; background: var(--gold); }
+    .p-bar.done .p-bar-fill { width: 100%; }
+    .cinema-header-controls { display: flex; justify-content: space-between; align-items: center; }
+    .cinema-badge { font-size: 0.78rem; color: var(--gold-soft); font-weight: 700; }
+    .cinema-actions { display: flex; gap: 8px; }
     .icon-circle-btn {
-      background: rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #fff;
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.74rem;
-      cursor: pointer;
+      background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff; padding: 6px 12px; border-radius: 20px; font-family: 'Cairo', sans-serif; font-size: 0.74rem; cursor: pointer;
     }
-
-    .cinema-bottom {
-      position: relative;
-      z-index: 5;
-      padding: 20px 18px 26px;
-      transition: opacity 0.3s ease;
-    }
-
-    .cinema-bottom.hidden-text .subtitle-content {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .subtitle-content {
-      margin-bottom: 16px;
-    }
-
-    .scene-title {
-      font-family: 'Amiri', serif;
-      font-size: 1.55rem;
-      color: var(--gold-soft);
-      margin-bottom: 6px;
-    }
-
-    .scene-desc {
-      font-size: 0.92rem;
-      line-height: 1.7;
-      color: #f8fafc;
-    }
-
-    .scene-ayah {
-      margin-top: 10px;
-      padding-right: 10px;
-      border-right: 2px solid var(--gold);
-      font-family: 'Amiri', serif;
-      font-size: 1.08rem;
-      color: var(--gold-soft);
-    }
-
-    .cinema-nav-btns {
-      display: flex;
-      gap: 10px;
-    }
-
-    .c-btn {
-      flex: 1;
-      padding: 11px;
-      border-radius: 14px;
-      border: none;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .c-btn-prev {
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-      flex: 0.45;
-    }
-
-    .c-btn-next {
-      background: linear-gradient(135deg, #e0bc48, #c29b27);
-      color: #102a22;
-    }
+    .cinema-bottom { position: relative; z-index: 5; padding: 20px 18px 26px; transition: opacity 0.3s ease; }
+    .cinema-bottom.hidden-text .subtitle-content { opacity: 0; pointer-events: none; }
+    .subtitle-content { margin-bottom: 16px; }
+    .scene-title { font-family: 'Amiri', serif; font-size: 1.55rem; color: var(--gold-soft); margin-bottom: 6px; }
+    .scene-desc { font-size: 0.92rem; line-height: 1.7; color: #f8fafc; }
+    .scene-ayah { margin-top: 10px; padding-right: 10px; border-right: 2px solid var(--gold); font-family: 'Amiri', serif; font-size: 1.08rem; color: var(--gold-soft); }
+    .cinema-nav-btns { display: flex; gap: 10px; }
+    .c-btn { flex: 1; padding: 11px; border-radius: 14px; border: none; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .c-btn-prev { background: rgba(255, 255, 255, 0.16); color: #fff; flex: 0.45; }
+    .c-btn-next { background: linear-gradient(135deg, #e0bc48, #c29b27); color: #102a22; }
   </style>
 </head>
 <body>
-
   <header class="app-header">
-    <div class="logo-area">
-      <span>منصة السيرة التفاعلية</span>
-      <h1>آفاق السيرة</h1>
-    </div>
+    <div class="logo-area"><span>منصة السيرة التفاعلية</span><h1>آفاق السيرة</h1></div>
     <div class="badge-live">إخراج سينمائي</div>
   </header>
 
   <main id="tab-stories" class="tab-view active">
     <div class="section-title">الفيلم الوثائقي المتاح</div>
-
     <div class="hero-story-card" onclick="openCinema()">
       <img src="p3.jpg" alt="قصة بناء البيت الحرام" onerror="this.src='p2.jpg'" />
       <div class="hero-overlay">
         <span class="story-pill">٣ مشاهد سينمائية</span>
         <h2>قصة بناء البيت الحرام</h2>
         <p>رحلة بصرية من تفجر بئر زمزم في الوادي القاحل، إلى رفع القواعد، وتوافد القوافل من كل فج عميق.</p>
-        <button class="watch-btn">
-          <span>▶</span>
-          <span>بدء المشاهدة السينمائية</span>
-        </button>
+        <button class="watch-btn" type="button"><span>▶</span><span>بدء المشاهدة السينمائية</span></button>
       </div>
     </div>
-
     <div class="section-title" style="margin-top: 22px;">قصص قيد الإنتاج</div>
     <div class="upcoming-grid">
-      <div class="upcoming-card">
-        <span class="soon">قريباً</span>
-        <h3>سفينة نوح عليه السلام</h3>
-        <p>مشاهد الطوفان وبناء الفلك في قلب الصحراء.</p>
-      </div>
-      <div class="upcoming-card">
-        <span class="soon">قريباً</span>
-        <h3>موسى وانشقاق البحر</h3>
-        <p>لحظة العبور العظيم ونجاة المؤمنين.</p>
-      </div>
+      <div class="upcoming-card"><span class="soon">قريباً</span><h3>سفينة نوح عليه السلام</h3><p>مشاهد الطوفان وبناء الفلك في قلب الصحراء.</p></div>
+      <div class="upcoming-card"><span class="soon">قريباً</span><h3>موسى وانشقاق البحر</h3><p>لحظة العبور العظيم ونجاة المؤمنين.</p></div>
     </div>
   </main>
 
   <section id="tab-azkar" class="tab-view">
     <div class="tasbih-box">
       <div style="display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px;" id="tasbih-tabs">
-        <button class="filter-chip active" onclick="selectZekr(0, this)">سبحان الله</button>
-        <button class="filter-chip" onclick="selectZekr(1, this)">الحمد لله</button>
-        <button class="filter-chip" onclick="selectZekr(2, this)">لا إله إلا الله</button>
-        <button class="filter-chip" onclick="selectZekr(3, this)">الله أكبر</button>
+        <button type="button" class="filter-chip active" onclick="selectZekr(0)">سبحان الله</button>
+        <button type="button" class="filter-chip" onclick="selectZekr(1)">الحمد لله</button>
+        <button type="button" class="filter-chip" onclick="selectZekr(2)">لا إله إلا الله</button>
+        <button type="button" class="filter-chip" onclick="selectZekr(3)">الله أكبر</button>
       </div>
       <div style="font-size: 1.35rem; font-family: 'Amiri', serif; color: var(--gold-soft); margin-bottom: 4px;" id="active-zekr-title">سبحان الله</div>
       <div class="tasbih-count" id="tasbih-counter">0 <span style="font-size: 1rem; color: var(--text-muted);">/ 100</span></div>
       <div style="display: flex; justify-content: center; gap: 10px; margin-top: 10px;">
-        <button class="tasbih-btn" onclick="incrementTasbih()">اضغط للتسبيح</button>
-        <button class="filter-chip" onclick="resetTasbih()" style="border-radius: 30px;">تصفير الكل</button>
+        <button type="button" class="tasbih-btn" onclick="incrementTasbih()">اضغط للتسبيح</button>
+        <button type="button" class="filter-chip" onclick="resetTasbih()" style="border-radius: 30px;">تصفير الكل</button>
       </div>
     </div>
-
     <div class="azkar-filter">
-      <button class="filter-chip active" onclick="filterAzkar('morning', this)">أذكار الصباح</button>
-      <button class="filter-chip" onclick="filterAzkar('evening', this)">أذكار المساء</button>
-      <button class="filter-chip" onclick="filterAzkar('prophets', this)">أدعية الأنبياء</button>
+      <button type="button" class="filter-chip active" onclick="filterAzkar('morning', this)">أذكار الصباح</button>
+      <button type="button" class="filter-chip" onclick="filterAzkar('evening', this)">أذكار المساء</button>
+      <button type="button" class="filter-chip" onclick="filterAzkar('prophets', this)">أدعية الأنبياء</button>
     </div>
-
     <div id="azkar-list"></div>
   </section>
 
   <section id="tab-about" class="tab-view">
     <div class="about-card">
       <h2>رسالة آفاق السيرة</h2>
-      <p>
-        تجربة بصرية وروحانية تهدف إلى تقريب قصص الأنبياء والأذكار اليومية بأسلوب وثائقي معاصر يجمع بين جمال الصورة وصدق الكلمة، لتكون صدقة جارية نافعة لكل من يقرأها أو يشاركها.
-      </p>
-      <button class="watch-btn" style="background: rgba(224,188,72,0.15); border-color: var(--gold-border); color: var(--gold-soft);" onclick="sharePlatform()">
-        <span>مشاركة المنصة مع من تحب 📲</span>
-      </button>
-
+      <p>تجربة بصرية وروحانية تهدف إلى تقريب قصص الأنبياء والأذكار اليومية بأسلوب وثائقي معاصر يجمع بين جمال الصورة وصدق الكلمة، لتكون صدقة جارية نافعة لكل من يقرأها أو يشاركها.</p>
+      <button type="button" class="watch-btn" style="background: rgba(224,188,72,0.15); border-color: var(--gold-border); color: var(--gold-soft);" onclick="sharePlatform()"><span>مشاركة المنصة مع من تحب 📲</span></button>
       <div class="credits-box">
         <span class="credits-text">Crafted by <strong>ahmed abohany</strong></span>
         <a class="wa-icon-only" href="https://wa.me/201017197034" target="_blank" rel="noopener" aria-label="تواصل واتساب">
@@ -628,123 +208,152 @@
   </section>
 
   <nav class="bottom-nav">
-    <button class="nav-item active" onclick="switchTab('stories', this)">
-      <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 12.5v-9l6 4.5-6 4.5z"/></svg>
-      <span>القصص</span>
-    </button>
-    <button class="nav-item" onclick="switchTab('azkar', this)">
-      <svg viewBox="0 0 24 24"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg>
-      <span>الأذكار</span>
-    </button>
-    <button class="nav-item" onclick="switchTab('about', this)">
-      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-      <span>عن المنصة</span>
-    </button>
+    <button type="button" class="nav-item active" onclick="switchTab('stories', this)"><svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 12.5v-9l6 4.5-6 4.5z"/></svg><span>القصص</span></button>
+    <button type="button" class="nav-item" onclick="switchTab('azkar', this)"><svg viewBox="0 0 24 24"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg><span>الأذكار</span></button>
+    <button type="button" class="nav-item" onclick="switchTab('about', this)"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><span>عن المنصة</span></button>
   </nav>
 
   <div class="cinema-player" id="cinema-player">
     <video id="cinema-video" class="cinema-video" autoplay muted loop playsinline preload="auto"></video>
     <div class="cinema-gradient"></div>
-
     <div class="cinema-top">
       <div class="progress-bars">
         <div class="p-bar" id="pbar-0" onclick="loadScene(0)"><div class="p-bar-fill" id="pfill-0"></div></div>
         <div class="p-bar" id="pbar-1" onclick="loadScene(1)"><div class="p-bar-fill" id="pfill-1"></div></div>
         <div class="p-bar" id="pbar-2" onclick="loadScene(2)"><div class="p-bar-fill" id="pfill-2"></div></div>
       </div>
-
       <div class="cinema-header-controls">
         <span class="cinema-badge" id="scene-counter">المشهد ١ من ٣</span>
         <div class="cinema-actions">
-          <button class="icon-circle-btn" id="toggle-text-btn" onclick="toggleSubtitle()">إخفاء النص</button>
-          <button class="icon-circle-btn" onclick="closeCinema()">✕ إغلاق</button>
+          <button type="button" class="icon-circle-btn" id="toggle-text-btn" onclick="toggleSubtitle()">إخفاء النص</button>
+          <button type="button" class="icon-circle-btn" onclick="closeCinema()">✕ إغلاق</button>
         </div>
       </div>
     </div>
-
     <div class="cinema-bottom" id="cinema-bottom">
       <div class="subtitle-content">
         <h2 class="scene-title" id="scene-title"></h2>
         <p class="scene-desc" id="scene-desc"></p>
         <div class="scene-ayah" id="scene-ayah"></div>
       </div>
-
       <div class="cinema-nav-btns">
-        <button class="c-btn c-btn-prev" id="c-prev-btn" onclick="prevScene()">السابق</button>
-        <button class="c-btn c-btn-next" id="c-next-btn" onclick="nextScene()">المشهد التالي ←</button>
+        <button type="button" class="c-btn c-btn-prev" id="c-prev-btn" onclick="prevScene()">السابق</button>
+        <button type="button" class="c-btn c-btn-next" id="c-next-btn" onclick="nextScene()">المشهد التالي ←</button>
       </div>
     </div>
   </div>
+
   <script>
     const scenes = [
-      {
-        video: "v1.mp4",
-        poster: "p2.jpg",
-        title: "تفجّر بئر زمزم في الوادي",
-        desc: "في قلب وادٍ قاحل لا زرع فيه ولا ماء، فجّر الله بعنايته عين زمزم المباركة رحمةً لهاجر وابنها إسماعيل عليه السلام.",
-        ayah: "﴿رَّبَّنَا إِنِّي أَسْكَنتُ مِن ذُرِّيَّتِي بِوَادٍ غَيْرِ ذِي زَرْعٍ عِندَ بَيْتِكَ الْمُحَرَّمِ﴾"
-      },
-      {
-        video: "v2.mp4",
-        poster: "p1.jpg",
-        title: "رفع القواعد من البيت",
-        desc: "تعاون نبي الله إبراهيم مع ابنه إسماعيل عليهما السلام في رفع قواعد الكعبة المشرفة حجراً فوق حجر في طاعة وخشوع.",
-        ayah: "﴿وَإِذْ يَرْفَعُ إِبْرَاهِيمُ الْقَوَاعِدَ مِنَ الْبَيْتِ وَإِسْمَاعِيلُ رَبَّنَا تَقَبَّلْ مِنَّا﴾"
-      },
-      {
-        video: "v3.mp4",
-        poster: "p3.jpg",
-        title: "الأذان في الناس بالحج",
-        desc: "أمر الله خليله إبراهيم أن يؤذن في الناس بالحج، فلبّت القلوب وتوافدت القوافل من كل فج عميق.",
-        ayah: "﴿وَأَذِّن فِي النَّاسِ بِالْحَجِّ يَأْتُوكَ رِجَالًا وَعَلَىٰ كُلِّ ضَامِرٍ﴾"
-      }
+      { video: "v1.mp4", poster: "p2.jpg", title: "تفجّر بئر زمزم في الوادي", desc: "في قلب وادٍ قاحل لا زرع فيه ولا ماء، فجّر الله بعنايته عين زمزم المباركة رحمةً لهاجر وابنها إسماعيل عليهما السلام.", ayah: "﴿رَّبَّنَا إِنِّي أَسْكَنتُ مِن ذُرِّيَّتِي بِوَادٍ غَيْرِ ذِي زَرْعٍ عِندَ بَيْتِكَ الْمُحَرَّمِ﴾" },
+      { video: "v2.mp4", poster: "p3.jpg", title: "رفع القواعد من البيت", desc: "اجتمع الأب وابنه في مشهد إيماني عظيم يرفعان قواعد الكعبة المشرفة حجراً فوق حجر بإخلاص وخشوع.", ayah: "﴿وَإِذْ يَرْفَعُ إِبْرَاهِيمُ الْقَوَاعِدَ مِنَ الْبَيْتِ وَإِسْمَاعِيلُ رَبَّنَا تَقَبَّلْ مِنَّا﴾" },
+      { video: "v3.mp4", poster: "p1.jpg", title: "الأذان في الناس بالحج", desc: "أمر الله خليله إبراهيم أن يؤذن في الناس بالحج، فتوافدت القوافل والأفئدة من كل فج عميق ملبيةً لنداء التوحيد.", ayah: "﴿وَأَذِّن فِي النَّاسِ بِالْحَجِّ يَأْتُوكَ رِجَالًا وَعَلَىٰ كُلِّ ضَامِرٍ﴾" }
     ];
-
     let currentScene = 0;
     const videoEl = document.getElementById('cinema-video');
 
-    function openCinema() {
-      document.getElementById('cinema-player').classList.add('open');
-      loadScene(0);
-    }
-
-    function closeCinema() {
-      document.getElementById('cinema-player').classList.remove('open');
-      videoEl.pause();
-    }
-
+    function openCinema() { document.getElementById('cinema-player').classList.add('open'); loadScene(0); }
+    function closeCinema() { document.getElementById('cinema-player').classList.remove('open'); videoEl.pause(); }
     function loadScene(index) {
       currentScene = index;
       const s = scenes[index];
-      videoEl.poster = s.poster;
-      videoEl.src = s.video;
-      videoEl.load();
-      videoEl.play().catch(() => {});
-
+      videoEl.poster = s.poster; videoEl.src = s.video; videoEl.load(); videoEl.play().catch(() => {});
       document.getElementById('scene-counter').textContent = `المشهد ${index + 1} من ${scenes.length}`;
       document.getElementById('scene-title').textContent = s.title;
       document.getElementById('scene-desc').textContent = s.desc;
       document.getElementById('scene-ayah').textContent = s.ayah;
-
       for (let i = 0; i < scenes.length; i++) {
-        const bar = document.getElementById(`pbar-${i}`);
-        const fill = document.getElementById(`pfill-${i}`);
-        bar.classList.remove('done');
-        fill.style.width = '0%';
-        if (i < index) {
-          bar.classList.add('done');
-          fill.style.width = '100%';
-        } else if (i === index) {
-          setTimeout(() => { fill.style.width = '100%'; }, 60);
-          fill.style.transition = 'width 8s linear';
-        } else {
-          fill.style.transition = 'none';
-        }
+        const bar = document.getElementById(`pbar-${i}`), fill = document.getElementById(`pfill-${i}`);
+        bar.classList.remove('done'); fill.style.width = '0%';
+        if (i < index) { bar.classList.add('done'); fill.style.width = '100%'; }
+        else if (i === index) { fill.style.transition = 'width 8s linear'; setTimeout(() => { fill.style.width = '100%'; }, 50); }
+        else { fill.style.transition = 'none'; }
       }
-
       document.getElementById('c-prev-btn').style.visibility = index === 0 ? 'hidden' : 'visible';
       const nextBtn = document.getElementById('c-next-btn');
-      if (index === scenes.length - 1) {
-        nextBtn.textContent = 'إنهاء ومشاركة القصة 📲';
-        nextBtn.onclick = () => { sharePlatform(); closeCinema(); };
-      
+      if (index === scenes.length - 1) { nextBtn.textContent = 'إنهاء ومشاركة القصة 📲'; nextBtn.onclick = () => { sharePlatform(); closeCinema(); }; }
+      else { nextBtn.textContent = 'المشهد التالي ←'; nextBtn.onclick = nextScene; }
+    }
+    function nextScene() { if (currentScene < scenes.length - 1) loadScene(currentScene + 1); }
+    function prevScene() { if (currentScene > 0) loadScene(currentScene - 1); }
+    function toggleSubtitle() {
+      const bottom = document.getElementById('cinema-bottom'), btn = document.getElementById('toggle-text-btn');
+      bottom.classList.toggle('hidden-text');
+      btn.textContent = bottom.classList.contains('hidden-text') ? 'إظهار النص' : 'إخفاء النص';
+    }
+    function switchTab(tabName, btnEl) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+      document.getElementById(`tab-${tabName}`).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      btnEl.classList.add('active');
+    }
+    const tasbihList = [
+      { name: "سبحان الله", count: 0 }, { name: "الحمد لله", count: 0 },
+      { name: "لا إله إلا الله", count: 0 }, { name: "الله أكبر", count: 0 }
+    ];
+    let currentZekrIdx = 0;
+    function updateTasbihUI() {
+      const item = tasbihList[currentZekrIdx];
+      document.getElementById('active-zekr-title').textContent = item.name;
+      document.getElementById('tasbih-counter').innerHTML = `${item.count} <span style="font-size: 1rem; color: var(--text-muted);">/ 100</span>`;
+      document.querySelectorAll('#tasbih-tabs .filter-chip').forEach((c, i) => c.classList.toggle('active', i === currentZekrIdx));
+    }
+    function selectZekr(idx) { currentZekrIdx = idx; updateTasbihUI(); }
+    function incrementTasbih() {
+      if (navigator.vibrate) navigator.vibrate(25);
+      tasbihList[currentZekrIdx].count++;
+      if (tasbihList[currentZekrIdx].count >= 100) {
+        if (navigator.vibrate) navigator.vibrate([80, 50, 80]);
+        if (currentZekrIdx < tasbihList.length - 1) currentZekrIdx++;
+      }
+      updateTasbihUI();
+    }
+    function resetTasbih() { tasbihList.forEach(item => item.count = 0); currentZekrIdx = 0; updateTasbihUI(); }
+    const azkarData = {
+      morning: [
+        { text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ.", count: 1 },
+        { text: "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ.", count: 1 },
+        { text: "رَضِيتُ بِاللَّهِ رَبَّاً، وَبِالْإِسْلاَمِ دِيناً، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيّاً.", count: 3 },
+        { text: "بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.", count: 3 },
+        { text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.", count: 3 }
+      ],
+      evening: [
+        { text: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ.", count: 1 },
+        { text: "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ.", count: 1 },
+        { text: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.", count: 3 },
+        { text: "حَسْبِيَ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.", count: 7 }
+      ],
+      prophets: [
+        { text: "رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ.", count: 3 },
+        { text: "لَا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ.", count: 3 },
+        { text: "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي.", count: 3 }
+      ]
+    };
+    function filterAzkar(type, btnEl) {
+      document.querySelectorAll('.azkar-filter .filter-chip').forEach(el => el.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('azkar-list').innerHTML = azkarData[type].map(item => `
+        <div class="zekr-card" onclick="countZekrCard(this)">
+          <div class="zekr-text">${item.text}</div>
+          <div class="zekr-footer"><span>التكرار: <strong class="z-rem">${item.count}</strong></span><span>اضغط للعد ✓</span></div>
+        </div>
+      `).join('');
+    }
+    function countZekrCard(card) {
+      const span = card.querySelector('.z-rem');
+      let val = parseInt(span.textContent);
+      if (val > 0) {
+        if (navigator.vibrate) navigator.vibrate(20);
+        val--; span.textContent = val;
+        if (val === 0) { card.style.opacity = '0.45'; card.style.borderColor = 'var(--gold)'; }
+      }
+    }
+    function sharePlatform() {
+      const text = "شاهد قصص الأنبياء بتجربة وثائقية تفاعلية على منصة آفاق السيرة:";
+      if (navigator.share) navigator.share({ title: "آفاق السيرة", text: text, url: window.location.href });
+      else window.open(`https://wa.me/?text=${encodeURIComponent(text + " " + window.location.href)}`);
+    }
+    filterAzkar('morning', document.querySelector('.azkar-filter .filter-chip'));
+  </script>
+</body>
+</html>
