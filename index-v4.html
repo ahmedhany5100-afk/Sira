@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#102a22" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>آفاق السيرة | تجربة وثائقية تفاعلية</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #102a22;
+      --bg-card: #17382e;
+      --gold: #e0bc48;
+      --gold-soft: #f8ecc2;
+      --gold-border: rgba(224, 188, 72, 0.28);
+      --text-main: #ffffff;
+      --text-muted: #cbd5e1;
+      --nav-height: 66px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: var(--bg-dark); color: var(--text-main);
+      font-family: 'Cairo', sans-serif; min-height: 100dvh;
+      overflow-x: hidden; padding-bottom: calc(var(--nav-height) + 18px);
+    }
+    .app-header {
+      padding: 18px 18px 12px; display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 20;
+      background: linear-gradient(to bottom, rgba(16, 42, 34, 0.97) 78%, rgba(16, 42, 34, 0));
+      backdrop-filter: blur(8px);
+    }
+    .logo-area span { display: block; font-size: 0.72rem; color: var(--gold); font-weight: 700; }
+    .logo-area h1 { font-family: 'Amiri', serif; font-size: 1.55rem; color: #fff; line-height: 1.2; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .install-btn {
+      display: none; background: linear-gradient(135deg, #e0bc48, #c29b27); color: #102a22;
+      border: none; font-family: 'Cairo', sans-serif; font-size: 0.74rem; font-weight: 800;
+      padding: 6px 12px; border-radius: 20px; cursor: pointer; box-shadow: 0 4px 12px rgba(224,188,72,0.3);
+    }
+    .badge-live {
+      background: rgba(224, 188, 72, 0.14); border: 1px solid var(--gold-border);
+      color: var(--gold-soft); font-size: 0.72rem; padding: 4px 10px; border-radius: 20px; font-weight: 600;
+    }
+    .smart-banner {
+      margin: 4px 16px 12px; padding: 10px 14px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(224, 188, 72, 0.16), rgba(23, 56, 46, 0.9));
+      border: 1px solid var(--gold-border); display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem; color: var(--gold-soft); cursor: pointer;
+    }
+    .tab-view { display: none; padding: 6px 16px 20px; animation: fadeIn 0.3s ease; }
+    .tab-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .section-title { font-size: 0.95rem; font-weight: 700; color: var(--gold-soft); margin: 14px 0 12px; }
+    .hero-story-card {
+      position: relative; height: 410px; border-radius: 22px; overflow: hidden;
+      border: 1px solid var(--gold-border); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      cursor: pointer; margin-bottom: 18px;
+    }
+    .hero-story-card img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10, 28, 22, 0.96) 15%, rgba(10, 28, 22, 0.35) 55%, rgba(10, 28, 22, 0.15) 100%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 22px 20px;
+    }
+    .story-pill {
+      align-self: flex-start; background: var(--gold); color: #102a22;
+      font-size: 0.72rem; font-weight: 800; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px;
+    }
+    .hero-overlay h2 { font-family: 'Amiri', serif; font-size: 1.75rem; color: #fff; margin-bottom: 6px; }
+    .hero-overlay p { font-size: 0.85rem; color: #e2e8f0; line-height: 1.55; margin-bottom: 16px; }
+    .watch-btn {
+      background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3); color: #fff; padding: 12px 18px;
+      border-radius: 14px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; cursor: pointer;
+    }
+    .upcoming-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+    .upcoming-card { background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 16px 14px; }
+    .upcoming-card span.soon {
+      display: inline-block; font-size: 0.68rem; color: var(--gold);
+      background: rgba(224, 188, 72, 0.12); padding: 2px 8px; border-radius: 10px; margin-bottom: 8px;
+    }
+    .upcoming-card h3 { font-family: 'Amiri', serif; font-size: 1.15rem; color: #fff; margin-bottom: 4px; }
+    .upcoming-card p { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* زاد اليوم والبطاقات القابلة للمشاركة كحالة */
+    .daily-featured {
+      background: linear-gradient(155deg, #1d473a, #122d24);
+      border: 1px solid var(--gold); border-radius: 20px; padding: 18px; margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+    }
+    .daily-badge {
+      display: inline-block; background: var(--gold); color: #102a22; font-size: 0.72rem;
+      font-weight: 800; padding: 3px 12px; border-radius: 20px; margin-bottom: 10px;
+    }
+    .zad-card {
+      background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px; padding: 16px; margin-bottom: 14px;
+    }
+    .zad-tag {
+      font-size: 0.72rem; color: var(--gold); font-weight: 700; margin-bottom: 6px; display: block;
+    }
+    .zad-text {
+      font-family: 'Amiri', serif; font-size: 1.24rem; line-height: 1.85; color: #fff; margin-bottom: 10px;
+    }
+    .zad-note {
+      font-size: 0.8rem; color: var(--gold-soft); background: rgba(224, 188, 72, 0.09);
+      padding: 8px 12px; border-radius: 10px; border-right: 3px solid var(--gold); margin-bottom: 12px; line-height: 1.6;
+    }
+    .share-status-btn {
+      width: 100%; padding: 11px 16px; border-radius: 13px; border: 1px solid rgba(224, 188, 72, 0.5);
+      background: linear-gradient(135deg, rgba(224, 188, 72, 0.22), rgba(224, 188, 72, 0.1));
+      color: var(--gold-soft); font-family: 'Cairo', sans-serif; font-size: 0.86rem; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .share-status-btn:active { transform: scale(0.97); }
+
+    /* التسبيح والأذكار */
+    .tasbih-box {
+      background: linear-gradient(145deg, #1b4337, #122e25); border: 1px solid var(--gold-border);
+      border-radius: 20px; padding: 20px; text-align: center; margin-bottom: 18px;
+    }
+    .tasbih-count { font-size: 2.7rem; font-weight: 800; color: var(--gold); margin: 6px 0; font-variant-numeric: tabular-nums; }
+    .tasbih-btn {
+      background: linear-gradient(135deg, #e0bc48, #c29b27); color: #102a22; border: none;
+      padding: 12px 32px; border-radius: 30px; font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 0.95rem; cursor: pointer;
+    }
+    .tasbih-btn:active { transform: scale(0.95); }
+    .azkar-filter { display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 4px; }
+    .filter-chip {
+      background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.14); color: var(--text-muted);
+      padding: 7px 14px; border-radius: 20px; font-size: 0.8rem; font-family: 'Cairo', sans-serif; cursor: pointer; white-space: nowrap;
+    }
+    .filter-chip.active { background: rgba(224, 188, 72, 0.22); border-color: var(--gold); color: var(--gold-soft); font-weight: 700; }
+    .zekr-card {
+      background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px; padding: 16px; margin-bottom: 12px; transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    .zekr-card.done { border-color: var(--gold); background: rgba(224, 188, 72, 0.08); }
+    .zekr-text { font-family: 'Amiri', serif; font-size: 1.22rem; line-height: 1.85; color: #fff; margin-bottom: 12px; }
+    .zekr-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 10px;
+    }
+    .zekr-counter-btn {
+      background: rgba(224, 188, 72, 0.15); border: 1px solid var(--gold-border); color: var(--gold-soft);
+      padding: 6px 18px; border-radius: 24px; font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 0.85rem;
+      cursor: pointer; font-variant-numeric: tabular-nums; transition: transform 0.15s ease, background 0.25s ease;
+    }
+    .zekr-counter-btn:active { transform: scale(0.93); }
+    .zekr-card.done .zekr-counter-btn { background: var(--gold); color: #102a22; border-color: var(--gold); }
+
+    /* عن المنصة */
+    .about-card { background: var(--bg-card); border: 1px solid var(--gold-border); border-radius: 20px; padding: 24px 20px; text-align: center; margin-top: 10px; }
+    .about-card h2 { font-family: 'Amiri', serif; font-size: 1.5rem; color: var(--gold-soft); margin-bottom: 10px; }
+    .about-card p { font-size: 0.88rem; color: #e2e8f0; line-height: 1.75; margin-bottom: 18px; }
+    .credits-box { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: center; align-items: center; gap: 10px; direction: ltr; }
+    .credits-text { font-size: 0.78rem; color: var(--text-muted); }
+    .credits-text strong { color: var(--gold-soft); font-weight: 700; }
+    .wa-icon-only {
+      width: 30px; height: 30px; border-radius: 50%; background: rgba(37, 211, 102, 0.14);
+      border: 1px solid rgba(37, 211, 102, 0.45); display: inline-flex; align-items: center; justify-content: center;
+    }
+    .wa-icon-only svg { width: 15px; height: 15px; fill: #25D366; }
+
+    /* الشريط السفلي */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; height: var(--nav-height);
+      background: rgba(16, 42, 34, 0.97); backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: space-around; align-items: center; z-index: 30;
+    }
+    .nav-item {
+      background: none; border: none; color: var(--text-muted); font-family: 'Cairo', sans-serif;
+      font-size: 0.72rem; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; padding: 6px 10px;
+    }
+    .nav-item.active { color: var(--gold); font-weight: 700; }
+    .nav-item svg { width: 20px; height: 20px; fill: currentColor; }
+
+    /* مشغل السينما */
+    .cinema-player { position: fixed; inset: 0; z-index: 100; background: #000; display: none; flex-direction: column; justify-content: space-between; }
+    .cinema-player.open { display: flex; }
+    .cinema-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+    .cinema-gradient {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, transparent 20%, transparent 55%, rgba(0,0,0,0.88) 86%, rgba(0,0,0,0.96) 100%);
+    }
+    .cinema-top { position: relative; z-index: 5; padding: 14px 14px 0; }
+    .progress-bars { display: flex; gap: 6px; margin-bottom: 12px; }
+    .p-bar { flex: 1; height: 3px; background: rgba(255, 255, 255, 0.28); border-radius: 3px; overflow: hidden; cursor: pointer; }
+    .p-bar-fill { height: 100%; width: 0%; background: var(--gold); }
+    .p-bar.done .p-bar-fill { width: 100%; }
+    .cinema-header-controls { display: flex; justify-content: space-between; align-items: center; }
+    .cinema-badge { font-size: 0.78rem; color: var(--gold-soft); font-weight: 700; }
+    .cinema-actions { display: flex; gap: 6px; }
+    .icon-circle-btn {
+      background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff; padding: 6px 10px; border-radius: 20px; font-family: 'Cairo', sans-serif; font-size: 0.72rem; cursor: pointer;
+    }
+    .cinema-bottom { position: relative; z-index: 5; padding: 20px 18px 26px; transition: opacity 0.3s ease; }
+    .cinema-bottom.hidden-text .subtitle-content { opacity: 0; pointer-events: none; }
+    .subtitle-content { margin-bottom: 16px; }
+    .scene-title { font-family: 'Amiri', serif; font-size: 1.55rem; color: var(--gold-soft); margin-bottom: 6px; }
+    .scene-desc { font-size: 0.92rem; line-height: 1.7; color: #f8fafc; }
+    .scene-ayah { margin-top: 10px; padding-right: 10px; border-right: 2px solid var(--gold); font-family: 'Amiri', serif; font-size: 1.08rem; color: var(--gold-soft); }
+    .cinema-nav-btns { display: flex; gap: 10px; }
+    .c-btn { flex: 1; padding: 11px; border-radius: 14px; border: none; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .c-btn-prev { background: rgba(255, 255, 255, 0.16); color: #fff; flex: 0.45; }
+    .c-btn-next { background: linear-gradient(135deg, #e0bc48, #c29b27); color: #102a22; }
+
+    /* إشعار تحميل الحالة */
+    .toast-msg {
+      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
+      background: rgba(16, 42, 34, 0.96); border: 1px solid var(--gold);
+      color: var(--gold-soft); padding: 10px 18px; border-radius: 24px;
+      font-size: 0.82rem; font-weight: 700; z-index: 200; display: none;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5); white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo-area"><span>منصة السيرة التفاعلية</span><h1>آفاق السيرة</h1></div>
+    <div class="header-actions">
+      <button type="button" class="install-btn" id="install-app-btn" onclick="installPWA()">📲 تثبيت التطبيق</button>
+      <div class="badge-live" id="live-badge">إخراج سينمائي</div>
+    </div>
+  </header>
+
+  <div class="smart-banner" id="smart-reminder" onclick="switchTab('azkar', document.getElementById('nav-azkar'))">
+    <span id="reminder-text">☀️ لا تنسَ أذكار الصباح اليوم</span>
+    <span style="font-weight: 800; color: var(--gold);">افتح الأذكار ←</span>
+  </div>
+
+  <!-- 1. تبويب القصص -->
+  <main id="tab-stories" class="tab-view active">
+    <div class="section-title">الأفلام الوثائقية المتاحة (٤ قصص)</div>
+
+    <div class="hero-story-card" onclick="openCinema(0)">
+      <img src="p3.jpg" alt="قصة بناء البيت الحرام" onerror="this.src='p2.jpg'" />
+      <div class="hero-overlay">
+        <span class="story-pill">٣ مشاهد سينمائية</span>
+        <h2>قصة بناء البيت الحرام</h2>
+        <p>رحلة بصرية من تفجر بئر زمزم في الوادي القاحل، إلى رفع القواعد، وتوافد القوافل من كل فج عميق.</p>
+        <button class="watch-btn" type="button"><span>▶</span><span>بدء المشاهدة السينمائية</span></button>
+      </div>
+    </div>
+
+    <div class="hero-story-card" onclick="openCinema(1)">
+      <img src="n_cover.jpg" alt="سفينة نوح عليه السلام" />
+      <div class="hero-overlay">
+        <span class="story-pill">٣ مشاهد سينمائية</span>
+        <h2>سفينة نوح عليه السلام</h2>
+        <p>من صناعة الفلك وسط الصحراء، إلى الطوفان العظيم والأمواج كالجبال، حتى الاستقرار بسلام على جبل الجودي.</p>
+        <button class="watch-btn" type="button"><span>▶</span><span>بدء المشاهدة السينمائية</span></button>
+      </div>
+    </div>
+
+    <div class="hero-story-card" onclick="openCinema(2)">
+      <img src="m_cover.jpg" alt="موسى وانشقاق البحر" />
+      <div class="hero-overlay">
+        <span class="story-pill">٣ مشاهد سينمائية</span>
+        <h2>موسى وانشقاق البحر</h2>
+        <p>لحظة اليقين العظيم حين انشق البحر كالطود العظيم، فعبر المؤمنون بسلام ونجوا برحمة الله.</p>
+        <button class="watch-btn" type="button"><span>▶</span><span>بدء المشاهدة السينمائية</span></button>
+      </div>
+    </div>
+
+    <div class="hero-story-card" onclick="openCinema(3)">
+      <img src="y_cover.jpg" alt="يونس في بطن الحوت" />
+      <div class="hero-overlay">
+        <span class="story-pill">جديد • ٣ مشاهد سينمائية</span>
+        <h2>يونس في بطن الحوت</h2>
+        <p>من العاصفة الهوجاء في عرض البحر، إلى ظلمات الحوت ودعاء الكرب العظيم، حتى النجاة تحت شجرة اليقطين.</p>
+        <button class="watch-btn" type="button"><span>▶</span><span>بدء المشاهدة السينمائية</span></button>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top: 22px;">قصص قيد الإنتاج</div>
+    <div class="upcoming-grid">
+      <div class="upcoming-card"><span class="soon">قريباً</span><h3>أصحاب الكهف</h3><p>فتية آمنوا بربهم فآواهم الله في الكهف.</p></div>
+      <div class="upcoming-card"><span class="soon">قريباً</span><h3>الهجرة النبوية</h3><p>ثاني اثنين إذ هما في الغار.</p></div>
+    </div>
+  </main>
+
+  <!-- 2. تبويب زاد اليوم -->
+  <section id="tab-zad" class="tab-view">
+    <div class="daily-featured" id="daily-featured-box"></div>
+    <div class="azkar-filter">
+      <button type="button" class="filter-chip active" onclick="renderZadList('sahaba', this)">كيف وصلنا الدين؟ (سيرة)</button>
+      <button type="button" class="filter-chip" onclick="renderZadList('hadith', this)">أحاديث نبوية (+٣٠)</button>
+    </div>
+    <div id="zad-list"></div>
+  </section>
+
+  <!-- 3. تبويب الأذكار -->
+  <section id="tab-azkar" class="tab-view">
+    <div class="tasbih-box">
+      <div style="display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px;" id="tasbih-tabs">
+        <button type="button" class="filter-chip active" onclick="selectZekr(0)">سبحان الله</button>
+        <button type="button" class="filter-chip" onclick="selectZekr(1)">الحمد لله</button>
+        <button type="button" class="filter-chip" onclick="selectZekr(2)">لا إله إلا الله</button>
+        <button type="button" class="filter-chip" onclick="selectZekr(3)">الله أكبر</button>
+      </div>
+      <div style="font-size: 1.35rem; font-family: 'Amiri', serif; color: var(--gold-soft); margin-bottom: 4px;" id="active-zekr-title">سبحان الله</div>
+      <div class="tasbih-count" id="tasbih-counter">0 <span style="font-size: 1rem; color: var(--text-muted);">/ 100</span></div>
+      <div style="display: flex; justify-content: center; gap: 10px; margin-top: 10px;">
+        <button type="button" class="tasbih-btn" onclick="incrementTasbih()">اضغط للتسبيح</button>
+        <button type="button" class="filter-chip" onclick="resetTasbih()" style="border-radius: 30px;">تصفير الكل</button>
+      </div>
+    </div>
+    <div class="azkar-filter">
+      <button type="button" class="filter-chip active" onclick="filterAzkar('morning', this)">أذكار الصباح</button>
+      <button type="button" class="filter-chip" onclick="filterAzkar('evening', this)">أذكار المساء</button>
+      <button type="button" class="filter-chip" onclick="filterAzkar('prophets', this)">أدعية الأنبياء</button>
+    </div>
+    <div id="azkar-list"></div>
+  </section>
+
+  <!-- 4. تبويب عن المنصة -->
+  <section id="tab-about" class="tab-view">
+    <div class="about-card">
+      <h2>رسالة آفاق السيرة</h2>
+      <p>تجربة بصرية وروحانية تهدف إلى تقريب قصص الأنبياء وسيرة الصحابة والأذكار اليومية بأسلوب وثائقي معاصر، لنحمد الله على نعمة الإسلام التي وصلتنا، وتكون صدقة جارية نافعة لكل من يقرأها أو يشاركها.</p>
+      <button type="button" class="watch-btn" style="background: rgba(224,188,72,0.18); border-color: var(--gold); color: var(--gold-soft); margin-bottom: 12px;" onclick="sharePlatform()"><span>مشاركة التطبيق مع من تحب 📲</span></button>
+      <button type="button" class="watch-btn" id="about-install-btn" style="display:none; background: linear-gradient(135deg, #e0bc48, #c29b27); color: #102a22; border:none;" onclick="installPWA()"><span>تثبيت التطبيق على هاتفك 📥</span></button>
+      <div class="credits-box">
+        <span class="credits-text">Crafted by <strong>ahmed abohany</strong></span>
+        <a class="wa-icon-only" href="https://wa.me/201017197034" target="_blank" rel="noopener" aria-label="تواصل واتساب">
+          <svg viewBox="0 0 32 32"><path d="M16 2C8.28 2 2 8.28 2 16c0 2.47.65 4.88 1.88 7L2 30l7.18-1.84A13.93 13.93 0 0 0 16 30c7.72 0 14-6.28 14-14S23.72 2 16 2zm7.92 19.64c-.33.93-1.93 1.78-2.68 1.89-.69.1-1.56.15-2.52-.16-.58-.19-1.33-.44-2.29-.85-4.03-1.74-6.66-5.8-6.86-6.07-.2-.27-1.64-2.18-1.64-4.16 0-1.98 1.04-2.95 1.41-3.35.37-.4.8-.5 1.07-.5.27 0 .53 0 .77.01.25.01.58-.09.91.69.33.8 1.14 2.78 1.24 2.98.1.2.17.44.03.7-.13.27-.2.44-.4.67-.2.23-.42.52-.6.7-.2.2-.41.41-.18.81.23.4 1.03 1.7 2.21 2.75 1.52 1.35 2.8 1.77 3.2 1.97.4.2.63.17.87-.1.23-.27 1-1.17 1.27-1.57.27-.4.53-.33.9-.2.37.13 2.33 1.1 2.73 1.3.4.2.67.3.77.47.1.17.1.97-.23 1.9z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <nav class="bottom-nav">
+    <button type="button" class="nav-item active" onclick="switchTab('stories', this)"><svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 12.5v-9l6 4.5-6 4.5z"/></svg><span>القصص</span></button>
+    <button type="button" class="nav-item" id="nav-zad" onclick="switchTab('zad', this)"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><span>زاد اليوم</span></button>
+    <button type="button" class="nav-item" id="nav-azkar" onclick="switchTab('azkar', this)"><svg viewBox="0 0 24 24"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg><span>الأذكار</span></button>
+    <button type="button" class="nav-item" onclick="switchTab('about', this)"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><span>عن المنصة</span></button>
+  </nav>
+
+  <!-- مشغل السينما -->
+  <div class="cinema-player" id="cinema-player">
+    <video id="cinema-video" class="cinema-video" autoplay loop playsinline preload="auto"></video>
+    <div class="cinema-gradient"></div>
+    <div class="cinema-top">
+      <div class="progress-bars">
+        <div class="p-bar" id="pbar-0" onclick="loadScene(0)"><div class="p-bar-fill" id="pfill-0"></div></div>
+        <div class="p-bar" id="pbar-1" onclick="loadScene(1)"><div class="p-bar-fill" id="pfill-1"></div></div>
+        <div class="p-bar" id="pbar-2" onclick="loadScene(2)"><div class="p-bar-fill" id="pfill-2"></div></div>
+      </div>
+      <div class="cinema-header-controls">
+        <span class="cinema-badge" id="scene-counter">المشهد ١ من ٣</span>
+        <div class="cinema-actions">
+          <button type="button" class="icon-circle-btn" id="toggle-sound-btn" onclick="toggleSound()">🔊 الصوت</button>
+          <button type="button" class="icon-circle-btn" id="toggle-text-btn" onclick="toggleSubtitle()">إخفاء النص</button>
+          <button type="button" class="icon-circle-btn" onclick="closeCinema()">✕</button>
+        </div>
+      </div>
+    </div>
+    <div class="cinema-bottom" id="cinema-bottom">
+      <div class="subtitle-content">
+        <h2 class="scene-title" id="scene-title"></h2>
+        <p class="scene-desc" id="scene-desc"></p>
+        <div class="scene-ayah" id="scene-ayah"></div>
+      </div>
+      <div class="cinema-nav-btns">
+        <button type="button" class="c-btn c-btn-prev" id="c-prev-btn" onclick="prevScene()">السابق</button>
+        <button type="button" class="c-btn c-btn-next" id="c-next-btn" onclick="nextScene()">المشهد التالي ←</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-msg" id="toast-msg"></div>
+
+  <script>
+    // تسجيل Service Worker للتثبيت كتطبيق PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('install-app-btn').style.display = 'inline-block';
+      document.getElementById('about-install-btn').style.display = 'flex';
+      document.getElementById('live-badge').style.display = 'none';
+    });
+
+    async function installPWA() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        document.getElementById('install-app-btn').style.display = 'none';
+        document.getElementById('about-install-btn').style.display = 'none';
+      }
+      deferredPrompt = null;
+    }
+
+    // تحميل قالب خلفية الحالة مسبقاً
+    const statusBgImg = new Image();
+    statusBgImg.src = 'status_bg.jpg';
+
+    function showToast(msg) {
+      const t = document.getElementById('toast-msg');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 3500);
+    }
+
+    // القصص الأربعة
+    const stories = [
+      [
+        { video: "v1.mp4", poster: "p2.jpg", title: "تفجّر بئر زمزم في الوادي", desc: "في قلب وادٍ قاحل لا زرع فيه ولا ماء، فجّر الله بعنايته عين زمزم المباركة رحمةً لهاجر وابنها إسماعيل عليهما السلام.", ayah: "﴿رَّبَّنَا إِنِّي أَسْكَنتُ مِن ذُرِّيَّتِي بِوَادٍ غَيْرِ ذِي زَرْعٍ عِندَ بَيْتِكَ الْمُحَرَّمِ﴾" },
+        { video: "v2.mp4", poster: "p3.jpg", title: "رفع القواعد من البيت", desc: "اجتمع الأب وابنه في مشهد إيماني عظيم يرفعان قواعد الكعبة المشرفة حجراً فوق حجر بإخلاص وخشوع.", ayah: "﴿وَإِذْ يَرْفَعُ إِبْرَاهِيمُ الْقَوَاعِدَ مِنَ الْبَيْتِ وَإِسْمَاعِيلُ رَبَّنَا تَقَبَّلْ مِنَّا﴾" },
+        { video: "v3.mp4", poster: "p1.jpg", title: "الأذان في الناس بالحج", desc: "أمر الله خليله إبراهيم أن يؤذن في الناس بالحج، فتوافدت القوافل والأفئدة من كل فج عميق ملبيةً لنداء التوحيد.", ayah: "﴿وَأَذِّن فِي النَّاسِ بِالْحَجِّ يَأْتُوكَ رِجَالًا وَعَلَىٰ كُلِّ ضَامِرٍ﴾" }
+      ],
+      [
+        { video: "n1.mp4", poster: "n_cover.jpg", title: "صناعة الفلك في قلب الصحراء", desc: "بأمر الله ووحيِه، شرع نوح عليه السلام في بناء سفينة عظيمة وسط أرض جافة لا بحر فيها، بينما كان قومه يسخرون منه في دهشة.", ayah: "﴿وَاصْنَعِ الْفُلْكَ بِأَعْيُنِنَا وَوَحْيِنَا﴾" },
+        { video: "n2.mp4", poster: "n_cover.jpg", title: "الطوفان والأمواج كالجبال", desc: "فُتحت أبواب السماء بماء منهمر وتفجرت الأرض عيوناً، وارتفعت السفينة تجري بالمؤمنين وسط أمواج هادرة كالجبال بحفظ الله.", ayah: "﴿وَهِيَ تَجْرِي بِهِمْ فِي مَوْجٍ كَالْجِبَالِ﴾" },
+        { video: "n3.mp4", poster: "n_cover.jpg", title: "الاستقرار على جبل الجودي", desc: "سكنت العاصفة وغيض الماء بأمر الله، واستوت السفينة بسلام وأمان على قمة جبل الجودي لتبدأ حياة جديدة للناجين.", ayah: "﴿وَقِيلَ يَا أَرْضُ ابْلَعِي مَاءَكِ وَيَا سَمَاءُ أَقْلِعِي وَغِيضَ الْمَاءُ وَاسْتَوَتْ عَلَى الْجُودِيِّ﴾" }
+      ],
+      [
+        { video: "m1.mp4", poster: "m_cover.jpg", title: "البحر أمامهم والعدو خلفهم", desc: "وقف المؤمنون على شاطئ البحر والعدو يقترب من خلفهم، فكان اليقين الراسخ بأن الله معهم ولن يضيعهم أبداً.", ayah: "﴿قَالَ كَلَّا إِنَّ مَعِيَ رَبِّي سَيَهْدِينِ﴾" },
+        { video: "m2.mp4", poster: "m_cover.jpg", title: "انشقاق البحر كالطود العظيم", desc: "بأمر الله انشق البحر نصفين، فصار كل فرق كالجبل الشامخ من الماء، وانكشف طريق يابس آمن وسط البحر.", ayah: "﴿فَانفَلَقَ فَكَانَ كُلُّ فِرْقٍ كَالطَّوْدِ الْعَظِيمِ﴾" },
+        { video: "m3.mp4", poster: "m_cover.jpg", title: "العبور والنجاة بسلام", desc: "عبر المؤمنون الطريق اليابس بسلام حتى وصلوا إلى بر الأمان، لتتحقق معجزة النجاة ونصرة الحق.", ayah: "﴿وَأَنجَيْنَا مُوسَىٰ وَمَن مَّعَهُ أَجْمَعِينَ﴾" }
+      ],
+      [
+        { video: "y1.mp4", poster: "y_cover.jpg", title: "السفينة وسط العاصفة الهوجاء", desc: "تلاطمت الأمواج المظلمة بالسفينة في عرض البحر، فخرج يونس عليه السلام من السفينة ليلتقمه الحوت بأمر الله.", ayah: "﴿فَالْتَقَمَهُ الْحُوتُ وَهُوَ مُلِيمٌ﴾" },
+        { video: "y2.mp4", poster: "y_cover.jpg", title: "نداء الكرب في الظلمات", desc: "في ظلمة الليل وظلمة البحر وظلمة بطن الحوت، صدح يونس بالتسبيح والاعتراف، فاستجاب الله له ونجّاه من الغم.", ayah: "﴿لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ﴾" },
+        { video: "y3.mp4", poster: "y_cover.jpg", title: "النجاة وشجرة اليقطين", desc: "نبذه الحوت بالساحل آمناً، وأنبت الله عليه شجرة من يقطين تظلله بأوراقها وترعاه برحمة الله ولطفه.", ayah: "﴿وَأَنبَتْنَا عَلَيْهِ شَجَرَةً مِّن يَقْطِينٍ﴾" }
+      ]
+    ];
+
+    let activeStoryIdx = 0, currentScene = 0;
+    const videoEl = document.getElementById('cinema-video');
+
+    function openCinema(storyIdx) {
+      activeStoryIdx = storyIdx;
+      videoEl.muted = false;
+      document.getElementById('toggle-sound-btn').textContent = '🔊 الصوت';
+      document.getElementById('cinema-player').classList.add('open');
+      loadScene(0);
+    }
+    function closeCinema() { document.getElementById('cinema-player').classList.remove('open'); videoEl.pause(); }
+    function toggleSound() {
+      videoEl.muted = !videoEl.muted;
+      document.getElementById('toggle-sound-btn').textContent = videoEl.muted ? '🔇 مكتوم' : '🔊 الصوت';
+    }
+    function loadScene(index) {
+      const scenes = stories[activeStoryIdx];
+      currentScene = index;
+      const s = scenes[index];
+      videoEl.poster = s.poster; videoEl.src = s.video; videoEl.load();
+      videoEl.play().catch(() => { videoEl.muted = true; document.getElementById('toggle-sound-btn').textContent = '🔇 مكتوم'; videoEl.play().catch(()=>{}); });
+      document.getElementById('scene-counter').textContent = `المشهد ${index + 1} من ${scenes.length}`;
+      document.getElementById('scene-title').textContent = s.title;
+      document.getElementById('scene-desc').textContent = s.desc;
+      document.getElementById('scene-ayah').textContent = s.ayah;
+      for (let i = 0; i < scenes.length; i++) {
+        const bar = document.getElementById(`pbar-${i}`), fill = document.getElementById(`pfill-${i}`);
+        bar.classList.remove('done'); fill.style.width = '0%';
+        if (i < index) { bar.classList.add('done'); fill.style.width = '100%'; }
+        else if (i === index) { fill.style.transition = 'width 8s linear'; setTimeout(() => { fill.style.width = '100%'; }, 50); }
+        else { fill.style.transition = 'none'; }
+      }
+      document.getElementById('c-prev-btn').style.visibility = index === 0 ? 'hidden' : 'visible';
+      const nextBtn = document.getElementById('c-next-btn');
+      if (index === scenes.length - 1) { nextBtn.textContent = 'إنهاء ومشاركة القصة 📲'; nextBtn.onclick = () => { sharePlatform(); closeCinema(); }; }
+      else { nextBtn.textContent = 'المشهد التالي ←'; nextBtn.onclick = nextScene; }
+    }
+    function nextScene() { if (currentScene < stories[activeStoryIdx].length - 1) loadScene(currentScene + 1); }
+    function prevScene() { if (currentScene > 0) loadScene(currentScene - 1); }
+    function toggleSubtitle() {
+      const bottom = document.getElementById('cinema-bottom'), btn = document.getElementById('toggle-text-btn');
+      bottom.classList.toggle('hidden-text');
+      btn.textContent = bottom.classList.contains('hidden-text') ? 'إظهار النص' : 'إخفاء النص';
+    }
+    function switchTab(tabName, btnEl) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+      document.getElementById(`tab-${tabName}`).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+    }
+
+    // مكتبة "كيف وصلنا الدين؟" + أكثر من 30 حديثاً
+    const sahabaList = [
+      { title: "بلال بن رباح رضي الله عنه", text: "كان يُلقى على رمال مكة الملتهبة وتوضع الصخرة العظيمة على صدره ليترك دينه، فما زاد على قوله: «أَحَدٌ أَحَدٌ».", note: "وصلنا الإسلام بصبرهم وثباتهم، فلنحمد الله على نعمة الإيمان دون أذى." },
+      { title: "ربط الحجارة من الجوع", text: "في غزوة الخندق، شكا الصحابة إلى النبي ﷺ شدة الجوع ورفعوا عن بطونهم فإذا حجر مربوط على كل بطن، فكشف النبي ﷺ عن بطنه فإذا حجران!", note: "جاعوا لنشبع إيماناً، فلا تتذمر من رزقك واشكر الله على نعمه." },
+      { title: "صهيب الرومي رضي الله عنه", text: "لما أراد الهجرة منعته قريش من أخذ ماله، فدلّهم على كل ثروته وتركها لهم ليلحق بالنبي ﷺ، فنزل قوله تعالى: ﴿وَمِنَ النَّاسِ مَن يَشْرِي نَفْسَهُ ابْتِغَاءَ مَرْضَاتِ اللَّهِ﴾.", note: "باعوا الدنيا كلها ليشتروا الدين الذي ورثناه اليوم على طبق من ذهب." },
+      { title: "حصار شِعب أبي طالب", text: "ثلاث سنوات كاملة حوصر فيها النبي ﷺ وأصحابه في الجبال، حتى أكلوا أوراق الشجر من الجوع ولم يتراجعوا خطوة واحدة عن دعوتهم.", note: "تذكّر تضحيتهم كلما تكاسلت عن صلاة أو طاعة يسيرة." },
+      { title: "مصعب بن عمير رضي الله عنه", text: "كان أنعم فتى في مكة وأغناهم، فلما أسلم هجر الترف كله واستُشهد في أُحد فلم يجدوا له كفناً يغطي رأسه ورجليه معاً.", note: "هكذا صُنع مجد هذا الدين: قلوب زهدت في الدنيا لتفوز بالآخرة." },
+      { title: "سُمية بنت خياط رضي الله عنها", text: "أول شهيدة في الإسلام؛ عُذّبت في سبيل الله وهي امرأة ضعيفة الجسد قوية الإيمان، فأبت أن تنطق بكلمة الكفر حتى لقيت ربها.", note: "نحن اليوم نصلي ونقرأ القرآن في أمان تام.. فالحمد لله حمداً كثيراً." },
+      { title: "خَبّاب بن الأرت رضي الله عنه", text: "كانت قريش توقد له الجمر وتُلقي ظهره عليه حتى لا يطفئ النار إلا شحم ظهره، ومع ذلك ثبت على دين الله ونشره.", note: "ديننا غالٍ جداً.. دفع الصحابة ثمنه دماً وصبراً." },
+      { title: "رحلة الطائف المؤلمة", text: "سار النبي ﷺ على قدميه يدعو أهل الطائف بالحكمة، فردّوه بالحجارة حتى أدموا قدميه الشريفتين، فدعا لهم بالهداية ولم يدعُ عليهم!", note: "تعلّم من رحمة نبيك ﷺ وجبره للقلوب حتى في أصعب اللحظات." },
+      { title: "عثمان بن عفان رضي الله عنه", text: "جهّز جيش العسرة من ماله الخاص بألف بعير وأوقية من الذهب في أشد أوقات الضيق، فقال النبي ﷺ: «ما ضرّ عثمان ما عمل بعد اليوم».", note: "البذل والعطاء في سبيل الله يفتح أبواب الرزق والبركة." },
+      { title: "أم سلمة رضي الله عنها", text: "فُرّق بينها وبين زوجها وطفلها عاماً كاملاً بسبب الهجرة، فصبرت واحتسبت حتى جمع الله شملها وأكرمها بالزواج من رسول الله ﷺ.", note: "مع الصبر واليقين يأتي الفرج من حيث لا تحتسب." }
+    ];
+
+    const hadithList = [
+      { title: "حديث اليوم", text: "قال رسول الله ﷺ: «مَنْ أَصْبَحَ مِنْكُمْ آمِنًا فِي سِرْبِهِ، مُعَافًى فِي جَسَدِهِ، عِنْدَهُ قُوتُ يَوْمِهِ، فَكَأَنَّمَا حِيزَتْ لَهُ الدُّنْيَا».", note: "رواه الترمذي — استشعر نعم الله عليك الآن وقل: الحمد لله." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ».", note: "متفق عليه — انشرها ليذكرك بها غيرك في ميزان حسناتك." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «أَحَبُّ النَّاسِ إِلَى اللَّهِ أَنْفَعُهُمْ لِلنَّاسِ، وَأَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ سُرُورٌ تُدْخِلُهُ عَلَى مُسْلِمٍ».", note: "رواه الطبراني — جبر الخواطر عبادة عظيمة." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «عَجَبًا لِأَمْرِ الْمُؤْمِنِ، إِنَّ أَمْرَهُ كُلَّهُ خَيْرٌ، إِنْ أَصَابَتْهُ سَرَّاءُ شَكَرَ فَكَانَ خَيْرًا لَهُ، وَإِنْ أَصَابَتْهُ ضَرَّاءُ صَبَرَ فَكَانَ خَيْرًا لَهُ».", note: "رواه مسلم — كل أقدار الله للمؤمن خير." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «مَنْ صَلَّى عَلَيَّ صَلَاةً صَلَّى اللَّهُ عَلَيْهِ بِهَا عَشْرًا».", note: "رواه مسلم — اللهم صلِّ وسلم على نبينا محمد." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «الدُّنْيَا سِجْنُ الْمُؤْمِنِ وَجَنَّةُ الْكَافِرِ».", note: "رواه مسلم — الراحة الحقيقية في الجنة." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «لَا تَحْقِرَنَّ مِنَ الْمَعْرُوفِ شَيْئًا، وَلَوْ أَنْ تَلْقَى أَخَاكَ بِوَجْهٍ طَلْقٍ».", note: "رواه مسلم — الابتسامة في وجه أخيك صدقة." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «مَنْ قَالَ سُبْحَانَ اللَّهِ وَبِحَمْدِهِ فِي يَوْمٍ مِائَةَ مَرَّةٍ حُطَّتْ خَطَايَاهُ وَإِنْ كَانَتْ مِثْلَ زَبَدِ الْبَحْرِ».", note: "متفق عليه — دقيقة واحدة تمحو ذنوبك." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ، وَمَا زَادَ اللَّهُ عَبْدًا بِعَفْوٍ إِلَّا عِزًّا، وَمَا تَوَاضَعَ أَحَدٌ لِلَّهِ إِلَّا رَفَعَهُ اللَّهُ».", note: "رواه مسلم — العفو والتواضع رفعة وعز." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «اتَّقِ اللَّهِ حَيْثُمَا كُنْتَ، وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا، وَخَالِقِ النَّاسَ بِخُلُقٍ حَسَنٍ».", note: "رواه الترمذي — وصية جامعة لحياة طيبة." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «مَنْ لَزِمَ الِاسْتِغْفَارَ جَعَلَ اللَّهُ لَهُ مِنْ كُلِّ ضِيقٍ مَخْرَجًا، وَمِنْ كُلِّ هَمٍّ فَرَجًا، وَرَزَقَهُ مِنْ حَيْثُ لَا يَحْتَسِبُ».", note: "رواه أبو داود — استغفر الله العظيم وأتوب إليه." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «يَسِّرُوا وَلَا تُعَسِّرُوا، وَبَشِّرُوا وَلَا تُنَفِّرُوا».", note: "متفق عليه — الدين يسر ورحمة." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «إِنَّ اللَّهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ، وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ».", note: "رواه مسلم — أصلح قلبك يصلح حالك." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «الرَّاحِمُونَ يَرْحَمُهُمُ الرَّحْمَنُ، ارْحَمُوا مَنْ فِي الْأَرْضِ يَرْحَمْكُمْ مَنْ فِي السَّمَاءِ».", note: "رواه الترمذي — الرحمة مفتاح رحمة الله." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ».", note: "رواه مسلم — شارك هذا الحديث وانوِ به الصدقة الجارية." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ».", note: "متفق عليه — القوة الحقيقية في ضبط النفس." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ».", note: "متفق عليه — الكلمة الطيبة صدقة." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «مَثَلُ الَّذِي يَذْكُرُ رَبَّهُ وَالَّذِي لَا يَذْكُرُ رَبَّهُ مَثَلُ الْحَيِّ وَالْمَيِّتِ».", note: "رواه البخاري — أحيِ قلبك بذكر الله." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ».", note: "رواه مسلم — اجعل لنفسك أثراً طيباً يبقى." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «بَشِّرِ الْمَشَّائِينَ فِي الظُّلَمِ إِلَى الْمَسَاجِدِ بِالنُّورِ التَّامِّ يَوْمَ الْقِيَامَةِ».", note: "رواه أبو داود — هنيئاً لأهل الفجر والعشاء." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ».", note: "رواه مسلم — كل معلومة تتعلمها في دينك تقربك للجنة." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «الْمُؤْمِنُ الْقَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اللَّهِ مِنَ الْمُؤْمِنِ الضَّعِيفِ، وَفِي كُلٍّ خَيْرٌ، احْرِصْ عَلَى مَا يَنْفَعُكَ وَاسْتَعِنْ بِاللَّهِ وَلَا تَعْجَزْ».", note: "رواه مسلم — استعن بالله ولا تستسلم." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «دَعْوَةُ الْمَرْءِ الْمُسْلِمِ لِأَخِيهِ بِظَهْرِ الْغَيْبِ مُسْتَجَابَةٌ، عِنْدَ رَأْسِهِ مَلَكٌ مُوَكَّلٌ كُلَّمَا دَعَا لِأَخِيهِ بِخَيْرٍ قَالَ الْمَلَكُ: آمِينَ وَلَكَ بِمِثْلٍ».", note: "رواه مسلم — ادعُ لمن تحب بظهر الغيب." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «مَنْ قَرَأَ حَرْفًا مِنْ كِتَابِ اللَّهِ فَلَهُ بِهِ حَسَنَةٌ، وَالْحَسَنَةُ بِعَشْرِ أَمْثَالِهَا».", note: "رواه الترمذي — لا تهجر وردك اليومي من القرآن." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ، فَأَكْثِرُوا الدُّعَاءَ».", note: "رواه مسلم — ابثّ همومك لله في سجودك." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ».", note: "رواه الترمذي — صدقة مجانية تفتح القلوب." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «مَنْ نَفَّسَ عَنْ مُؤْمِنٍ كُرْبَةً مِنْ كُرَبِ الدُّنْيَا نَفَّسَ اللَّهُ عَنْهُ كُرْبَةً مِنْ كُرَبِ يَوْمِ الْقِيَامَةِ».", note: "رواه مسلم — فرّج عن الناس يفرّج الله عنك." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ».", note: "متفق عليه — صفاء القلب من علامات الإيمان." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «طُوبَى لِمَنْ وَجَدَ فِي صَحِيفَتِهِ اسْتِغْفَارًا كَثِيرًا».", note: "رواه ابن ماجه — أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «أَفْضَلُ الذِّكْرِ لَا إِلَهَ إِلَّا اللَّهُ، وَأَفْضَلُ الدُّعَاءِ الْحَمْدُ لِلَّهِ».", note: "رواه الترمذي — الحمد لله على كل حال." },
+      { title: "حديث شريف", text: "قال رسول الله ﷺ: «مَنْ قَالَ: رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ نَبِيًّا، وَجَبَتْ لَهُ الْجَنَّةُ».", note: "رواه أبو داود — قلها بيقين كل صباح ومساء." }
+    ];
+
+    function initDailyZad() {
+      const now = new Date();
+      const hour = now.getHours();
+      const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+      const isMorning = hour < 15;
+
+      const reminderEl = document.getElementById('reminder-text');
+      if (isMorning) reminderEl.textContent = "☀️ لا تنسَ أذكار الصباح وحديث اليوم";
+      else reminderEl.textContent = "🌙 حان وقت أذكار المساء ورسالة الليلة";
+
+      const item = isMorning
+        ? hadithList[dayOfYear % hadithList.length]
+        : sahabaList[dayOfYear % sahabaList.length];
+
+      const badgeLabel = isMorning ? "☀️ رسالة الصباح • حديث اليوم المتجدد" : "🌙 رسالة المساء • كيف وصلنا الدين؟";
+
+      document.getElementById('daily-featured-box').innerHTML = `
+        <span class="daily-badge">${badgeLabel}</span>
+        <div class="zad-text">${item.text}</div>
+        <div class="zad-note">${item.note}</div>
+        <button type="button" class="share-status-btn" onclick='shareAsStatus(${JSON.stringify(item.title)}, ${JSON.stringify(item.text)}, ${JSON.stringify(item.note)})'>
+          🖼️ مشاركة حالة
+        </button>
+      `;
+    }
+
+    function renderZadList(type, btnEl) {
+      document.querySelectorAll('#tab-zad .filter-chip').forEach(el => el.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const list = type === 'sahaba' ? sahabaList : hadithList;
+      document.getElementById('zad-list').innerHTML = list.map(item => `
+        <div class="zad-card">
+          <span class="zad-tag">✦ ${item.title}</span>
+          <div class="zad-text">${item.text}</div>
+          <div class="zad-note">${item.note}</div>
+          <button type="button" class="share-status-btn" onclick='shareAsStatus(${JSON.stringify(item.title)}, ${JSON.stringify(item.text)}, ${JSON.stringify(item.note)})'>
+            🖼️ مشاركة حالة
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // رسم صورة حالة واتساب (9:16) على القالب الفاخر status_bg.jpg
+    async function shareAsStatus(title, text, note) {
+      showToast("جاري تجهيز صورة الحالة...");
+      await document.fonts.ready;
+      const canvas = document.createElement('canvas');
+      const W = 1080, H = 1920;
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      if (statusBgImg.complete && statusBgImg.naturalWidth > 0) {
+        ctx.drawImage(statusBgImg, 0, 0, W, H);
+      } else {
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+        bgGrad.addColorStop(0, '#0d261e');
+        bgGrad.addColorStop(0.5, '#14382d');
+        bgGrad.addColorStop(1, '#0b2019');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = 'rgba(224, 188, 72, 0.55)';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(56, 56, W - 112, H - 112);
+
+        ctx.fillStyle = '#e0bc48';
+        ctx.font = 'bold 42px Cairo, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('✦ منصة آفاق السيرة التفاعلية ✦', W / 2, 165);
+
+        ctx.fillStyle = '#f8ecc2';
+        ctx.font = 'bold 44px Amiri, serif';
+        ctx.fillText('تطبيق آفاق السيرة', W / 2, H - 180);
+        ctx.fillStyle = '#e0bc48';
+        ctx.font = 'bold 30px Cairo, sans-serif';
+        ctx.fillText('✦ صدقة جارية — شاركها لتنال الأجر ✦', W / 2, H - 120);
+      }
+
+      // المنطقة الآمنة في منتصف القالب (y = 510 إلى y = 1350)
+      ctx.textAlign = 'center';
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 4;
+
+      // عنوان الحديث أو الصحابي
+      ctx.fillStyle = '#e8c858';
+      ctx.font = 'bold 62px Amiri, serif';
+      ctx.fillText(title, W / 2, 540);
+
+      // خط زخرفي ذهبي تحت العنوان
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      ctx.strokeStyle = 'rgba(224, 188, 72, 0.45)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 190, 585);
+      ctx.lineTo(W / 2 + 190, 585);
+      ctx.stroke();
+
+      // حساب حجم الخط المناسب للنص الأساسي ليظل في منتصف المساحة الفارغة
+      const maxWidth = 860;
+      let fontSize = text.length > 170 ? 50 : (text.length > 120 ? 55 : 60);
+      let lineHeight = Math.round(fontSize * 1.62);
+
+      function wrapLines(str, fontStr) {
+        ctx.font = fontStr;
+        const words = str.split(' ');
+        const lines = [];
+        let cur = '';
+        for (let w of words) {
+          const test = cur + w + ' ';
+          if (ctx.measureText(test).width > maxWidth && cur !== '') {
+            lines.push(cur.trim());
+            cur = w + ' ';
+          } else {
+            cur = test;
+          }
+        }
+        if (cur.trim()) lines.push(cur.trim());
+        return lines;
+      }
+
+      const mainLines = wrapLines(text, `bold ${fontSize}px Amiri, serif`);
+      const noteLines = note ? wrapLines(note, '600 34px Cairo, sans-serif') : [];
+      const totalBlockHeight = (mainLines.length * lineHeight) + (noteLines.length ? 45 + noteLines.length * 52 : 0);
+
+      // توسيط الكتلة النصية عمودياً بين y=625 و y=1330
+      const zoneTop = 625;
+      const zoneBottom = 1330;
+      let y = zoneTop + Math.max(20, (zoneBottom - zoneTop - totalBlockHeight) / 2) + fontSize * 0.7;
+
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.75)';
+      ctx.shadowBlur = 14;
+      ctx.shadowOffsetY = 4;
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `bold ${fontSize}px Amiri, serif`;
+
+      for (let line of mainLines) {
+        ctx.fillText(line, W / 2, y);
+        y += lineHeight;
+      }
+
+      if (noteLines.length) {
+        y += 28;
+        ctx.fillStyle = '#f8ecc2';
+        ctx.font = '600 34px Cairo, sans-serif';
+        for (let nLine of noteLines) {
+          ctx.fillText(nLine, W / 2, y);
+          y += 52;
+        }
+      }
+
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        const file = new File([blob], 'afaq-sira-status.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: title
+            });
+          } catch (e) {}
+        } else {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = 'afaq-sira-status.png'; a.click();
+          showToast("✅ تم حفظ صورة الحالة في معرض الصور");
+        }
+      }, 'image/png');
+    }
+
+    // المسبحة والأذكار
+    const tasbihList = [
+      { name: "سبحان الله", count: 0 }, { name: "الحمد لله", count: 0 },
+      { name: "لا إله إلا الله", count: 0 }, { name: "الله أكبر", count: 0 }
+    ];
+    let currentZekrIdx = 0;
+    function updateTasbihUI() {
+      const item = tasbihList[currentZekrIdx];
+      document.getElementById('active-zekr-title').textContent = item.name;
+      document.getElementById('tasbih-counter').innerHTML = `${item.count} <span style="font-size: 1rem; color: var(--text-muted);">/ 100</span>`;
+      document.querySelectorAll('#tasbih-tabs .filter-chip').forEach((c, i) => c.classList.toggle('active', i === currentZekrIdx));
+    }
+    function selectZekr(idx) { currentZekrIdx = idx; updateTasbihUI(); }
+    function incrementTasbih() {
+      if (navigator.vibrate) navigator.vibrate(25);
+      tasbihList[currentZekrIdx].count++;
+      if (tasbihList[currentZekrIdx].count >= 100) {
+        if (navigator.vibrate) navigator.vibrate([80, 50, 80]);
+        if (currentZekrIdx < tasbihList.length - 1) currentZekrIdx++;
+      }
+      updateTasbihUI();
+    }
+    function resetTasbih() { tasbihList.forEach(item => item.count = 0); currentZekrIdx = 0; updateTasbihUI(); }
+
+    const azkarData = {
+      morning: [
+        { text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ.", count: 1 },
+        { text: "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ.", count: 1 },
+        { text: "رَضِيتُ بِاللَّهِ رَبَّاً، وَبِالْإِسْلاَمِ دِيناً، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيّاً.", count: 3 },
+        { text: "بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.", count: 3 },
+        { text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.", count: 3 }
+      ],
+      evening: [
+        { text: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ.", count: 1 },
+        { text: "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ.", count: 1 },
+        { text: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.", count: 3 },
+        { text: "حَسْبِيَ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.", count: 7 }
+      ],
+      prophets: [
+        { text: "رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ.", count: 3 },
+        { text: "لَا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ.", count: 3 },
+        { text: "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي.", count: 3 }
+      ]
+    };
+
+    function filterAzkar(type, btnEl) {
+      document.querySelectorAll('#tab-azkar .azkar-filter .filter-chip').forEach(el => el.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('azkar-list').innerHTML = azkarData[type].map(item => `
+        <div class="zekr-card" data-max="${item.count}" data-cur="0">
+          <div class="zekr-text">${item.text}</div>
+          <div class="zekr-footer">
+            <span style="font-size:0.78rem; color:var(--text-muted);">المطلوب: ${item.count}</span>
+            <button type="button" class="zekr-counter-btn" onclick="countZekrBtn(this)">0 / ${item.count}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function countZekrBtn(btn) {
+      const card = btn.closest('.zekr-card');
+      const max = parseInt(card.dataset.max);
+      let cur = parseInt(card.dataset.cur);
+      if (cur < max) {
+        if (navigator.vibrate) navigator.vibrate(20);
+        cur++;
+        card.dataset.cur = cur;
+        if (cur === max) {
+          btn.textContent = `✓ ${cur} / ${max}`;
+          card.classList.add('done');
+        } else {
+          btn.textContent = `${cur} / ${max}`;
+        }
+      }
+    }
+
+    function sharePlatform() {
+      const text = "اكتشف قصص الأنبياء بتجربة وثائقية تفاعلية مع الأذكار وزاد اليوم على تطبيق آفاق السيرة:";
+      if (navigator.share) navigator.share({ title: "آفاق السيرة", text: text, url: window.location.href });
+      else window.open(`https://wa.me/?text=${encodeURIComponent(text + " " + window.location.href)}`);
+    }
+
+    initDailyZad();
+    renderZadList('sahaba', document.querySelector('#tab-zad .filter-chip'));
+    filterAzkar('morning', document.querySelector('#tab-azkar .azkar-filter .filter-chip'));
+  </script>
+</body>
+</html>
