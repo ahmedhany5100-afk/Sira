@@ -1,0 +1,21 @@
+{
+  "name": "آفاق السيرة | قصص الأنبياء والأذكار",
+  "short_name": "آفاق السيرة",
+  "description": "منصة وثائقية تفاعلية لقصص الأنبياء، الأذكار اليومية، وحالات واتساب إيمانية.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#102a22",
+  "theme_color": "#102a22",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
