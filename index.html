@@ -42,8 +42,9 @@
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     .section-title { font-size: 0.95rem; font-weight: 700; color: var(--gold-soft); margin: 14px 0 12px; }
     .hero-story-card {
-      position: relative; height: 450px; border-radius: 22px; overflow: hidden;
-      border: 1px solid var(--gold-border); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); cursor: pointer;
+      position: relative; height: 420px; border-radius: 22px; overflow: hidden;
+      border: 1px solid var(--gold-border); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      cursor: pointer; margin-bottom: 18px;
     }
     .hero-story-card img { width: 100%; height: 100%; object-fit: cover; }
     .hero-overlay {
@@ -129,10 +130,10 @@
     .p-bar.done .p-bar-fill { width: 100%; }
     .cinema-header-controls { display: flex; justify-content: space-between; align-items: center; }
     .cinema-badge { font-size: 0.78rem; color: var(--gold-soft); font-weight: 700; }
-    .cinema-actions { display: flex; gap: 8px; }
+    .cinema-actions { display: flex; gap: 6px; }
     .icon-circle-btn {
-      background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #fff; padding: 6px 12px; border-radius: 20px; font-family: 'Cairo', sans-serif; font-size: 0.74rem; cursor: pointer;
+      background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff; padding: 6px 10px; border-radius: 20px; font-family: 'Cairo', sans-serif; font-size: 0.72rem; cursor: pointer;
     }
     .cinema-bottom { position: relative; z-index: 5; padding: 20px 18px 26px; transition: opacity 0.3s ease; }
     .cinema-bottom.hidden-text .subtitle-content { opacity: 0; pointer-events: none; }
@@ -153,8 +154,10 @@
   </header>
 
   <main id="tab-stories" class="tab-view active">
-    <div class="section-title">الفيلم الوثائقي المتاح</div>
-    <div class="hero-story-card" onclick="openCinema()">
+    <div class="section-title">الأفلام الوثائقية المتاحة</div>
+
+    <!-- القصة الأولى -->
+    <div class="hero-story-card" onclick="openCinema(0)">
       <img src="p3.jpg" alt="قصة بناء البيت الحرام" onerror="this.src='p2.jpg'" />
       <div class="hero-overlay">
         <span class="story-pill">٣ مشاهد سينمائية</span>
@@ -163,10 +166,22 @@
         <button class="watch-btn" type="button"><span>▶</span><span>بدء المشاهدة السينمائية</span></button>
       </div>
     </div>
+
+    <!-- القصة الثانية: سفينة نوح -->
+    <div class="hero-story-card" onclick="openCinema(1)">
+      <img src="n_cover.jpg" alt="سفينة نوح عليه السلام" />
+      <div class="hero-overlay">
+        <span class="story-pill">جديد • ٣ مشاهد سينمائية</span>
+        <h2>سفينة نوح عليه السلام</h2>
+        <p>من صناعة الفلك وسط الصحراء، إلى الطوفان العظيم والأمواج كالجبال، حتى الاستقرار بسلام على جبل الجودي.</p>
+        <button class="watch-btn" type="button"><span>▶</span><span>بدء المشاهدة السينمائية</span></button>
+      </div>
+    </div>
+
     <div class="section-title" style="margin-top: 22px;">قصص قيد الإنتاج</div>
     <div class="upcoming-grid">
-      <div class="upcoming-card"><span class="soon">قريباً</span><h3>سفينة نوح عليه السلام</h3><p>مشاهد الطوفان وبناء الفلك في قلب الصحراء.</p></div>
       <div class="upcoming-card"><span class="soon">قريباً</span><h3>موسى وانشقاق البحر</h3><p>لحظة العبور العظيم ونجاة المؤمنين.</p></div>
+      <div class="upcoming-card"><span class="soon">قريباً</span><h3>يونس في بطن الحوت</h3><p>النداء في الظلمات والنجاة برحمة الله.</p></div>
     </div>
   </main>
 
@@ -214,7 +229,7 @@
   </nav>
 
   <div class="cinema-player" id="cinema-player">
-    <video id="cinema-video" class="cinema-video" autoplay muted loop playsinline preload="auto"></video>
+    <video id="cinema-video" class="cinema-video" autoplay loop playsinline preload="auto"></video>
     <div class="cinema-gradient"></div>
     <div class="cinema-top">
       <div class="progress-bars">
@@ -225,8 +240,9 @@
       <div class="cinema-header-controls">
         <span class="cinema-badge" id="scene-counter">المشهد ١ من ٣</span>
         <div class="cinema-actions">
+          <button type="button" class="icon-circle-btn" id="toggle-sound-btn" onclick="toggleSound()">🔊 الصوت</button>
           <button type="button" class="icon-circle-btn" id="toggle-text-btn" onclick="toggleSubtitle()">إخفاء النص</button>
-          <button type="button" class="icon-circle-btn" onclick="closeCinema()">✕ إغلاق</button>
+          <button type="button" class="icon-circle-btn" onclick="closeCinema()">✕</button>
         </div>
       </div>
     </div>
@@ -244,20 +260,40 @@
   </div>
 
   <script>
-    const scenes = [
-      { video: "v1.mp4", poster: "p2.jpg", title: "تفجّر بئر زمزم في الوادي", desc: "في قلب وادٍ قاحل لا زرع فيه ولا ماء، فجّر الله بعنايته عين زمزم المباركة رحمةً لهاجر وابنها إسماعيل عليهما السلام.", ayah: "﴿رَّبَّنَا إِنِّي أَسْكَنتُ مِن ذُرِّيَّتِي بِوَادٍ غَيْرِ ذِي زَرْعٍ عِندَ بَيْتِكَ الْمُحَرَّمِ﴾" },
-      { video: "v2.mp4", poster: "p3.jpg", title: "رفع القواعد من البيت", desc: "اجتمع الأب وابنه في مشهد إيماني عظيم يرفعان قواعد الكعبة المشرفة حجراً فوق حجر بإخلاص وخشوع.", ayah: "﴿وَإِذْ يَرْفَعُ إِبْرَاهِيمُ الْقَوَاعِدَ مِنَ الْبَيْتِ وَإِسْمَاعِيلُ رَبَّنَا تَقَبَّلْ مِنَّا﴾" },
-      { video: "v3.mp4", poster: "p1.jpg", title: "الأذان في الناس بالحج", desc: "أمر الله خليله إبراهيم أن يؤذن في الناس بالحج، فتوافدت القوافل والأفئدة من كل فج عميق ملبيةً لنداء التوحيد.", ayah: "﴿وَأَذِّن فِي النَّاسِ بِالْحَجِّ يَأْتُوكَ رِجَالًا وَعَلَىٰ كُلِّ ضَامِرٍ﴾" }
+    const stories = [
+      [
+        { video: "v1.mp4", poster: "p2.jpg", title: "تفجّر بئر زمزم في الوادي", desc: "في قلب وادٍ قاحل لا زرع فيه ولا ماء، فجّر الله بعنايته عين زمزم المباركة رحمةً لهاجر وابنها إسماعيل عليهما السلام.", ayah: "﴿رَّبَّنَا إِنِّي أَسْكَنتُ مِن ذُرِّيَّتِي بِوَادٍ غَيْرِ ذِي زَرْعٍ عِندَ بَيْتِكَ الْمُحَرَّمِ﴾" },
+        { video: "v2.mp4", poster: "p3.jpg", title: "رفع القواعد من البيت", desc: "اجتمع الأب وابنه في مشهد إيماني عظيم يرفعان قواعد الكعبة المشرفة حجراً فوق حجر بإخلاص وخشوع.", ayah: "﴿وَإِذْ يَرْفَعُ إِبْرَاهِيمُ الْقَوَاعِدَ مِنَ الْبَيْتِ وَإِسْمَاعِيلُ رَبَّنَا تَقَبَّلْ مِنَّا﴾" },
+        { video: "v3.mp4", poster: "p1.jpg", title: "الأذان في الناس بالحج", desc: "أمر الله خليله إبراهيم أن يؤذن في الناس بالحج، فتوافدت القوافل والأفئدة من كل فج عميق ملبيةً لنداء التوحيد.", ayah: "﴿وَأَذِّن فِي النَّاسِ بِالْحَجِّ يَأْتُوكَ رِجَالًا وَعَلَىٰ كُلِّ ضَامِرٍ﴾" }
+      ],
+      [
+        { video: "n1.mp4", poster: "n_cover.jpg", title: "صناعة الفلك في قلب الصحراء", desc: "بأمر الله ووحيِه، شرع نوح عليه السلام في بناء سفينة عظيمة وسط أرض جافة لا بحر فيها، بينما كان قومه يسخرون منه في دهشة.", ayah: "﴿وَاصْنَعِ الْفُلْكَ بِأَعْيُنِنَا وَوَحْيِنَا﴾" },
+        { video: "n2.mp4", poster: "n_cover.jpg", title: "الطوفان والأمواج كالجبال", desc: "فُتحت أبواب السماء بماء منهمر وتفجرت الأرض عيوناً، وارتفعت السفينة تجري بالمؤمنين وسط أمواج هادرة كالجبال بحفظ الله.", ayah: "﴿وَهِيَ تَجْرِي بِهِمْ فِي مَوْجٍ كَالْجِبَالِ﴾" },
+        { video: "n3.mp4", poster: "n_cover.jpg", title: "الاستقرار على جبل الجودي", desc: "سكنت العاصفة وغيض الماء بأمر الله، واستوت السفينة بسلام وأمان على قمة جبل الجودي لتبدأ حياة جديدة للناجين.", ayah: "﴿وَقِيلَ يَا أَرْضُ ابْلَعِي مَاءَكِ وَيَا سَمَاءُ أَقْلِعِي وَغِيضَ الْمَاءُ وَاسْتَوَتْ عَلَى الْجُودِيِّ﴾" }
+      ]
     ];
-    let currentScene = 0;
+
+    let activeStoryIdx = 0, currentScene = 0;
     const videoEl = document.getElementById('cinema-video');
 
-    function openCinema() { document.getElementById('cinema-player').classList.add('open'); loadScene(0); }
+    function openCinema(storyIdx) {
+      activeStoryIdx = storyIdx;
+      videoEl.muted = false;
+      document.getElementById('toggle-sound-btn').textContent = '🔊 الصوت';
+      document.getElementById('cinema-player').classList.add('open');
+      loadScene(0);
+    }
     function closeCinema() { document.getElementById('cinema-player').classList.remove('open'); videoEl.pause(); }
+    function toggleSound() {
+      videoEl.muted = !videoEl.muted;
+      document.getElementById('toggle-sound-btn').textContent = videoEl.muted ? '🔇 مكتوم' : '🔊 الصوت';
+    }
     function loadScene(index) {
+      const scenes = stories[activeStoryIdx];
       currentScene = index;
       const s = scenes[index];
-      videoEl.poster = s.poster; videoEl.src = s.video; videoEl.load(); videoEl.play().catch(() => {});
+      videoEl.poster = s.poster; videoEl.src = s.video; videoEl.load();
+      videoEl.play().catch(() => { videoEl.muted = true; document.getElementById('toggle-sound-btn').textContent = '🔇 مكتوم'; videoEl.play().catch(()=>{}); });
       document.getElementById('scene-counter').textContent = `المشهد ${index + 1} من ${scenes.length}`;
       document.getElementById('scene-title').textContent = s.title;
       document.getElementById('scene-desc').textContent = s.desc;
@@ -274,7 +310,7 @@
       if (index === scenes.length - 1) { nextBtn.textContent = 'إنهاء ومشاركة القصة 📲'; nextBtn.onclick = () => { sharePlatform(); closeCinema(); }; }
       else { nextBtn.textContent = 'المشهد التالي ←'; nextBtn.onclick = nextScene; }
     }
-    function nextScene() { if (currentScene < scenes.length - 1) loadScene(currentScene + 1); }
+    function nextScene() { if (currentScene < stories[activeStoryIdx].length - 1) loadScene(currentScene + 1); }
     function prevScene() { if (currentScene > 0) loadScene(currentScene - 1); }
     function toggleSubtitle() {
       const bottom = document.getElementById('cinema-bottom'), btn = document.getElementById('toggle-text-btn');
