@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#031914" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="آفاق السيرة" />
+  <meta name="description" content="منصة آفاق السيرة — قصص الأنبياء والسيرة النبوية بأسلوب وثائقي هادئ، أدعية الشدائد، مواقف الصحابة، أذكار المسلم، ومسبحة إلكترونية — صدقة جارية." />
+  <link rel="canonical" href="https://afaq-alsirah.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="آفاق السيرة" />
+  <meta property="og:title" content="آفاق السيرة — قصص الأنبياء والسيرة النبوية" />
+  <meta property="og:description" content="قصص الأنبياء بأسلوب وثائقي هادئ، أدعية الشدائد، ومسبحة إلكترونية — صدقة جارية." />
+  <meta property="og:image" content="https://afaq-alsirah.vercel.app/icon.png" />
+  <meta property="og:url" content="https://afaq-alsirah.vercel.app/" />
+  <title>آفاق السيرة — قصص الأنبياء والسيرة النبوية</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="https://afaq-alsirah.vercel.app/icon.png" />
+  <link rel="apple-touch-icon" href="https://afaq-alsirah.vercel.app/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg-deep:#021410;--bg-card:#07261e;--gold:#d4af37;--gold-light:#f6df8b;--gold-dim:rgba(212,175,55,.26);--text-main:#f8fafc;--text-muted:#cbd5e1}
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    body{font-family:'Cairo',sans-serif;background:#021410;color:var(--text-main);min-height:100vh;padding-bottom:92px;overflow-x:hidden}
+    .app-header{position:sticky;top:0;z-index:40;background:#021410;border-bottom:1px solid var(--gold-dim);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .brand{display:flex;align-items:center;gap:9px;min-width:0}
+    .brand-icon{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--gold);object-fit:cover;flex-shrink:0}
+    .brand-title{font-family:'Amiri',serif;font-size:1.32rem;font-weight:700;color:var(--gold-light);line-height:1.1}
+    .brand-sub{font-size:.7rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .header-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+    .sound-toggle-btn{width:36px;height:36px;border-radius:50%;background:#0a3228;border:1.5px solid var(--gold);border-bottom:3px solid #7c5b0b;color:var(--gold-light);font-size:.95rem;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+    .sound-toggle-btn:active{transform:translateY(2px)}
+    .install-btn{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#031712;border:none;border-bottom:3px solid #7c5b0b;border-radius:999px;padding:7px 13px;font-family:'Cairo',sans-serif;font-weight:800;font-size:.76rem;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+    .install-btn:active{transform:translateY(2px)}
+    .container{max-width:680px;margin:0 auto;padding:14px 16px}
+    .tab-section{display:none}
+    .tab-section.active{display:block}
+    .dedication-ribbon{background:#0b392c;border:1.5px solid var(--gold);border-radius:16px;padding:11px 14px;margin-bottom:14px;text-align:center;font-size:.86rem;font-weight:700;color:var(--gold-light);display:none}
+    .hook-hero-card{position:relative;border-radius:24px;overflow:hidden;min-height:220px;margin-bottom:16px;border:1.5px solid rgba(246,223,139,.55);border-bottom:4px solid #010d0a;display:flex;flex-direction:column;justify-content:flex-end;background:#04221a}
+    .hook-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .hook-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(2,18,14,.96) 15%,rgba(2,18,14,.58) 58%,rgba(2,18,14,.28) 100%)}
+    .hook-top-bar{position:absolute;top:12px;right:12px;left:12px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .hook-live-pill{background:rgba(2,20,16,.86);border:1px solid var(--gold);color:var(--gold-light);font-size:.72rem;font-weight:800;padding:4px 11px;border-radius:999px}
+    .edit-name-btn{background:rgba(2,20,16,.86);border:1px solid rgba(212,175,55,.5);color:var(--gold-light);border-radius:999px;padding:4px 11px;font-size:.72rem;font-family:'Cairo',sans-serif;font-weight:700;cursor:pointer}
+    .hook-content{position:relative;z-index:2;padding:18px 16px 16px}
+    .hook-greeting{font-size:.8rem;color:var(--gold-light);font-weight:700;margin-bottom:4px}
+    .hook-title{font-family:'Amiri',serif;font-size:1.52rem;font-weight:700;color:#fff;line-height:1.25;margin-bottom:5px}
+    .hook-sub{font-size:.8rem;color:#e2e8f0;margin-bottom:12px;line-height:1.5}
+    .hook-actions{display:flex;gap:9px}
+    .hero-cta-3d{flex:2;background:linear-gradient(135deg,#fce89e 0%,#d4af37 60%,#b18416 100%);color:#031712;border:none;border-bottom:4px solid #705107;border-radius:14px;padding:10px 14px;font-family:'Cairo',sans-serif;font-weight:800;font-size:.88rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+    .hero-cta-3d:active{transform:translateY(2px)}
+    .hero-share-3d{flex:1;background:#0a3c2f;color:var(--gold-light);border:1.5px solid rgba(212,175,55,.55);border-bottom:4px solid #01100c;border-radius:14px;padding:10px;font-family:'Cairo',sans-serif;font-weight:800;font-size:.8rem;cursor:pointer}
+    .hero-share-3d:active{transform:translateY(2px)}
+    .resume-card{background:#093328;border:1.5px solid rgba(212,175,55,.5);border-bottom:4px solid #010e0a;border-radius:18px;padding:12px 15px;margin-bottom:18px;display:none;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+    .resume-card:active{transform:translateY(2px)}
+    .resume-info h4{font-size:.74rem;color:var(--gold-light);margin-bottom:2px}
+    .resume-info p{font-size:.9rem;font-weight:700;color:#fff}
+    .resume-play-pill{background:var(--gold);color:#031712;font-weight:800;font-size:.78rem;padding:7px 13px;border-radius:999px;white-space:nowrap}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;gap:8px}
+    .section-head h2{font-family:'Amiri',serif;font-size:1.36rem;color:var(--gold-light)}
+    .section-head span{font-size:.74rem;color:var(--text-muted)}
+    .stories-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:24px}
+    @media(max-width:440px){.stories-grid{grid-template-columns:1fr}}
+    .story-card{position:relative;border-radius:20px;overflow:hidden;background:var(--bg-card);border:1.5px solid var(--gold-dim);border-bottom:4px solid #010d0a;cursor:pointer;display:flex;flex-direction:column}
+    .story-card:active{transform:translateY(2px)}
+    .story-card.featured-new{grid-column:1/-1;border-color:rgba(212,175,55,.68)}
+    .story-thumb-wrap{position:relative;width:100%;height:210px;overflow:hidden;background:#04241c}
+    .story-card.featured-new .story-thumb-wrap{height:235px}
+    .story-thumb{width:100%;height:100%;object-fit:cover;display:block}
+    .story-overlay-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(2,20,16,.96) 6%,rgba(2,20,16,.12) 52%,transparent 100%)}
+    .story-badge-top{position:absolute;top:10px;right:10px;background:rgba(2,20,16,.9);border:1px solid var(--gold);color:var(--gold-light);font-size:.7rem;font-weight:700;padding:3px 10px;border-radius:999px}
+    .story-scenes-pill{position:absolute;top:10px;left:10px;background:var(--gold);color:#031712;font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:999px}
+    .story-body{padding:12px 14px 14px;margin-top:-32px;position:relative;z-index:2}
+    .story-title{font-family:'Amiri',serif;font-size:1.24rem;font-weight:700;color:#fff;margin-bottom:4px}
+    .story-desc{font-size:.78rem;color:var(--text-muted);line-height:1.5;margin-bottom:11px}
+    .story-actions-row{display:flex;gap:8px}
+    .btn-watch{flex:1;background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#031712;border:none;border-bottom:3px solid #7c5b0b;border-radius:12px;padding:9px 10px;font-family:'Cairo',sans-serif;font-weight:800;font-size:.78rem;cursor:pointer}
+    .btn-watch:active{transform:translateY(2px)}
+    .btn-gallery{background:#0a3529;border:1px solid rgba(212,175,55,.45);border-bottom:3px solid #010e0a;color:var(--gold-light);border-radius:12px;padding:9px 10px;font-family:'Cairo',sans-serif;font-weight:700;font-size:.75rem;cursor:pointer}
+    .btn-gallery:active{transform:translateY(2px)}
+    .coming-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px}
+    @media(max-width:440px){.coming-grid{grid-template-columns:1fr}}
+    .coming-card{background:#06251d;border:1.5px dashed rgba(212,175,55,.45);border-bottom:4px solid #010e0a;border-radius:18px;padding:14px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+    .coming-card:active{transform:translateY(2px)}
+    .coming-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .coming-icon{width:40px;height:40px;border-radius:12px;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.4);display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0}
+    .coming-pill{background:rgba(212,175,55,.18);border:1px solid rgba(212,175,55,.6);color:var(--gold-light);font-size:.68rem;font-weight:800;padding:3px 10px;border-radius:999px}
+    .coming-title{font-family:'Amiri',serif;font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:3px}
+    .coming-desc{font-size:.76rem;color:var(--text-muted);line-height:1.5}
+    .daily-spotlight{background:#083328;border:1.5px solid var(--gold);border-bottom:4px solid #010e0a;border-radius:20px;padding:18px;margin-bottom:18px}
+    .spotlight-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
+    .spotlight-tag{background:rgba(212,175,55,.2);border:1px solid var(--gold);color:var(--gold-light);font-size:.74rem;font-weight:700;padding:3px 11px;border-radius:999px}
+    .refresh-btn{background:#0d3f31;border:1px solid rgba(212,175,55,.45);border-bottom:3px solid #010e0a;color:var(--gold-light);border-radius:11px;padding:6px 12px;font-family:'Cairo',sans-serif;font-size:.75rem;font-weight:700;cursor:pointer}
+    .refresh-btn:active{transform:translateY(2px)}
+    .spotlight-text{font-family:'Amiri',serif;font-size:1.3rem;line-height:1.8;color:#fff;margin-bottom:8px}
+    .spotlight-source{font-size:.78rem;color:var(--gold-light);margin-bottom:12px}
+    .three-d-cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+    .card-3d-category{border-radius:18px;padding:14px 10px;text-align:center;cursor:pointer;border:1.5px solid rgba(255,255,255,.16);user-select:none}
+    .card-3d-category.emerald{background:linear-gradient(145deg,#0b634b,#043628);border-bottom:5px solid #022118}
+    .card-3d-category.sapphire{background:linear-gradient(145deg,#1d4ed8,#172554);border-bottom:5px solid #0c1433}
+    .card-3d-category.bronze{background:linear-gradient(145deg,#a15c12,#572f05);border-bottom:5px solid #361d03}
+    .card-3d-category:active{transform:translateY(3px)}
+    .card-3d-category.active{transform:translateY(-3px);border:2px solid var(--gold-light)}
+    .card-3d-icon{font-size:1.65rem;display:block;margin-bottom:5px}
+    .card-3d-title{font-weight:800;font-size:.82rem;color:#fff;line-height:1.3}
+    .card-3d-count{display:inline-block;margin-top:5px;font-size:.68rem;background:rgba(0,0,0,.3);color:var(--gold-light);padding:2px 8px;border-radius:999px}
+    .zad-list{display:flex;flex-direction:column;gap:14px}
+    .zad-item{border-radius:18px;padding:16px;border:1.5px solid rgba(255,255,255,.12)}
+    .zad-item.theme-emerald{background:#062e23;border-color:rgba(16,185,129,.35)}
+    .zad-item.theme-sapphire{background:#0f2152;border-color:rgba(96,165,250,.35)}
+    .zad-item.theme-bronze{background:#3a2006;border-color:rgba(251,191,36,.35)}
+    .zad-item-label{font-size:.76rem;font-weight:700;color:var(--gold-light);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}
+    .zad-item-quote{font-family:'Amiri',serif;font-size:1.26rem;line-height:1.85;color:#fff;margin-bottom:8px}
+    .zad-item-context{font-size:.82rem;color:var(--text-muted);line-height:1.6;margin-bottom:12px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.14)}
+    .share-status-btn{width:100%;background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#031712;border:none;border-bottom:4px solid #7c5b0b;border-radius:14px;padding:10px 12px;font-family:'Cairo',sans-serif;font-weight:800;font-size:.84rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+    .share-status-btn:active{transform:translateY(2px)}
+    .tasbih-mandala-card{background:#072d23;border:1.5px solid rgba(212,175,55,.45);border-bottom:5px solid #010e0a;border-radius:26px;padding:16px 12px 18px;margin-bottom:20px}
+    .tasbih-header-info{text-align:center;margin-bottom:14px}
+    .tasbih-active-phrase{font-family:'Amiri',serif;font-size:1.45rem;font-weight:700;color:var(--gold-light)}
+    .tasbih-target-hint{font-size:.74rem;color:var(--text-muted)}
+    .tasbih-3x3-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:center;justify-items:center}
+    .dhikr-oval-card{width:100%;min-height:74px;background:#0a3529;border:1.5px solid rgba(212,175,55,.3);border-bottom:4px solid #010e0a;border-radius:36px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;cursor:pointer}
+    .dhikr-oval-card:active{transform:translateY(2px)}
+    .dhikr-oval-card.active{background:#125240;border:2px solid var(--gold-light);border-bottom:4px solid #010e0a}
+    .dhikr-oval-name{font-family:'Amiri',serif;font-size:.9rem;font-weight:700;color:#fff;line-height:1.25}
+    .dhikr-oval-card.active .dhikr-oval-name{color:var(--gold-light)}
+    .dhikr-oval-count{background:rgba(212,175,55,.22);border:1px solid rgba(212,175,55,.5);color:var(--gold-light);font-size:.72rem;font-weight:800;padding:1px 9px;border-radius:999px}
+    .center-tasbih-orb-wrap{position:relative;display:flex;align-items:center;justify-content:center;width:104px;height:104px}
+    .center-tasbih-orb{width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff3b8 0%,#e5be46 50%,#9c7212 100%);border:3px solid rgba(255,250,224,.75);border-bottom:6px solid #5c4105;color:#031712;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;user-select:none}
+    .center-tasbih-orb:active,.center-tasbih-orb.pressed{transform:translateY(4px) scale(.96)}
+    .orb-count-num{font-size:1.85rem;font-weight:800;line-height:1;color:#031712}
+    .orb-tap-word{font-size:.72rem;font-weight:800;color:#1f1602;margin-top:3px}
+    .tasbih-footer-bar{display:flex;justify-content:center;margin-top:14px}
+    .dhikr-card{background:var(--bg-card);border:1px solid var(--gold-dim);border-bottom:4px solid #010e0a;border-radius:18px;padding:16px;margin-bottom:12px}
+    .dhikr-card p{font-family:'Amiri',serif;font-size:1.22rem;line-height:1.8;margin-bottom:8px}
+    .dhikr-meta{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--gold-light);gap:8px}
+    .about-3d-card{background:#083328;border:1.5px solid rgba(212,175,55,.5);border-bottom:5px solid #010e0a;border-radius:24px;padding:20px;text-align:center}
+    .dedicate-box{background:#041e17;border:1px solid var(--gold-dim);border-radius:18px;padding:16px;margin-top:18px;text-align:right}
+    .dedicate-box h3{font-family:'Amiri',serif;font-size:1.22rem;color:var(--gold-light);margin-bottom:4px}
+    .dedicate-box p{font-size:.8rem;color:var(--text-muted);margin-bottom:10px;line-height:1.55}
+    .dedicate-input{width:100%;background:#02100c;border:1.5px solid rgba(212,175,55,.45);border-radius:12px;padding:10px 12px;color:#fff;font-family:'Cairo',sans-serif;font-size:.88rem;outline:none;margin-bottom:10px}
+    .dedicate-actions{display:flex;gap:8px}
+    .dedicate-btn-card{flex:1;background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#031712;border:none;border-bottom:3px solid #7c5b0b;border-radius:12px;padding:10px;font-family:'Cairo',sans-serif;font-weight:800;font-size:.8rem;cursor:pointer}
+    .dedicate-btn-wa{flex:1;background:#0b3b2e;border:1.5px solid rgba(212,175,55,.5);border-bottom:3px solid #010e0a;color:var(--gold-light);border-radius:12px;padding:10px;font-family:'Cairo',sans-serif;font-weight:800;font-size:.8rem;cursor:pointer}
+    .dev-footer-card{margin-top:22px;padding-top:16px;border-top:1px dashed rgba(212,175,55,.28);display:flex;flex-direction:column;align-items:center;gap:10px}
+    .dev-credit-line{font-size:.84rem;color:var(--text-muted)}
+    .dev-credit-line strong{color:var(--gold-light);font-weight:800}
+    .dev-wa-icon-btn{width:46px;height:46px;border-radius:50%;background:#25D366;border:2px solid rgba(255,255,255,.4);border-bottom:4px solid #07473e;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+    .dev-wa-icon-btn:active{transform:translateY(2px)}
+    .dev-wa-icon-btn svg{width:24px;height:24px;fill:#fff}
+    .cinema-modal{position:fixed;inset:0;z-index:100;background:#020c09;display:none;flex-direction:column;justify-content:space-between;overflow:hidden}
+    .cinema-modal.open{display:flex}
+    .cinema-media-layer{position:absolute;inset:0;overflow:hidden;background:#020c09}
+    .cinema-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease-in-out}
+    .cinema-slide.visible{opacity:1}
+    .cinema-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3;opacity:0;visibility:hidden}
+    .cinema-video.active{opacity:1;visibility:visible}
+    .cinema-vignette{position:absolute;inset:0;z-index:4;background:linear-gradient(to bottom,rgba(0,0,0,.55) 0%,transparent 16%,transparent 58%,rgba(0,0,0,.64) 76%,rgba(0,0,0,.92) 100%);pointer-events:none}
+    .cinema-top-bar{position:relative;z-index:10;padding:14px 16px 8px}
+    .doc-timeline-track{width:100%;height:3.5px;background:rgba(255,255,255,.24);border-radius:99px;overflow:hidden;margin-bottom:12px}
+    .doc-timeline-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:99px;transition:width .2s linear}
+    .cinema-header-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .cinema-story-badge{background:rgba(2,18,14,.76);border:1px solid rgba(212,175,55,.55);color:var(--gold-light);padding:5px 13px;border-radius:999px;font-size:.76rem;font-weight:700}
+    .cinema-close-btn{background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 14px;font-family:'Cairo',sans-serif;font-size:.76rem;font-weight:700;cursor:pointer}
+    .cinema-bottom-panel{position:relative;z-index:10;padding:10px 18px 20px}
+    .cinema-subtitle-area{margin-bottom:14px}
+    .scene-counter-line{color:var(--gold-light);font-size:.75rem;font-weight:700;margin-bottom:3px;text-shadow:0 2px 6px rgba(0,0,0,.95)}
+    .cinema-scene-title{font-family:'Amiri',serif;font-size:1.38rem;font-weight:700;color:#fff;margin-bottom:5px;text-shadow:0 2px 10px rgba(0,0,0,.98)}
+    .cinema-scene-narration{font-size:.92rem;font-weight:600;line-height:1.72;color:#f8fafc;text-shadow:0 2px 8px rgba(0,0,0,.98)}
+    .cinema-nav-buttons{display:flex;gap:10px}
+    .btn-cinema-prev{flex:1;background:#08241d;border:1px solid rgba(255,255,255,.35);border-bottom:3px solid #000;color:#fff;border-radius:14px;padding:11px;font-family:'Cairo',sans-serif;font-weight:700;font-size:.85rem;cursor:pointer}
+    .btn-cinema-next{flex:2;background:linear-gradient(135deg,var(--gold-light),var(--gold));border:none;border-bottom:3px solid #7c5b0b;color:#031712;border-radius:14px;padding:11px;font-family:'Cairo',sans-serif;font-weight:800;font-size:.9rem;cursor:pointer}
+    .gallery-modal{position:fixed;inset:0;z-index:95;background:#020f0b;display:none;flex-direction:column;overflow-y:auto;padding:16px}
+    .gallery-modal.open{display:flex}
+    .gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+    .gallery-card{background:var(--bg-card);border:1px solid var(--gold-dim);border-bottom:4px solid #010e0a;border-radius:16px;overflow:hidden;cursor:pointer}
+    .gallery-card img{width:100%;height:170px;object-fit:cover;display:block}
+    .gallery-card-info{padding:10px}
+    .gallery-card-info h4{font-size:.84rem;color:var(--gold-light);margin-bottom:3px}
+    .gallery-card-info p{font-size:.72rem;color:var(--text-muted);line-height:1.4}
+    .name-modal{position:fixed;inset:0;z-index:120;background:rgba(2,14,11,.94);display:none;align-items:center;justify-content:center;padding:20px}
+    .name-modal.open{display:flex}
+    .name-dialog{width:100%;max-width:400px;background:#083025;border:2px solid var(--gold);border-radius:24px;padding:24px 20px;text-align:center}
+    .name-dialog h3{font-family:'Amiri',serif;font-size:1.55rem;color:var(--gold-light);margin-bottom:6px}
+    .name-dialog p{font-size:.84rem;color:var(--text-muted);margin-bottom:16px;line-height:1.6}
+    .name-input{width:100%;background:#021410;border:1.5px solid var(--gold);border-radius:14px;padding:12px 14px;color:#fff;font-family:'Cairo',sans-serif;font-size:1rem;text-align:center;margin-bottom:14px;outline:none}
+    .install-steps-list{text-align:right;background:#02100c;border:1px solid var(--gold-dim);border-radius:16px;padding:12px 14px;margin-bottom:14px;font-size:.82rem;color:#f8fafc;line-height:1.75}
+    .modal-skip-btn{width:100%;margin-top:9px;background:transparent;border:1px solid rgba(255,255,255,.25);color:var(--text-muted);border-radius:12px;padding:9px;font-family:'Cairo',sans-serif;font-size:.82rem;font-weight:700;cursor:pointer}
+    .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:50;background:#02120e;border-top:1px solid var(--gold-dim);display:flex;justify-content:space-around;padding:8px 6px 10px}
+    .nav-btn{background:none;border:none;color:var(--text-muted);font-family:'Cairo',sans-serif;font-size:.72rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:5px 12px;border-radius:14px}
+    .nav-btn.active{color:var(--gold-light);background:rgba(212,175,55,.16);border:1px solid rgba(212,175,55,.35)}
+    .nav-btn span.ico{font-size:1.25rem}
+    .toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#063428;border:1.5px solid var(--gold);color:#fff;padding:10px 18px;border-radius:16px;font-size:.82rem;font-weight:700;z-index:150;display:none;max-width:90vw;text-align:center;line-height:1.5}
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img src="https://afaq-alsirah.vercel.app/icon.png" alt="آفاق السيرة" class="brand-icon" onerror="this.style.display='none'" />
+      <div>
+        <div class="brand-title">آفاق السيرة</div>
+        <div class="brand-sub">قصص الأنبياء • زاد اليوم • صدقة جارية</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="soundToggleBtn" class="sound-toggle-btn" onclick="toggleUISound()" title="صوت الأزرار">🔊</button>
+      <button id="installBtn" class="install-btn" onclick="triggerInstall()">📲 تثبيت</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-home" class="tab-section active">
+      <div id="dedicationRibbon" class="dedication-ribbon"></div>
+      <div class="hook-hero-card">
+        <img class="hook-hero-bg" src="https://afaq-alsirah.vercel.app/k_hero.jpg" alt="آفاق السيرة" onerror="this.style.display='none'" />
+        <div class="hook-hero-overlay"></div>
+        <div class="hook-top-bar">
+          <span class="hook-live-pill">✨ تجربة وثائقية هادئة</span>
+          <button class="edit-name-btn" onclick="openNameModal()">✎ الاسم</button>
+        </div>
+        <div class="hook-content">
+          <div class="hook-greeting" id="greetingTitle">🌙 مساء الخير يا ضيفنا الكريم</div>
+          <h1 class="hook-title">رحلة إيمانية تأخذك لقلب القصص القرآنية</h1>
+          <p class="hook-sub" id="greetingSub">مشاهد بصرية هادئة تملأ قلبك سكينة ويقيناً قبل أن تنام</p>
+          <div class="hook-actions">
+            <button class="hero-cta-3d" onclick="openStory(0,0)">▶ عِش القصة الآن</button>
+            <button class="hero-share-3d" onclick="shareAppLink()">📤 شارك</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="resumeCard" class="resume-card" onclick="resumeLastStory()">
+        <div class="resume-info">
+          <h4>⏯️ كمّل من حيث وقفت</h4>
+          <p id="resumeText">أصحاب الكهف — المشهد ١</p>
+        </div>
+        <div class="resume-play-pill">متابعة ◀</div>
+      </div>
+
+      <div class="section-head">
+        <h2>📚 مكتبة القصص الوثائقية</h2>
+        <span>اختر القصة أو تصفح مشاهدها</span>
+      </div>
+      <div id="storiesGrid" class="stories-grid"></div>
+
+      <div class="section-head">
+        <h2>⏳ قصص قادمة قريباً بإذن الله</h2>
+        <span>اضغط للتفاصيل</span>
+      </div>
+      <div id="comingSoonGrid" class="coming-grid"></div>
+    </section>
+
+    <section id="tab-zad" class="tab-section">
+      <div class="daily-spotlight">
+        <div class="spotlight-header">
+          <span class="spotlight-tag" id="autoPeriodTag">✨ حديث اليوم المتجدد</span>
+          <button class="refresh-btn" onclick="cycleSpotlight()">حديث آخر ↻</button>
+        </div>
+        <div class="spotlight-text" id="spotlightText"></div>
+        <div class="spotlight-source" id="spotlightSource"></div>
+        <button class="share-status-btn" onclick="shareCurrentSpotlight()">🖼️ مشاركة كارت حالة باللوجو</button>
+      </div>
+      <div class="section-head">
+        <h2>💎 اختر قسم الزاد</h2>
+        <span>اضغط على الكارت لعرض المحتوى</span>
+      </div>
+      <div class="three-d-cards-grid">
+        <div id="cat-duas" class="card-3d-category emerald active" onclick="selectZadCategory('duas')">
+          <span class="card-3d-icon">🤲</span>
+          <div class="card-3d-title">أدعية الأنبياء في الشدائد</div>
+          <span class="card-3d-count">١٢ دعاء</span>
+        </div>
+        <div id="cat-sahaba" class="card-3d-category sapphire" onclick="selectZadCategory('sahaba')">
+          <span class="card-3d-icon">⚔️</span>
+          <div class="card-3d-title">أقوال ومواقف الصحابة</div>
+          <span class="card-3d-count">٨ مواقف</span>
+        </div>
+        <div id="cat-hadith" class="card-3d-category bronze" onclick="selectZadCategory('hadith')">
+          <span class="card-3d-icon">📜</span>
+          <div class="card-3d-title">أحاديث الرسول ﷺ</div>
+          <span class="card-3d-count">١٢ حديثاً</span>
+        </div>
+      </div>
+      <div id="zadList" class="zad-list"></div>
+    </section>
+
+    <section id="tab-adhkar" class="tab-section">
+      <div class="section-head">
+        <h2>📿 المسبحة الإلكترونية</h2>
+        <span>اختر الذكر واضغط في المنتصف</span>
+      </div>
+      <div class="tasbih-mandala-card">
+        <div class="tasbih-header-info">
+          <div class="tasbih-active-phrase" id="tasbihActivePhrase">سُبْحَانَ اللَّهِ</div>
+          <div class="tasbih-target-hint" id="tasbihTargetHint">المستهدف: ٣٣ تسبيحة • لكل ذكر عداد مستقل</div>
+        </div>
+        <div id="tasbihMandalaGrid" class="tasbih-3x3-grid"></div>
+        <div class="tasbih-footer-bar">
+          <button class="refresh-btn" onclick="resetCurrentTasbih()">تصفير عداد هذا الذكر ↻</button>
+        </div>
+      </div>
+      <div class="section-head">
+        <h2>🌅 أذكار الصباح والمساء</h2>
+        <span>حصن المسلم اليومي</span>
+      </div>
+      <div id="adhkarList"></div>
+    </section>
+
+    <section id="tab-about" class="tab-section">
+      <div class="about-3d-card">
+        <img src="https://afaq-alsirah.vercel.app/icon.png" alt="آفاق السيرة" style="width:84px;height:84px;border-radius:20px;border:2px solid var(--gold);margin-bottom:10px;" onerror="this.style.display='none'" />
+        <h2 style="font-family:'Amiri',serif;font-size:1.6rem;color:var(--gold-light);margin-bottom:6px;">منصة آفاق السيرة</h2>
+        <p style="font-size:.88rem;color:var(--text-muted);line-height:1.7;margin-bottom:16px;">مشروع دعوي بصري يقدّم قصص الأنبياء والسيرة النبوية وأدعية الصالحين بأسلوب وثائقي هادئ وموثوق، صدقة جارية لكل مسلم.</p>
+        <button id="installBtnAbout" class="share-status-btn" style="width:100%;margin-bottom:10px;" onclick="triggerInstall()">📲 تثبيت التطبيق على شاشة الهاتف</button>
+        <button class="btn-cinema-prev" style="width:100%;" onclick="shareAppLink()">📤 مشاركة رابط التطبيق مع من تحب</button>
+        <div class="dedicate-box">
+          <h3>🤍 أهدِ التطبيق كصدقة جارية باسم من تحب</h3>
+          <p>اكتب الاسم في الخانة بالأسفل، ثم اختر مشاركته كبطاقة حالة أو رابط:</p>
+          <input id="dedicateNameInput" class="dedicate-input" type="text" placeholder="اكتب اسم من تحب هنا..." maxlength="32" autocomplete="off" />
+          <div class="dedicate-actions">
+            <button class="dedicate-btn-card" onclick="shareDedicationCard()">🖼️ بطاقة إهداء</button>
+            <button class="dedicate-btn-wa" onclick="shareDedicationLink()">📤 مشاركة الرابط</button>
+          </div>
+        </div>
+        <div class="dev-footer-card">
+          <div class="dev-credit-line">صناعة المطور: <strong>Ahmed Abohany</strong></div>
+          <button type="button" class="dev-wa-icon-btn" onclick="contactDeveloper()" title="تواصل عبر واتساب" aria-label="تواصل عبر واتساب">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2C8.28 2 2 8.28 2 16c0 2.47.65 4.88 1.88 7L2 30l7.18-1.84A13.93 13.93 0 0 0 16 30c7.72 0 14-6.28 14-14S23.72 2 16 2zm7.92 19.64c-.33.93-1.93 1.78-2.68 1.89-.69.1-1.56.15-2.52-.16-.58-.19-1.33-.44-2.29-.85-4.03-1.74-6.66-5.8-6.86-6.07-.2-.27-1.64-2.18-1.64-4.16 0-1.98 1.04-2.95 1.41-3.35.37-.4.8-.5 1.07-.5.27 0 .53 0 .77.01.25.01.58-.09.91.69.33.8 1.14 2.78 1.24 2.98.1.2.17.44.03.7-.13.27-.2.44-.4.67-.2.23-.42.52-.6.7-.2.2-.41.41-.18.81.23.4 1.03 1.7 2.21 2.75 1.52 1.35 2.8 1.77 3.2 1.97.4.2.63.17.87-.1.23-.27 1-1.17 1.27-1.57.27-.4.53-.33.9-.2.37.13 2.33 1.1 2.73 1.3.4.2.67.3.77.47.1.17.1.97-.23 1.9z"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="cinemaModal" class="cinema-modal">
+    <div class="cinema-media-layer" onclick="handleCinemaTap(event)">
+      <img id="cinemaSlideA" class="cinema-slide" src="" alt="" />
+      <img id="cinemaSlideB" class="cinema-slide" src="" alt="" />
+      <video id="cinemaVideo" class="cinema-video" playsinline webkit-playsinline preload="none"></video>
+      <div class="cinema-vignette"></div>
+    </div>
+    <div class="cinema-top-bar">
+      <div class="doc-timeline-track"><div id="docTimelineFill" class="doc-timeline-fill"></div></div>
+      <div class="cinema-header-row">
+        <span id="cinemaStoryBadge" class="cinema-story-badge">أصحاب الكهف</span>
+        <button class="cinema-close-btn" onclick="closeCinema()">✕ إغلاق</button>
+      </div>
+    </div>
+    <div class="cinema-bottom-panel">
+      <div class="cinema-subtitle-area">
+        <div id="sceneCounterLine" class="scene-counter-line">المشهد ١ من ٦</div>
+        <h3 id="cinemaSceneTitle" class="cinema-scene-title">عنوان المشهد</h3>
+        <p id="cinemaSceneNarration" class="cinema-scene-narration">نص المشهد...</p>
+      </div>
+      <div class="cinema-nav-buttons">
+        <button class="btn-cinema-prev" onclick="prevScene()">⏮ السابق</button>
+        <button id="nextSceneBtn" class="btn-cinema-next" onclick="nextScene()">المشهد التالي ⏭</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="galleryModal" class="gallery-modal">
+    <div class="section-head">
+      <h2 id="galleryTitle">🖼️ مشاهد القصة</h2>
+      <button class="cinema-close-btn" onclick="closeGallery()">✕ رجوع</button>
+    </div>
+    <p style="font-size:.82rem;color:var(--text-muted);">اضغط على أي مشهد لبدء العرض منه مباشرة:</p>
+    <div id="galleryGrid" class="gallery-grid"></div>
+  </div>
+
+  <div id="nameModal" class="name-modal">
+    <div class="name-dialog">
+      <h3>🌙 أهلاً بك في آفاق السيرة</h3>
+      <p>اكتب اسمك الكريم للترحيب بك داخل التطبيق</p>
+      <input id="userNameInput" class="name-input" type="text" placeholder="الاسم الكريم..." maxlength="24" autocomplete="off" />
+      <button class="share-status-btn" style="width:100%;" onclick="saveUserName()">حفظ الاسم ✨</button>
+      <button class="modal-skip-btn" onclick="closeNameModal()">إلغاء</button>
+    </div>
+  </div>
+
+  <div id="installGuideModal" class="name-modal">
+    <div class="name-dialog">
+      <h3>📲 تثبيت تطبيق آفاق السيرة</h3>
+      <p>ثبّت التطبيق على شاشة هاتفك ليعمل بسرعة فائقة:</p>
+      <div id="installGuideSteps" class="install-steps-list"></div>
+      <div id="chromeIntentWrap" style="display:none;margin-bottom:10px;">
+        <button class="share-status-btn" style="width:100%;" onclick="openInChromeAndroid()">🌐 فتح في Chrome للتثبيت المباشر</button>
+      </div>
+      <button class="modal-skip-btn" onclick="closeInstallGuide()">إغلاق ✓</button>
+    </div>
+  </div>
+
+  <canvas id="statusCanvas" width="1080" height="1920" style="display:none;"></canvas>
+  <div id="toast" class="toast"></div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home',this)"><span class="ico">🕌</span><span>الرئيسية</span></button>
+    <button class="nav-btn" data-tab="zad" onclick="switchTab('zad',this)"><span class="ico">💎</span><span>زاد اليوم</span></button>
+    <button class="nav-btn" data-tab="adhkar" onclick="switchTab('adhkar',this)"><span class="ico">📿</span><span>الأذكار</span></button>
+    <button class="nav-btn" data-tab="about" onclick="switchTab('about',this)"><span class="ico">📲</span><span>التطبيق</span></button>
+  </nav>
+
+  <script>
+    const IS_LIVE_VERCEL=location.hostname==='afaq-alsirah.vercel.app';
+    const IS_GITHUB_PAGES=location.hostname.endsWith('.github.io');
+    const ASSET_BASE=IS_LIVE_VERCEL?'/':(IS_GITHUB_PAGES?'./':'https://afaq-alsirah.vercel.app/');
+    function assetUrl(f){if(!f)return '';if(/^https?:\/\//i.test(f))return f;return ASSET_BASE+f.replace(/^\/+/,'');}
+
+    /* Fixed Audible Mobile UI Sound Engine */
+    let audioCtx=null, soundEnabled=localStorage.getItem('afaq_sound')!=='off';
+    function updateSoundIcon(){const b=document.getElementById('soundToggleBtn');if(b)b.textContent=soundEnabled?'🔊':'🔇';}
+    function unlockAudio(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!audioCtx)audioCtx=new A();if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});}catch(e){}}
+    document.addEventListener('pointerdown',unlockAudio,{passive:true});
+    function fireTone(mode){
+      try{
+        if(!audioCtx)return;
+        const now=audioCtx.currentTime;
+        if(mode==='bead'){
+          const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+          o.type='sine';o.frequency.setValueAtTime(640,now);o.frequency.exponentialRampToValueAtTime(260,now+.065);
+          g.gain.setValueAtTime(.28,now);g.gain.exponentialRampToValueAtTime(.001,now+.08);
+          o.connect(g);g.connect(audioCtx.destination);o.start(now);o.stop(now+.085);
+        }else if(mode==='chime'){
+          [523.25,659.25].forEach((f,i)=>{
+            const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+            o.type='sine';o.frequency.setValueAtTime(f,now+i*.06);
+            g.gain.setValueAtTime(.16,now+i*.06);g.gain.exponentialRampToValueAtTime(.001,now+i*.06+.22);
+            o.connect(g);g.connect(audioCtx.destination);o.start(now+i*.06);o.stop(now+i*.06+.24);
+          });
+        }else{
+          const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+          o.type='triangle';o.frequency.setValueAtTime(780,now);o.frequency.exponentialRampToValueAtTime(380,now+.045);
+          g.gain.setValueAtTime(.22,now);g.gain.exponentialRampToValueAtTime(.001,now+.055);
+          o.connect(g);g.connect(audioCtx.destination);o.start(now);o.stop(now+.06);
+        }
+      }catch(e){}
+    }
+    function playTick(mode){
+      if(!soundEnabled)return;
+      try{
+        const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+        if(!audioCtx)audioCtx=new A();
+        if(audioCtx.state==='suspended'){audioCtx.resume().then(()=>fireTone(mode)).catch(()=>{});}
+        else fireTone(mode);
+      }catch(e){}
+    }
+    function toggleUISound(){
+      soundEnabled=!soundEnabled;localStorage.setItem('afaq_sound',soundEnabled?'on':'off');updateSoundIcon();
+      if(soundEnabled){playTick('chime');showToast('تم تفعيل صوت الأزرار 🔊');}else showToast('تم كتم صوت الأزرار 🔇');
+    }
+    document.addEventListener('click',(e)=>{
+      const h=e.target.closest('button,.story-card,.card-3d-category,.coming-card,.resume-card,.gallery-card');
+      if(!h||h.id==='soundToggleBtn'||h.id==='centerTasbihOrb')return;
+      if(h.classList.contains('story-card')||h.classList.contains('btn-watch')||h.classList.contains('hero-cta-3d'))playTick('chime');
+      else playTick('soft');
+    },{passive:true});
+
+    function loadImgExact(imgEl,candidates){
+      let i=0;
+      const next=()=>{
+        if(i>=candidates.length)return;
+        imgEl.onerror=()=>{i++;next();};
+        imgEl.src=assetUrl(candidates[i]);
+      };
+      next();
+    }
+
+    function encodeShortCode(str){const bytes=new TextEncoder().encode(str.trim());let bin='';bytes.forEach(b=>{bin+=String.fromCharCode(b);});return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+    function decodeShortCode(code){try{let b64=code.replace(/-/g,'+').replace(/_/g,'/');while(b64.length%4)b64+='=';const bin=atob(b64),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder().decode(bytes);}catch(e){return '';}}
+    function cleanDedicationInput(raw){return raw.trim().replace(/^(صدقة|صدقه)\s+(جارية|جاريه)\s+(عن|على|علي)\s*(روح)?\s*/i,'').replace(/^(على|علي)\s+روح\s*/i,'').trim();}
+
+    const STORIES = [
+      { id:'kahf', title:'أصحاب الكهف — فتية آمنوا بربهم', badge:'✨ قصة جديدة • ٦ مشاهد', covers:['k_hero.jpg','k2.jpg'], featured:true, desc:'قصة الفتية الذين فرّوا بدينهم إلى كهف في الجبل فأنامهم الله ٣٠٩ سنوات وجعلهم آية للعالمين.', scenes:[
+        { title:'١. المدينة الوثنية وثبات الفتية', imgs:['k1.jpg','k_hero.jpg'], video:'', text:'في مدينة عظيمة تحكمها الوثنية ويُجبر أهلها على السجود لغير الله، قام فتية شباب بقلوب عامرة بالإيمان، فأعلنوا توحيدهم بشجاعة وثبات: ﴿رَبُّنَا رَبُّ السَّمَاوَاتِ وَالْأَرْضِ لَن نَّدْعُوَ مِن دُونِهِ إِلَٰهًا﴾.' },
+        { title:'٢. الخروج إلى الجبل واللجوء للكهف', imgs:['k2.jpg','k_hero.jpg'], video:'', text:'لما اشتد بطش الملك الظالم، قرر الفتية اعتزال الباطل والفرار بدينهم نحو كهف في جبل وعر وسط الصحراء: ﴿رَبَّنَا آتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا﴾.' },
+        { title:'٣. آية الشمس وتزاورها عن كهفهم', imgs:['k3.jpg','k2.jpg'], video:'', text:'ألقى الله عليهم النوم العميق في عمق الكهف، وسخّر الشمس تطلع عن يمين كهفهم وتغرب عن شمالهم دون أن تصيبهم بحرّها، وهم محفوظون برعايته ٣٠٩ سنوات.' },
+        { title:'٤. كلبهم باسط ذراعيه بالوصيد', imgs:['k4.jpg','k_hero.jpg'], video:'', text:'كان الله يقلّبهم ذات اليمين وذات الشمال كي لا تبلى أجسادهم، وكلبهم الوفي باسط ذراعيه على عتبة الكهف يحرسهم، وقد ألقى الله الرهبة في قلب كل من يطلّ عليهم.' },
+        { title:'٥. الاستيقاظ والورِق الفضي في السوق', imgs:['k5.jpg','k1.jpg'], video:'', text:'بعثهم الله من رقدتهم فظنوا أنهم لبثوا يوماً أو بعض يوم! ونزل أحدهم إلى السوق ليشتري طعاماً، فدُهش أهل المدينة من عملته الفضية القديمة التي تعود لقرون مضت.' },
+        { title:'٦. آية الله الباقية ﴿لَنَتَّخِذَنَّ عَلَيْهِم مَّسْجِدًا﴾', imgs:['k6.jpg','k_hero.jpg'], video:'', text:'انكشفت المعجزة لأهل المدينة المؤمنين، وتيقن الناس أن وعد الله حق وأن الساعة آتية لا ريب فيها، ثم توفاهم الله بسلام وبُني عند كهفهم مسجد يخلّد ذكرهم.' }
+      ]},
+      { id:'yunus', title:'يونس عليه السلام في بطن الحوت', badge:'🎬 عرض وثائقي • ٥ مشاهد', covers:['y_cover.jpg','y_gourd.jpg'], featured:false, desc:'نداء التوحيد في الظلمات الثلاث، ومشهد القرعة على السفينة والنجاة بظل شجرة اليقطين.', scenes:[
+        { title:'١. السفينة وسط العاصفة الهوجاء', imgs:['y_cover.jpg'], video:'y1.mp4', text:'خرج يونس عليه السلام مغاضباً لقومه حين لم يستجيبوا لدعوته، وركب سفينة مشحونة في بحر متلاطم الأمواج.' },
+        { title:'٢. عاصفة البحر والقرعة على متن السفينة', imgs:['y_lot.jpg','y_cover.jpg'], video:'', text:'هاج البحر وكادت السفينة تغرق بمن فيها، فاقترع الركاب لتخفيف الحمولة فوقعت القرعة على يونس ثلاث مرات متتالية، فعلم أن ذلك قدر الله.' },
+        { title:'٣. النداء في الظلمات الثلاث', imgs:['y_cover.jpg'], video:'y2.mp4', text:'في ظلمة الليل وظلمة البحر وظلمة بطن الحوت، صدح بالتسبيح: ﴿لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ﴾.' },
+        { title:'٤. استجابة الله والنجاة من الغم', imgs:['y_gourd.jpg','y_cover.jpg'], video:'y3.mp4', text:'فاستجبنا له ونجّيناه من الغم وكذلك ننجي المؤمنين؛ فأمر الله الحوت أن يلقيه على الساحل سالماً.' },
+        { title:'٥. الشاطئ وشجرة اليقطين المباركة', imgs:['y_gourd.jpg','y_cover.jpg'], video:'', text:'أنبت الله عليه شجرة يقطين بأوراقها العريضة الناعمة تظلله وتغذّيه برحمة الله ولطفه: ﴿وَأَنبَتْنَا عَلَيْهِ شَجَرَةً مِّن يَقْطِينٍ﴾.' }
+      ]},
+      { id:'musa', title:'موسى عليه السلام وانشقاق البحر', badge:'🎬 عرض وثائقي • ٤ مشاهد', covers:['m_cover.jpg','m_sea.jpg'], featured:false, desc:'معجزة ضرب البحر بالعصا فانفلق كل فرق كالطود العظيم ونجا المؤمنون.', scenes:[
+        { title:'١. البحر أمامهم والعدو خلفهم', imgs:['m_cover.jpg'], video:'m1.mp4', text:'وقف المؤمنون على شاطئ البحر والعدو يقترب، فأجاب موسى عليه السلام بيقين: ﴿كَلَّا إِنَّ مَعِيَ رَبِّي سَيَهْدِينِ﴾.' },
+        { title:'٢. انشقاق البحر كالطود العظيم', imgs:['m_sea.jpg','m_cover.jpg'], video:'', text:'أوحى الله إلى موسى أن اضرب بعصاك البحر، فانفلق اثني عشر طريقاً يابساً وارتفع الماء على الجانبين كالجبال الشاهقة.' },
+        { title:'٣. عبور المؤمنين بسلام', imgs:['m_sea.jpg','m_cover.jpg'], video:'m2.mp4', text:'عبر موسى والمؤمنون في قلب البحر على أرض يابسة تحفّهم عناية الله حتى وصلوا إلى بر الأمان.' },
+        { title:'٤. النجاة ونصرة الحق', imgs:['m_cover.jpg'], video:'m3.mp4', text:'﴿وَأَنجَيْنَا مُوسَىٰ وَمَن مَّعَهُ أَجْمَعِينَ • ثُمَّ أَغْرَقْنَا الْآخَرِينَ﴾.' }
+      ]},
+      { id:'nuh', title:'نوح عليه السلام والطوفان العظيم', badge:'🎬 عرض وثائقي • ٤ مشاهد', covers:['n_cover.jpg','n_judi.jpg'], featured:false, desc:'صناعة الفلك بأعين الله ووحيه، ثم الطوفان واستواء السفينة على جبل الجودي.', scenes:[
+        { title:'١. صناعة الفلك وسط الصحراء', imgs:['n_cover.jpg'], video:'n1.mp4', text:'صبر نوح عليه السلام ٩٥٠ عاماً في دعوة قومه، ثم أمره الله بصناعة سفينة عظيمة بأعين الله ووحيه.' },
+        { title:'٢. الطوفان والأمواج كالجبال', imgs:['n_cover.jpg'], video:'n2.mp4', text:'انهمرت السماء بماء منهمر وتفجّرت الأرض عيوناً، وجرت السفينة بالمؤمنين وسط أمواج هائلة بحفظ الله.' },
+        { title:'٣. استواء السفينة على جبل الجودي', imgs:['n_judi.jpg','n_cover.jpg'], video:'', text:'انقشعت الغيوم وأشرقت الشمس الذهبية، واستوت سفينة نوح بسلام على قمة جبل الجودي: ﴿وَاسْتَوَتْ عَلَى الْجُودِيِّ﴾.' },
+        { title:'٤. الهبوط بسلام وبركات من الله', imgs:['n_judi.jpg','n_cover.jpg'], video:'n3.mp4', text:'نزل المؤمنون من السفينة شاكرين لله فضله ونعمته بعد أن نجّاهم من الكرب العظيم.' }
+      ]},
+      { id:'ibrahim', title:'إبراهيم عليه السلام وبناء البيت الحرام', badge:'🎬 عرض وثائقي • ٤ مشاهد', covers:['p2.jpg','p1.jpg'], featured:false, desc:'تفجّر بئر زمزم في الوادي المبارك ورفع قواعد الكعبة المشرفة.', scenes:[
+        { title:'١. التوكل على الله في وادي مكة', imgs:['p1.jpg','p2.jpg'], video:'v1.mp4', text:'ترك إبراهيم عليه السلام هاجر وابنه إسماعيل عند البيت المحرم متوكلاً على الله وحده في وادٍ غير ذي زرع.' },
+        { title:'٢. معجزة تفجّر بئر زمزم', imgs:['p_zamzam.jpg','p1.jpg'], video:'', text:'في قلب الوادي الصخري القاحل، فجّر الله بئر زمزم المباركة لتروي إسماعيل وأمه وتكون شفاءً وطعاماً مباركاً إلى يوم القيامة.' },
+        { title:'٣. رفع القواعد من البيت الحرام', imgs:['p2.jpg','p1.jpg'], video:'v2.mp4', text:'تعاون الخليل إبراهيم مع ابنه إسماعيل في بناء الكعبة المشرفة: ﴿رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ﴾.' },
+        { title:'٤. الأذان بالحج في الناس', imgs:['p2.jpg','p1.jpg'], video:'v3.mp4', text:'أتمّ إبراهيم بناء البيت وأذّن في الناس بالحج، فجعل الله أفئدة من الناس تهوي إلى مكة المكرمة جيلاً بعد جيل.' }
+      ]}
+    ];
+
+    const COMING_SOON_STORIES = [
+      { icon:'🌾', title:'يوسف عليه السلام — أحسن القصص', desc:'من غيابة الجب والسجن إلى خزائن الأرض ولمّ شمل العائلة.' },
+      { icon:'🕊️', title:'الهجرة النبوية وغار ثور ﷺ', desc:'ليلة الغار، معية الله ﴿لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا﴾ واستقبال المدينة المنورة.' },
+      { icon:'🦅', title:'سليمان عليه السلام والنملة والهدهد', desc:'وادي النمل، منطق الطير، وقصة ملكة سبأ.' },
+      { icon:'🐘', title:'أصحاب الفيل وحماية البيت الحرام', desc:'حفظ الله لبيته العتيق وإرسال الطير الأبابيل.' },
+      { icon:'⛰️', title:'ذو القرنين وبناء السد العظيم', desc:'الرحلة بين المشرق والمغرب وبناء سد الحديد والنحاس.' },
+      { icon:'🌴', title:'مريم عليها السلام ونخلة الرطب', desc:'الإعجاز الإلهي، وهزّ جذع النخلة، وكلام الرضيع في المهد.' }
+    ];
+
+    const TASBIH_ITEMS = [
+      { id:'subhan', short:'سُبْحَانَ اللَّهِ', full:'سُبْحَانَ اللَّهِ', target:33 },
+      { id:'hamd', short:'الْحَمْدُ لِلَّهِ', full:'الْحَمْدُ لِلَّهِ', target:33 },
+      { id:'tahlil', short:'لَا إِلَٰهَ إِلَّا اللَّهُ', full:'لَا إِلَٰهَ إِلَّا اللَّهُ', target:100 },
+      { id:'takbir', short:'اللَّهُ أَكْبَرُ', full:'اللَّهُ أَكْبَرُ', target:34 },
+      { id:'istighfar', short:'أَسْتَغْفِرُ اللَّهَ', full:'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ', target:100 },
+      { id:'hawqala', short:'لَا حَوْلَ وَلَا قُوَّةَ', full:'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', target:100 },
+      { id:'salawat', short:'الصَّلَاةُ عَلَى النَّبِيِّ ﷺ', full:'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ', target:100 },
+      { id:'baqiyat', short:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', full:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ', target:100 }
+    ];
+
+    const ZAD_DATA = {
+      duas:[
+        { label:'دعاء يونس عليه السلام في بطن الحوت', quote:'﴿لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ﴾', context:'دعاء الكرب العظيم؛ قال النبي ﷺ: «لم يدعُ بها رجل مسلم في شيء قط إلا استجاب الله له».' },
+        { label:'دعاء أيوب عليه السلام عند المرض والضر', quote:'﴿أَنِّي مَسَّنِيَ الضُّرُّ وَأَنتَ أَرْحَمُ الرَّاحِمِينَ﴾', context:'قمة الأدب مع الله في الشكوى؛ فكشف الله ضره وآتاه أهله ومثلهم معهم.' },
+        { label:'دعاء موسى عليه السلام عند الفقر والخوف', quote:'﴿رَبِّ إِنِّي لِمَا أَنزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ﴾', context:'قالها موسى وحيداً غريباً في مدين، فرزقه الله المأوى والعمل والزوجة الصالحة في نفس اليوم.' },
+        { label:'دعاء يعقوب عليه السلام عند الفقد والحزن', quote:'﴿إِنَّمَا أَشْكُو بَثِّي وَحُزْنِي إِلَى اللَّهِ وَأَعْلَمُ مِنَ اللَّهِ مَا لَا تَعْلَمُونَ﴾', context:'حين يضيق صدرك بالهموم، اجعل شكواك الخالصة لله وحده وانتظر فرجه.' },
+        { label:'دعاء نوح عليه السلام عند العجز', quote:'﴿أَنِّي مَغْلُوبٌ فَانتَصِرْ﴾', context:'كلمات موجزة صادقة فتحت أبواب السماء بالفرج والنصر بعد طول صبر.' },
+        { label:'دعاء إبراهيم عليه السلام للذرية والصلاة', quote:'﴿رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ﴾', context:'دعاء خليل الرحمن الذي جمع بين صلاح النفس وصلاح الأبناء وقبول العمل.' },
+        { label:'دعاء زكريا عليه السلام لطلب الذرية', quote:'﴿رَبِّ لَا تَذَرْنِي فَرْدًا وَأَنتَ خَيْرُ الْوَارِثِينَ﴾', context:'دعا به في المحراب رغم كبر سنه، فبشّرته الملائكة بيحيى عليه السلام.' },
+        { label:'دعاء أصحاب الكهف عند اللجوء لله', quote:'﴿رَبَّنَا آتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا﴾', context:'دعاء الفتية المؤمنين حين ضاقت عليهم الأرض، فحفظهم الله برحمته قروناً.' },
+        { label:'دعاء يوسف عليه السلام لثبات الخاتمة', quote:'﴿فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ أَنتَ وَلِيِّي فِي الدُّنْيَا وَالْآخِرَةِ ۖ تَوَفَّنِي مُسْلِمًا وَأَلْحِقْنِي بِالصَّالِحِينَ﴾', context:'دعا به بعد أن آتاه الله الملك؛ لأن أعظم نعمة هي الثبات على الإسلام حتى الممات.' },
+        { label:'دعاء سليمان عليه السلام لشكر النعمة', quote:'﴿رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ﴾', context:'دعاء التوفيق لشكر النعم والعمل الصالح الذي يرضي الله.' },
+        { label:'دعاء آدم وحواء عليهما السلام للتوبة', quote:'﴿رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ﴾', context:'أول دعاء استغفار في تاريخ البشرية، به يُفتح باب المغفرة لكل تائب.' },
+        { label:'دعاء النبي ﷺ في الطائف', quote:'«اللَّهُمَّ إِلَيْكَ أَشْكُو ضَعْفَ قُوَّتِي، وَقِلَّةَ حِيلَتِي، وَهَوَانِي عَلَى النَّاسِ، يَا أَرْحَمَ الرَّاحِمِينَ»', context:'دعاء المناجاة الصادقة في أشد لحظات الابتلاء، فأكرمه الله بعدها بالإسراء والمعراج.' }
+      ],
+      sahaba:[
+        { label:'أبو بكر الصديق رضي الله عنه — اليقين في الغار', quote:'«يا أبا بكر، ما ظنك باثنين الله ثالثهما؟ لا تحزن إن الله معنا»', context:'في غار ثور والمشركون على بابه، علّمنا الصديق أن معية الله تغلب كل أسباب الخوف.' },
+        { label:'عمر بن الخطاب رضي الله عنه — عزة الإسلام', quote:'«نحن قوم أعزّنا الله بالإسلام، فمهما ابتغينا العزّة بغيره أذلّنا الله»', context:'قاعدة خالدة قالها الفاروق وهو يتسلم مفاتيح بيت المقدس.' },
+        { label:'بلال بن رباح رضي الله عنه — صمود تحت الصخرة', quote:'«أَحَدٌ.. أَحَدٌ»', context:'كلمة واحدة هزّت عرش الشرك في مكة تحت لهيب الرمضاء والصخرة العظيمة على صدره.' },
+        { label:'مصعب بن عمير رضي الله عنه — أول سفير في الإسلام', quote:'ترك نعيم مكة وحريرها، واستُشهد يوم أحد ولم يجدوا له كفناً إلا بردة قصيرة.', context:'بجهده وصبره دخل الإسلام كل بيت في المدينة المنورة قبل الهجرة.' },
+        { label:'خديجة بنت خويلد رضي الله عنها — السند الأول', quote:'«كَلَّا وَاللَّهِ مَا يُخْزِيكَ اللَّهُ أَبَدًا، إِنَّكَ لَتَصِلُ الرَّحِمَ، وَتَحْمِلُ الْكَلَّ، وَتَقْرِي الضَّيْفَ»', context:'كلمات طمأنت قلب النبي ﷺ في أول لحظات الوحي فكانت خير سند ونصير.' },
+        { label:'علي بن أبي طالب رضي الله عنه — الفداء ليلة الهجرة', quote:'نام في فراش النبي ﷺ ليلة الهجرة ليردّ الأمانات لأهل مكة وهو يعلم أن سيوفهم تحيط بالدار.', context:'درس عظيم في الشجاعة وأداء الأمانة حتى مع الخصوم.' },
+        { label:'عثمان بن عفان رضي الله عنه — تجارة لا تبور', quote:'جهّز جيش العسرة واشترى بئر رومة للمسلمين فقال ﷺ: «ما ضرّ عثمان ما عمل بعد اليوم»', context:'نموذج البذل السخي حين تشتد الحاجة بالأمة.' },
+        { label:'خباب بن الأرت رضي الله عنه — الصبر على الأذى', quote:'عُذّب بالنار في مكة حتى ما أطفأها إلا ودك ظهره، ثم عاش ليرى نصر الله وتمكينه.', context:'هكذا وصل إلينا هذا الدين محفوظاً بتضحيات الرجال الصادقين.' }
+      ],
+      hadith:[
+        { label:'حديث نبوي شريف — جبر الخواطر', quote:'«أَحَبُّ النَّاسِ إِلَى اللَّهِ أَنْفَعُهُمْ لِلنَّاسِ، وَأَحَبُّ الأَعْمَالِ إِلَى اللَّهِ سُرُورٌ تُدْخِلُهُ عَلَى مُسْلِمٍ»', context:'رواه الطبراني وحسّنه الألباني — قضاء حوائج الناس أحب إلى الله من الاعتكاف في المسجد.' },
+        { label:'حديث نبوي شريف — كنوز الذكر', quote:'«كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ»', context:'متفق عليه (البخاري ومسلم).' },
+        { label:'حديث نبوي شريف — تفريج الكربات', quote:'«مَنْ نَفَّسَ عَنْ مُؤْمِنٍ كُرْبَةً مِنْ كُرَبِ الدُّنْيَا، نَفَّسَ اللَّهُ عَنْهُ كُرْبَةً مِنْ كُرَبِ يَوْمِ الْقِيَامَةِ»', context:'رواه مسلم — الجزاء من جنس العمل في الدنيا والآخرة.' },
+        { label:'حديث نبوي شريف — أمر المؤمن كله خير', quote:'«عَجَبًا لأَمْرِ الْمُؤْمِنِ، إِنَّ أَمْرَهُ كُلَّهُ خَيْرٌ؛ إِنْ أَصَابَتْهُ سَرَّاءُ شَكَرَ فَكَانَ خَيْرًا لَهُ، وَإِنْ أَصَابَتْهُ ضَرَّاءُ صَبَرَ فَكَانَ خَيْرًا لَهُ»', context:'رواه مسلم.' },
+        { label:'حديث نبوي شريف — الصلاة على النبي ﷺ', quote:'«مَنْ صَلَّى عَلَيَّ صَلَاةً صَلَّى اللَّهُ عَلَيْهِ بِهَا عَشْرًا»', context:'رواه مسلم — اللهم صلّ وسلم وبارك على نبينا محمد.' },
+        { label:'حديث نبوي شريف — استغفار يغفر الذنوب', quote:'«مَنْ قَالَ: أَسْتَغْفِرُ اللَّهَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ، غُفِرَ لَهُ وَإِنْ كَانَ فَرَّ مِنَ الزَّحْفِ»', context:'رواه أبو داود والترمذي وصححه الألباني.' },
+        { label:'حديث نبوي شريف — الصدقة الجارية', quote:'«إِذَا مَاتَ الإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ»', context:'رواه مسلم.' },
+        { label:'حديث نبوي شريف — حفظ الله للعبد', quote:'«احْفَظِ اللَّهَ يَحْفَظْكَ، احْفَظِ اللَّهَ تَجِدْهُ تُجَاهَكَ، إِذَا سَأَلْتَ فَاسْأَلِ اللَّهَ، وَإِذَا اسْتَعَنْتَ فَاسْتَعِنْ بِاللَّهِ»', context:'رواه الترمذي وقال حديث حسن صحيح.' },
+        { label:'حديث نبوي شريف — كفالة اليتيم', quote:'«أَنَا وَكَافِلُ الْيَتِيمِ فِي الْجَنَّةِ هَكَذَا» وَأَشَارَ بِالسَّبَّابَةِ وَالْوُسْطَى وَفَرَّجَ بَيْنَهُمَا شَيْئًا', context:'رواه البخاري.' },
+        { label:'حديث نبوي شريف — الكلمة الطيبة', quote:'«اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ، فَمَنْ لَمْ يَجِدْ فَبِكَلِمَةٍ طَيِّبَةٍ»', context:'متفق عليه.' },
+        { label:'حديث نبوي شريف — الدعاء هو العبادة', quote:'«الدُّعَاءُ هُوَ الْعِبَادَةُ» ثم قرأ: ﴿وَقَالَ رَبُّكُمُ ادْعُونِي أَسْتَجِبْ لَكُمْ﴾', context:'رواه الترمذي وصححه.' },
+        { label:'حديث نبوي شريف — لا تحقرن من المعروف شيئاً', quote:'«لَا تَحْقِرَنَّ مِنَ الْمَعْرُوفِ شَيْئًا، وَلَوْ أَنْ تَلْقَى أَخَاكَ بِوَجْهٍ طَلْقٍ»', context:'رواه مسلم.' }
+      ]
+    };
+
+    const ADHKAR_ITEMS = [
+      { text:'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.', count:'مرة واحدة' },
+      { text:'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.', count:'سيد الاستغفار' },
+      { text:'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.', count:'٣ مرات' },
+      { text:'رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا.', count:'٣ مرات' },
+      { text:'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.', count:'مرة واحدة' }
+    ];
+
+    let currentStoryIdx=0, currentSceneIdx=0, activeSlideSlot='A', sceneTimer=null, isPaused=false, elapsedBeforePause=0, sceneStartTime=0, sceneDurationMs=15000, currentZadCat='duas', spotlightIdx=0, selectedTasbihId='subhan', tasbihCounts={}, deferredPrompt=null;
+    try{tasbihCounts=JSON.parse(localStorage.getItem('afaq_tasbih_v8')||'{}');}catch(e){tasbihCounts={};}
+
+    document.addEventListener('DOMContentLoaded',()=>{updateSoundIcon();checkStandaloneState();initDedicationBanner();initUserGreeting();renderStories();renderComingSoon();initAutoSpotlight();selectZadCategory('duas');renderTasbihMandala();renderAdhkar();updateResumeBar();});
+
+    function contactDeveloper(){const n=String.fromCharCode(50,48,49,48,49,55,49,57,55,48,51,52);window.open(`https://wa.me/${n}`,'_blank');}
+    function checkStandaloneState(){const s=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;if(s){['installBtn','installBtnAbout'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});}}
+    window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;const b=document.getElementById('installBtn');if(b)b.style.display='inline-flex';});
+    window.addEventListener('appinstalled',()=>{deferredPrompt=null;['installBtn','installBtnAbout'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});showToast('تم تثبيت آفاق السيرة على شاشة هاتفك بنجاح ✨');});
+
+    async function triggerInstall(){
+      if(deferredPrompt){deferredPrompt.prompt();const c=await deferredPrompt.userChoice;if(c.outcome==='accepted')deferredPrompt=null;return;}
+      const ua=navigator.userAgent||'',isAndroid=/Android/i.test(ua),isInApp=/FBAN|FBAV|Instagram|WhatsApp|Telegram|Line|Snapchat/i.test(ua),isIOS=/iPhone|iPad|iPod/i.test(ua);
+      const box=document.getElementById('installGuideSteps'),cw=document.getElementById('chromeIntentWrap');cw.style.display='none';
+      if(isInApp){box.innerHTML='١. أنت تفتح الرابط من داخل تطبيق محادثة.<br>٢. اضغط بالأسفل لفتحه في <strong>Chrome</strong> أو اختر الفتح في المتصفح من <strong>(⋮)</strong>.<br>٣. ثم اضغط <strong>«📲 تثبيت»</strong>.';if(isAndroid)cw.style.display='block';}
+      else if(isIOS){box.innerHTML='١. اضغط أيقونة <strong>المشاركة (⬆️)</strong> بالأسفل.<br>٢. اختر <strong>«إضافة إلى الصفحة الرئيسية»</strong>.<br>٣. اضغط <strong>«إضافة»</strong>.';}
+      else{box.innerHTML='١. اضغط <strong>(⋮)</strong> أعلى المتصفح.<br>٢. اختر <strong>«تثبيت التطبيق»</strong> أو <strong>«الإضافة إلى الشاشة الرئيسية»</strong>.';}
+      document.getElementById('installGuideModal').classList.add('open');
+    }
+    function openInChromeAndroid(){window.location.href='intent://afaq-alsirah.vercel.app/#Intent;scheme=https;package=com.android.chrome;end';}
+    function closeInstallGuide(){document.getElementById('installGuideModal').classList.remove('open');}
+
+    async function shareTextAnywhere(title,text,url){
+      if(navigator.share){try{const d={title,text};if(url)d.url=url;await navigator.share(d);return;}catch(err){if(err&&err.name==='AbortError')return;}}
+      const full=url?`${text}\n${url}`:text;
+      if(navigator.clipboard&&navigator.clipboard.writeText){try{await navigator.clipboard.writeText(full);showToast('تم نسخ الرابط للمشاركة ✓');return;}catch(e){}}
+      window.open(`https://wa.me/?text=${encodeURIComponent(full)}`,'_blank');
+    }
+
+    function initDedicationBanner(){
+      const p=new URLSearchParams(window.location.search),eg=p.get('g'),lf=p.get('for');
+      let name=eg?decodeShortCode(eg):(lf?lf.trim():'');name=cleanDedicationInput(name);
+      if(name){const r=document.getElementById('dedicationRibbon');r.textContent=`🤍 صدقة جارية عن: ${name} — نسألكم الدعاء بالرحمة والمغفرة`;r.style.display='block';}
+    }
+    function shareDedicationLink(){const c=cleanDedicationInput(document.getElementById('dedicateNameInput').value);if(!c){showToast('اكتب الاسم في الخانة أولاً 🤍');return;}shareTextAnywhere('صدقة جارية — آفاق السيرة',`🤍 صدقة جارية عن: ${c}\nنسألكم الدعاء وقراءة الأذكار وقصص الأنبياء عبر آفاق السيرة:`,`https://afaq-alsirah.vercel.app/?g=${encodeShortCode(c)}`);}
+    function shareDedicationCard(){const c=cleanDedicationInput(document.getElementById('dedicateNameInput').value);if(!c){showToast('اكتب الاسم في الخانة أولاً 🤍');return;}generateAndShareStatusCard('صدقة جارية',`عن: ${c}`,'اللهم اجعل قراءة هذه القصص والأذكار نوراً ورحمةً ومغفرةً في ميزان حسناته، واجعله في عليين يا أرحم الراحمين.');}
+
+    function initUserGreeting(){
+      const s=localStorage.getItem('afaq_user_name'),h=new Date().getHours(),m=h>=5&&h<17;
+      document.getElementById('greetingTitle').textContent=`${m?'☀️ صباح الخير':'🌙 مساء الخير'} ${s?'يا '+s:'يا ضيفنا الكريم'}`;
+      document.getElementById('greetingSub').textContent=m?'ابدأ يومك بنور السيرة والذكر، ففيها طمأنينة القلب':'مشاهد بصرية هادئة تملأ قلبك سكينة ويقيناً قبل أن تنام';
+    }
+    function openNameModal(){document.getElementById('userNameInput').value=localStorage.getItem('afaq_user_name')||'';document.getElementById('nameModal').classList.add('open');}
+    function closeNameModal(){document.getElementById('nameModal').classList.remove('open');}
+    function saveUserName(){const v=document.getElementById('userNameInput').value.trim();if(v){localStorage.setItem('afaq_user_name',v);showToast(`أهلاً بك يا ${v} في آفاق السيرة ✨`);}else localStorage.removeItem('afaq_user_name');closeNameModal();initUserGreeting();}
+
+    function renderStories(){
+      document.getElementById('storiesGrid').innerHTML=STORIES.map((st,i)=>`
+        <article class="story-card ${st.featured?'featured-new':''}" onclick="openStory(${i},0)">
+          <div class="story-thumb-wrap"><img id="coverImg_${i}" alt="${st.title}" class="story-thumb" loading="lazy"/><div class="story-overlay-grad"></div><span class="story-badge-top">${st.badge}</span><span class="story-scenes-pill">${st.scenes.length} مشاهد</span></div>
+          <div class="story-body"><h3 class="story-title">${st.title}</h3><p class="story-desc">${st.desc}</p><div class="story-actions-row"><button class="btn-watch" onclick="event.stopPropagation();openStory(${i},0)">▶ مشاهدة القصة</button><button class="btn-gallery" onclick="event.stopPropagation();openGallery(${i})">🖼️ تصفح المشاهد</button></div></div>
+        </article>`).join('');
+      STORIES.forEach((st,i)=>{const el=document.getElementById(`coverImg_${i}`);if(el)loadImgExact(el,st.covers);});
+    }
+
+    function renderComingSoon(){
+      document.getElementById('comingSoonGrid').innerHTML=COMING_SOON_STORIES.map((it,i)=>`
+        <article class="coming-card" onclick="tapComingSoon(${i})">
+          <div class="coming-top"><span class="coming-icon">${it.icon}</span><span class="coming-pill">⏳ قريباً بإذن الله</span></div>
+          <div><h3 class="coming-title">${it.title}</h3><p class="coming-desc">${it.desc}</p></div>
+        </article>`).join('');
+    }
+    function tapComingSoon(i){const it=COMING_SOON_STORIES[i];if(it)showToast(`⏳ جاري تجهيز «${it.title}» بأسلوب وثائقي عذب.. ترقّبوها قريباً 🤍`);}
+
+    function updateResumeBar(){try{const d=JSON.parse(localStorage.getItem('afaq_last_progress'));const st=STORIES[d.storyIdx];if(!st)return;document.getElementById('resumeText').textContent=`${st.title} — المشهد ${d.sceneIdx+1} من ${st.scenes.length}`;document.getElementById('resumeCard').style.display='flex';}catch(e){}}
+    function resumeLastStory(){try{const d=JSON.parse(localStorage.getItem('afaq_last_progress'));openStory(d.storyIdx||0,d.sceneIdx||0);}catch(e){openStory(0,0);}}
+
+    function openGallery(si){
+      const st=STORIES[si];document.getElementById('galleryTitle').textContent=`🖼️ مشاهد: ${st.title}`;
+      document.getElementById('galleryGrid').innerHTML=st.scenes.map((sc,k)=>`<div class="gallery-card" onclick="closeGallery();openStory(${si},${k})"><img id="galImg_${si}_${k}" alt="${sc.title}" loading="lazy"/><div class="gallery-card-info"><h4>${sc.title}</h4><p>${sc.text.slice(0,72)}...</p></div></div>`).join('');
+      st.scenes.forEach((sc,k)=>{const el=document.getElementById(`galImg_${si}_${k}`);if(el)loadImgExact(el,sc.imgs);});
+      document.getElementById('galleryModal').classList.add('open');
+    }
+    function closeGallery(){document.getElementById('galleryModal').classList.remove('open');}
+
+    function openStory(si,ki){currentStoryIdx=si;currentSceneIdx=ki;isPaused=false;document.getElementById('cinemaSlideA').classList.remove('visible');document.getElementById('cinemaSlideB').classList.remove('visible');activeSlideSlot='A';document.getElementById('cinemaModal').classList.add('open');loadScene(ki);}
+    function closeCinema(){clearInterval(sceneTimer);isPaused=false;const v=document.getElementById('cinemaVideo');v.classList.remove('active');v.pause();v.removeAttribute('src');v.load();document.getElementById('cinemaModal').classList.remove('open');updateResumeBar();}
+    function updateContinuousTimeline(i,t,r){document.getElementById('docTimelineFill').style.width=Math.min(100,((i+r)/t)*100)+'%';}
+
+    function loadScene(idx){
+      clearInterval(sceneTimer);isPaused=false;elapsedBeforePause=0;
+      const st=STORIES[currentStoryIdx];if(idx<0)idx=0;
+      if(idx>=st.scenes.length){closeCinema();showToast(`أتممت قصة «${st.title}» بحمد الله ✨`);return;}
+      currentSceneIdx=idx;localStorage.setItem('afaq_last_progress',JSON.stringify({storyIdx:currentStoryIdx,sceneIdx:idx}));
+      const sc=st.scenes[idx];
+      document.getElementById('cinemaStoryBadge').textContent=st.title;
+      document.getElementById('sceneCounterLine').textContent=`المشهد ${idx+1} من ${st.scenes.length}`;
+      document.getElementById('cinemaSceneTitle').textContent=sc.title;
+      document.getElementById('cinemaSceneNarration').textContent=sc.text;
+      document.getElementById('nextSceneBtn').textContent=idx===st.scenes.length-1?'إنهاء القصة ✓':'المشهد التالي ⏭';
+      updateContinuousTimeline(idx,st.scenes.length,0);
+
+      const inc=activeSlideSlot==='A'?document.getElementById('cinemaSlideA'):document.getElementById('cinemaSlideB');
+      const out=activeSlideSlot==='A'?document.getElementById('cinemaSlideB'):document.getElementById('cinemaSlideA');
+      activeSlideSlot=activeSlideSlot==='A'?'B':'A';
+      inc.classList.remove('visible');
+      inc.onload=()=>{inc.classList.add('visible');out.classList.remove('visible');};
+      loadImgExact(inc,sc.imgs);
+
+      const v=document.getElementById('cinemaVideo');v.classList.remove('active');v.pause();v.onended=null;v.ontimeupdate=null;v.onerror=null;
+      if(sc.video){
+        v.src=assetUrl(sc.video);v.muted=false;v.load();
+        v.oncanplay=()=>{if(currentSceneIdx!==idx)return;v.classList.add('active');v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});});};
+        v.onerror=()=>{if(currentSceneIdx!==idx)return;v.classList.remove('active');startTimedProgress(15000,idx,st.scenes.length);};
+        v.ontimeupdate=()=>{if(currentSceneIdx===idx&&v.duration&&!isNaN(v.duration))updateContinuousTimeline(idx,st.scenes.length,v.currentTime/v.duration);};
+        v.onended=()=>{if(currentSceneIdx===idx)nextScene();};
+      }else{v.removeAttribute('src');v.load();startTimedProgress(15000,idx,st.scenes.length);}
+    }
+
+    function startTimedProgress(ms,i,t){sceneDurationMs=ms;sceneStartTime=Date.now();sceneTimer=setInterval(()=>{if(isPaused)return;const r=Math.min(1,(elapsedBeforePause+(Date.now()-sceneStartTime))/sceneDurationMs);updateContinuousTimeline(i,t,r);if(r>=1){clearInterval(sceneTimer);nextScene();}},180);}
+    function toggleCinemaPause(){
+      const v=document.getElementById('cinemaVideo');
+      if(!isPaused){isPaused=true;elapsedBeforePause+=(Date.now()-sceneStartTime);if(v&&v.classList.contains('active'))v.pause();}
+      else{isPaused=false;sceneStartTime=Date.now();if(v&&v.classList.contains('active'))v.play().catch(()=>{});}
+    }
+    function nextScene(){loadScene(currentSceneIdx+1);}
+    function prevScene(){loadScene(currentSceneIdx-1);}
+    function handleCinemaTap(e){const v=document.getElementById('cinemaVideo');if(v&&v.muted)v.muted=false;const x=e.clientX,w=window.innerWidth;if(x<w*.25)nextScene();else if(x>w*.75)prevScene();else toggleCinemaPause();}
+
+    function renderTasbihMandala(){
+      const act=TASBIH_ITEMS.find(i=>i.id===selectedTasbihId)||TASBIH_ITEMS[0],val=tasbihCounts[act.id]||0;
+      document.getElementById('tasbihActivePhrase').textContent=act.full;
+      document.getElementById('tasbihTargetHint').textContent=`المستهدف: ${act.target} مرة • لكل ذكر عداد مستقل`;
+      let html='';
+      for(let c=0;c<9;c++){
+        if(c===4){html+=`<div class="center-tasbih-orb-wrap"><button id="centerTasbihOrb" class="center-tasbih-orb" onclick="incrementTasbih()"><span class="orb-count-num">${val}</span><span class="orb-tap-word">سبّح ✨</span></button></div>`;}
+        else{const it=TASBIH_ITEMS[c<4?c:c-1],cnt=tasbihCounts[it.id]||0;html+=`<button class="dhikr-oval-card ${it.id===selectedTasbihId?'active':''}" onclick="selectTasbihDhikr('${it.id}')"><span class="dhikr-oval-name">${it.short}</span><span class="dhikr-oval-count">${cnt}</span></button>`;}
+      }
+      document.getElementById('tasbihMandalaGrid').innerHTML=html;
+    }
+    function selectTasbihDhikr(id){selectedTasbihId=id;renderTasbihMandala();}
+    function incrementTasbih(){playTick('bead');tasbihCounts[selectedTasbihId]=(tasbihCounts[selectedTasbihId]||0)+1;localStorage.setItem('afaq_tasbih_v8',JSON.stringify(tasbihCounts));if(navigator.vibrate)navigator.vibrate(22);renderTasbihMandala();const o=document.getElementById('centerTasbihOrb');if(o){o.classList.add('pressed');setTimeout(()=>o.classList.remove('pressed'),100);}}
+    function resetCurrentTasbih(){tasbihCounts[selectedTasbihId]=0;localStorage.setItem('afaq_tasbih_v8',JSON.stringify(tasbihCounts));renderTasbihMandala();showToast('تم تصفير عداد هذا الذكر ✓');}
+
+    function initAutoSpotlight(){const n=new Date(),s=new Date(n.getFullYear(),0,0);spotlightIdx=Math.floor((n-s)/86400000)%ZAD_DATA.hadith.length;renderSpotlight();}
+    function cycleSpotlight(){spotlightIdx=(spotlightIdx+1)%ZAD_DATA.hadith.length;renderSpotlight();}
+    function renderSpotlight(){const it=ZAD_DATA.hadith[spotlightIdx],d=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][new Date().getDay()];document.getElementById('autoPeriodTag').textContent=`✨ حديث يوم ${d} المتجدد`;document.getElementById('spotlightText').textContent=it.quote;document.getElementById('spotlightSource').textContent=it.context;}
+    function shareCurrentSpotlight(){const it=ZAD_DATA.hadith[spotlightIdx];generateAndShareStatusCard(it.label,it.quote,it.context);}
+
+    function selectZadCategory(cat){
+      currentZadCat=cat;['duas','sahaba','hadith'].forEach(c=>document.getElementById(`cat-${c}`).classList.toggle('active',c===cat));
+      const th=cat==='duas'?'theme-emerald':cat==='sahaba'?'theme-sapphire':'theme-bronze';
+      document.getElementById('zadList').innerHTML=ZAD_DATA[cat].map((it,i)=>`
+        <div class="zad-item ${th}">
+          <div class="zad-item-label"><span>✦ ${it.label}</span><span>#${i+1}</span></div>
+          <div class="zad-item-quote">${it.quote}</div><div class="zad-item-context">${it.context}</div>
+          <button class="share-status-btn" onclick="shareZadImage('${cat}',${i})">🖼️ مشاركة كارت حالة باللوجو</button>
+        </div>`).join('');
+    }
+    function shareZadImage(c,i){const it=ZAD_DATA[c][i];generateAndShareStatusCard(it.label,it.quote,it.context);}
+
+    /* EXACT ORIGINAL STATUS CARD LAYOUT MATCHING status_bg.jpg + PURE IMAGE SHARE */
+    function generateAndShareStatusCard(title,quote,context){
+      showToast('جاري تجهيز كارت الحالة... 🖼️');
+      const canvas=document.getElementById('statusCanvas'),ctx=canvas.getContext('2d');
+      const loadImg=(src)=>new Promise(res=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>res(im);im.onerror=()=>res(null);im.src=assetUrl(src);});
+      Promise.all([loadImg('status_bg.jpg'),loadImg('icon.png')]).then(([bgImg,logoImg])=>{
+        const drawCard=(useImages)=>{
+          ctx.clearRect(0,0,1080,1920);
+          if(useImages&&bgImg){ctx.drawImage(bgImg,0,0,1080,1920);ctx.fillStyle='rgba(2,20,15,.45)';ctx.fillRect(0,0,1080,1920);}
+          else{const g=ctx.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#083b2e');g.addColorStop(.5,'#031d16');g.addColorStop(1,'#02120e');ctx.fillStyle=g;ctx.fillRect(0,0,1080,1920);ctx.strokeStyle='#d4af37';ctx.lineWidth=8;ctx.strokeRect(46,46,988,1828);}
+          if(useImages&&logoImg){
+            ctx.save();ctx.shadowColor='rgba(212,175,55,.75)';ctx.shadowBlur=28;ctx.beginPath();ctx.arc(540,225,86,0,Math.PI*2);ctx.fillStyle='#031712';ctx.fill();ctx.lineWidth=6;ctx.strokeStyle='#f6df8b';ctx.stroke();ctx.clip();ctx.drawImage(logoImg,454,139,172,172);ctx.restore();
+          }
+          ctx.textAlign='center';ctx.fillStyle='#f6df8b';ctx.font='bold 46px Amiri,serif';ctx.fillText('آفاق السيرة',540,365);
+          ctx.fillStyle='#d4af37';ctx.font='bold 38px Cairo,sans-serif';ctx.fillText(title,540,445);
+          ctx.strokeStyle='rgba(212,175,55,.55)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(290,485);ctx.lineTo(790,485);ctx.stroke();
+          let fs=60,lh=96;if(quote.length>210){fs=44;lh=70;}else if(quote.length>130){fs=52;lh=82;}
+          ctx.fillStyle='#fff';ctx.font=`bold ${fs}px Amiri,serif`;const nextY=wrapCanvasText(ctx,quote,540,620,880,lh);
+          ctx.fillStyle='#e2e8f0';ctx.font='37px Cairo,sans-serif';wrapCanvasText(ctx,context,540,Math.min(Math.max(nextY+70,1200),1440),860,56);
+          ctx.fillStyle='#f6df8b';ctx.font='bold 40px Amiri,serif';ctx.fillText('✦ آفاق السيرة • صدقة جارية ✦',540,1745);
+        };
+        const exportCanvas=(retried)=>{
+          try{
+            canvas.toBlob(async(blob)=>{
+              if(!blob)return;
+              const file=new File([blob],'afaq-alsirah.png',{type:'image/png'});
+              if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+              const lk=document.createElement('a');lk.href=URL.createObjectURL(blob);lk.download='afaq-alsirah.png';lk.click();showToast('تم حفظ كارت الحالة على هاتفك 📥');
+            },'image/png');
+          }catch(err){if(!retried){drawCard(false);exportCanvas(true);}}
+        };
+        drawCard(true);exportCanvas(false);
+      });
+    }
+
+    function wrapCanvasText(ctx,text,x,y,maxWidth,lineHeight){
+      const words=text.split(' ');let line='',cy=y;
+      for(let n=0;n<words.length;n++){const tl=line+words[n]+' ';if(ctx.measureText(tl).width>maxWidth&&n>0){ctx.fillText(line.trim(),x,cy);line=words[n]+' ';cy+=lineHeight;}else line=tl;}
+      ctx.fillText(line.trim(),x,cy);return cy;
+    }
+
+    function renderAdhkar(){
+      document.getElementById('adhkarList').innerHTML=ADHKAR_ITEMS.map((it,i)=>`
+        <div class="dhikr-card"><p>${it.text}</p><div class="dhikr-meta"><span>التكرار: ${it.count}</span><button class="refresh-btn" onclick="generateAndShareStatusCard('أذكار المسلم',ADHKAR_ITEMS[${i}].text,ADHKAR_ITEMS[${i}].count)">🖼️ مشاركة كارت</button></div></div>`).join('');
+    }
+
+    function switchTab(t,btn){document.querySelectorAll('.tab-section').forEach(s=>s.classList.remove('active'));document.getElementById(`tab-${t}`).classList.add('active');document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo({top:0});}
+    function shareAppLink(){shareTextAnywhere('آفاق السيرة','✦ آفاق السيرة — قصص الأنبياء والسيرة النبوية والأذكار اليومية (صدقة جارية):','https://afaq-alsirah.vercel.app/');}
+    function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>{t.style.display='none';},3200);}
+
+    if('serviceWorker' in navigator&&(IS_LIVE_VERCEL||IS_GITHUB_PAGES)){
+      let hadCtrl=!!navigator.serviceWorker.controller;
+      navigator.serviceWorker.register('./sw.js').then(r=>r.update().catch(()=>{})).catch(()=>{});
+      navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtrl&&!window._swReloading){window._swReloading=true;window.location.reload();}});
+    }
+  </script>
+</body>
+</html>
