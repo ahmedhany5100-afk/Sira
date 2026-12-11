@@ -1,4 +1,4 @@
-const CACHE_NAME = 'afaq-sira-v14';
+const CACHE_NAME = 'afaq-sira-v15';
 const CORE_ASSETS = [
   './',
   './index.html',
