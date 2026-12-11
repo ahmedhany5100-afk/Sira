@@ -1,24 +1,24 @@
 {
   "name": "آفاق السيرة — قصص الأنبياء والسيرة النبوية",
   "short_name": "آفاق السيرة",
-  "description": "قصص الأنبياء والسيرة النبوية بأسلوب وثائقي هادئ، زاد اليوم، وأذكار المسلم.",
-  "start_url": "/",
-  "scope": "/",
+  "description": "قصص الأنبياء والسيرة النبوية، المصحف الشريف، الرقية الشرعية، وأذكار المسلم.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "dir": "rtl",
   "lang": "ar",
-  "background_color": "#021410",
-  "theme_color": "#031914",
+  "background_color": "#06382b",
+  "theme_color": "#0b5c47",
   "icons": [
     {
-      "src": "/icon.png",
+      "src": "./icon.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon.png",
+      "src": "./icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
