@@ -1131,5 +1131,8 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 })();
 </script>
+  <script>
+{const old=window.loadAlafasyAdhan;window.loadAlafasyAdhan=async()=>{await old();try{const r=await fetch('./adhan-fajr.mp3',{method:'HEAD',cache:'no-store'});if(r.ok)fajrAdhanUrl='./adhan-fajr.mp3';}catch(e){}};}
+</script>
 </body>
 </html>
