@@ -1,68 +1,47 @@
-const CACHE_NAME = 'afaq-sira-v18';
-const CORE_ASSETS = [
-  './',
-  './index.html',
-  './manifest.json',
-  './icon.png',
-  './status_bg.jpg'
+const V = 'afaq-v13';
+const DATA = 'afaq-data-v2';
+const CORE = [
+  './', './index.html', './manifest.json',
+  './app.css', './app.js', './quran-data.js', './content.js',
+  './icon.png'
 ];
 
-self.addEventListener('install', (event) => {
+self.addEventListener('install', (e) => {
   self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      Promise.all(CORE_ASSETS.map((url) => cache.add(url).catch(() => {})))
-    )
+  e.waitUntil(caches.open(V).then((c) => Promise.allSettled(CORE.map((u) => c.add(u)))));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== V && k !== DATA).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener('fetch', (event) => {
-  const req = event.request;
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
   if (req.method !== 'GET') return;
+  const u = new URL(req.url);
 
-  const url = req.url;
-  if (url.endsWith('.mp4') || url.endsWith('.mp3') || req.headers.get('range')) {
-    return;
-  }
+  if (u.pathname.endsWith('.mp3') || u.hostname.includes('radiojar') || req.destination === 'audio') return;
 
-  const parsedUrl = new URL(url);
-  const isHtmlNav =
-    req.mode === 'navigate' ||
-    parsedUrl.pathname.endsWith('/') ||
-    parsedUrl.pathname.endsWith('.html');
-
-  if (isHtmlNav) {
-    event.respondWith(
-      fetch(req)
-        .then((response) => {
-          if (response && response.status === 200) {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
-          }
-          return response;
-        })
-        .catch(() => caches.match(req).then((c) => c || caches.match('./index.html')))
+  if (u.hostname === 'api.alquran.cloud' || u.hostname.endsWith('fonts.googleapis.com') || u.hostname.endsWith('fonts.gstatic.com')) {
+    e.respondWith(
+      caches.match(req).then((hit) => hit || fetch(req).then((r) => {
+        if (r && (r.ok || r.type === 'opaque')) { const cp = r.clone(); caches.open(DATA).then((c) => c.put(req, cp)); }
+        return r;
+      }))
     );
     return;
   }
 
-  event.respondWith(
-    caches.match(req).then((cached) => {
-      return cached || fetch(req).then((response) => {
-        if (response && response.status === 200) {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
-        }
-        return response;
-      }).catch(() => cached);
-    })
-  );
+  if (u.origin === location.origin) {
+    e.respondWith(
+      fetch(req, { cache: 'no-cache' }).then((r) => {
+        if (r.ok) { const cp = r.clone(); caches.open(V).then((c) => c.put(req, cp)); }
+        return r;
+      }).catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
+    );
+  }
 });
