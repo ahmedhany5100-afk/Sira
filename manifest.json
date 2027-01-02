@@ -1,20 +1,47 @@
 {
-  "id": "./",
-  "name": "آفاق السيرة",
+  "id": "/",
+  "name": "آفاق السيرة — صدقة جارية",
   "short_name": "آفاق السيرة",
-  "description": "المصحف الشريف مع التفسير الميسر، تلاوات كبار القراء، إذاعة القرآن الكريم، مواقيت الصلاة وبوصلة القبلة، الأذكار، المسبحة، والإهداء — صدقة جارية.",
-  "start_url": "./",
+  "description": "رفيقك اليومي: المصحف الشريف ملء الشاشة، أكثر من 150 قارئاً، إذاعات القرآن المباشرة، مواقيت الصلاة والأذان، السبحة الإلكترونية 7D، الأذكار وأدعية الأنبياء، واتجاه القبلة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
-  "background_color": "#06362a",
-  "theme_color": "#06362a",
-  "dir": "rtl",
-  "lang": "ar",
-  "categories": ["education", "lifestyle"],
+  "background_color": "#0B4F3B",
+  "theme_color": "#0B4F3B",
+  "categories": ["lifestyle", "books", "education"],
   "icons": [
-    { "src": "./icon.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "./icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "./icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "المصحف الشريف",
+      "short_name": "المصحف",
+      "url": "./index.html#quran"
+    },
+    {
+      "name": "السبحة الإلكترونية",
+      "short_name": "التسبيح",
+      "url": "./index.html#tasbih"
+    },
+    {
+      "name": "الأذكار والأدعية",
+      "short_name": "الأذكار",
+      "url": "./index.html#adhkar"
+    }
   ]
 }
